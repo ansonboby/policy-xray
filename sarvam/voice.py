@@ -1,48 +1,37 @@
-"""Bulbul v4-flash spoken verdict synthesis across 10 Indian languages + English with caching."""
+"""Bulbul v4-flash spoken verdict synthesis across 10 Indian languages + English with caching.
+
+Uses static native-script sentence templates (zero LLM/Mayura translation of verdict numbers).
+"""
 
 from __future__ import annotations
 
 import base64
 import hashlib
 from pathlib import Path
-from typing import Any, Optional, Tuple
+from typing import Any, Tuple
 
 from finance.schema import PolicySchema, VerdictResult
 from sarvam.cache import DEFAULT_CACHE_DIR
-from sarvam.i18n import get_language, translate_text
+from sarvam.i18n import format_verdict_summary, get_language, get_verdict_labels
 
 TTS_MODEL = "bulbul:v4-flash"
 
 
-def build_verdict_script_en(policy: PolicySchema, verdict: VerdictResult) -> str:
-    """Build a crisp ~20-second English verdict narration strictly from deterministic numbers."""
+def build_verdict_script(policy: PolicySchema, verdict: VerdictResult, lang_code: str = "en") -> str:
+    """Build a crisp ~20-second verdict narration strictly from static templates + Python numbers."""
+    cfg = get_language(lang_code)
     if not verdict.supported:
         return (
             f"{policy.plan_name} looks like an unsupported policy type. "
             "Term, annuity, and health plans are different, so Policy X-ray does not show a return verdict."
         )
+    summary = format_verdict_summary(policy, verdict, cfg.code)
+    disclaimer = get_verdict_labels(cfg.code).get("disclaimer_short", "")
+    return f"{summary} {disclaimer}".strip()
 
-    ovr = (verdict.overall_xirr_base or 0.0) * 100.0
-    floor_x = ((verdict.scenarios.get("floor") and verdict.scenarios["floor"].overall_xirr) or 0.0) * 100.0
-    fd = verdict.benchmarks.get("fd")
-    fd_gap = abs(fd.full_term_opportunity_cost_lakhs) if fd else 0.0
-    fd_rel = "behind" if (fd and fd.full_term_opportunity_cost_lakhs >= 0) else "ahead of"
 
-    if verdict.is_new_policy_illustration:
-        return (
-            f"For {policy.plan_name}, over the full {policy.policy_term_years} year term, "
-            f"the guaranteed floor is {floor_x:.1f} percent and the base estimate is {ovr:.1f} percent per year. "
-            f"That is about {fd_gap:.1f} lakh rupees {fd_rel} a 7 percent fixed deposit. "
-            "Enter your policy age and surrender value to compare continuing, paid-up, or surrender."
-        )
-
-    be = (verdict.breakeven_reinvest_rate or 0.0) * 100.0
-    return (
-        f"For {policy.plan_name}, your guaranteed floor is {floor_x:.1f} percent and base estimate is {ovr:.1f} percent per year. "
-        f"Over the full term that is about {fd_gap:.1f} lakh rupees {fd_rel} a 7 percent fixed deposit. "
-        f"From today, continuing earns about {be:.1f} percent per year on your surrender value and remaining premiums. "
-        "This is educational information only, not financial advice."
-    )
+def build_verdict_script_en(policy: PolicySchema, verdict: VerdictResult) -> str:
+    return build_verdict_script(policy, verdict, "en")
 
 
 def synthesize_audio(
@@ -60,6 +49,8 @@ def synthesize_audio(
     cfg = get_language(lang_code)
     spoken_text = text.strip()
     if translate_from_en and cfg.code != "en":
+        from sarvam.i18n import translate_text
+
         spoken_text = translate_text(spoken_text, cfg.code, client=client, cache_dir=cache_dir)
 
     digest = hashlib.sha256(f"{TTS_MODEL}|{cfg.bcp47}|{cfg.speaker}|{spoken_text}".encode("utf-8")).hexdigest()[:24]
@@ -92,12 +83,12 @@ def generate_verdict_audio(
     client: Any,
     cache_dir: str | Path = DEFAULT_CACHE_DIR,
 ) -> Tuple[bytes, str, bool]:
-    """Build deterministic verdict script, translate via Mayura if needed, and synthesize via Bulbul v4-flash."""
-    script_en = build_verdict_script_en(policy, verdict)
+    """Format static native-script verdict script and synthesize via Bulbul v4-flash."""
+    script = build_verdict_script(policy, verdict, lang_code)
     return synthesize_audio(
-        script_en,
+        script,
         lang_code,
         client=client,
         cache_dir=cache_dir,
-        translate_from_en=True,
+        translate_from_en=False,
     )

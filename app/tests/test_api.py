@@ -78,3 +78,40 @@ def test_verdict_endpoint_new_policy_illustration_copy():
     assert v["is_new_policy_illustration"] is True
     assert "on your surrender value" not in v["plain_summary"].lower()
     assert "enter your completed years and current surrender value" in v["plain_summary"].lower()
+
+
+def test_all_10_indian_language_tables_and_templates_are_native_script():
+    from sarvam.i18n import (
+        INDIAN_LANGUAGE_CODES,
+        VERDICT_LABELS_EN,
+        find_disallowed_latin_words,
+    )
+
+    sample = client.get("/api/samples/lic_endowment_914").json()
+    for code in INDIAN_LANGUAGE_CODES:
+        res = client.post(
+            "/api/labels",
+            json={"lang": code, "policy": sample["policy"], "assumptions": sample["assumptions"]},
+        )
+        assert res.status_code == 200
+        body = res.json()
+        labels = body["labels"]
+        assert set(VERDICT_LABELS_EN.keys()).issubset(labels.keys()), f"missing keys for {code}"
+        for k, val in labels.items():
+            bad = find_disallowed_latin_words(val)
+            assert not bad, f"{code} label {k!r} has disallowed English words: {bad} ({val!r})"
+        bad_sum = find_disallowed_latin_words(body["summary"])
+        assert not bad_sum, f"{code} summary has disallowed English words: {bad_sum} ({body['summary']!r})"
+        assert "{" not in body["summary"] and "}" not in body["summary"]
+        assert "5.55%" in body["summary"]
+        assert "10.49%" in body["summary"]
+
+    # Spot-check exact Hindi finance terminology requested
+    hi = client.post("/api/labels", json={"lang": "hi"}).json()["labels"]
+    assert hi["floor_label"] == "गारंटीड न्यूनतम"
+    assert hi["base_label"] == "अनुमानित आधार"
+    assert hi["upside_label"] == "ऊपरी अनुमान"
+    assert hi["path_paid_up"] == "पेड-अप"
+    assert "सरेंडर" in hi["path_surrender"]
+    assert hi["path_continue"] == "जारी रखें"
+    assert hi["breakeven_label"] == "ब्रेक-ईवन दर"

@@ -35,7 +35,7 @@ from finance.engine import analyze_policy
 from finance.schema import Assumptions, PolicySchema, VerdictResult
 from sarvam.cache import DEFAULT_CACHE_DIR
 from sarvam.client import get_client
-from sarvam.i18n import get_language, get_verdict_labels, list_languages, translate_text
+from sarvam.i18n import format_verdict_summary, get_language, get_verdict_labels, list_languages
 from sarvam.pipeline import PipelineError, run_pipeline
 from sarvam.qa import answer_grounded_question, transcribe_question
 from sarvam.voice import generate_verdict_audio
@@ -73,6 +73,8 @@ class VerdictRequest(BaseModel):
 
 class LabelsRequest(BaseModel):
     lang: str = "en"
+    policy: Optional[PolicySchema] = None
+    assumptions: Optional[Assumptions] = None
     summary_en: Optional[str] = None
 
 
@@ -276,22 +278,11 @@ def api_verdict(req: VerdictRequest) -> Dict[str, Any]:
 @app.post("/api/labels")
 def api_labels(req: LabelsRequest) -> Dict[str, Any]:
     cfg = get_language(req.lang)
-    client = None
-    if cfg.code != "en":
-        try:
-            client = get_client()
-        except RuntimeError:
-            client = None
-
-    labels = get_verdict_labels(cfg.code, client=client, cache_dir=CACHE_DIR)
+    labels = get_verdict_labels(cfg.code, cache_dir=CACHE_DIR)
     summary_localized = req.summary_en
-    if req.summary_en and cfg.code != "en" and client is not None:
-        try:
-            summary_localized = translate_text(
-                req.summary_en, cfg.code, client=client, cache_dir=CACHE_DIR
-            )
-        except Exception:
-            summary_localized = req.summary_en
+    if req.policy is not None:
+        verdict = analyze_policy(req.policy, req.assumptions or Assumptions())
+        summary_localized = format_verdict_summary(req.policy, verdict, cfg.code)
 
     return {
         "lang": cfg.code,

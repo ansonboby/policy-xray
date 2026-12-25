@@ -31,13 +31,14 @@
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    button, input, select, textarea { font-family: inherit; }
 
     html, body {
       margin: 0;
       padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', 'Noto Sans', sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Bengali', 'Noto Sans Malayalam', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Gujarati', 'Noto Sans Oriya', 'Noto Sans Gurmukhi', 'Noto Sans', sans-serif;
       line-height: 1.45;
       overflow-x: hidden;
     }
@@ -113,9 +114,8 @@
       padding: 16px 14px 104px;
     }
 
-    .screen { display: none; animation: fadeIn 0.2s ease; }
+    .screen { display: none; }
     .screen.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     /* Typography & Hero */
     .eyebrow {
@@ -726,16 +726,16 @@
     <!-- SCREEN 3: VERDICT CARD -->
     <section id="screen-verdict" class="screen">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;" class="no-print">
-        <button id="editFieldsBtn" class="btn btn-outline btn-sm" style="width:auto;" type="button">← Edit fields &amp; sliders</button>
+        <button id="editFieldsBtn" class="btn btn-outline btn-sm" style="width:auto;" type="button"><span id="lbl_edit_fields_button">← Edit fields</span></button>
         <span id="verdictPolicyBadge" class="pill-meta"></span>
       </div>
 
       <div class="card" id="verdictHeroCard">
-        <div class="eyebrow" id="lbl_verdict_heading">Your Policy Verdict</div>
+        <div class="eyebrow" id="lbl_verdict_heading">Policy Verdict</div>
         <h2 id="verdictPlanTitle" style="font-size:20px;margin-bottom:6px;"></h2>
 
         <div id="newPolicyBanner" class="callout-amber hidden">
-          <strong>New policy / illustration detected:</strong> Showing full-term XIRR and saved-premium comparison. Enter completed years and surrender value from the LIC app for the mid-term 3-way view.
+          <span id="lbl_new_policy_banner">New policy or illustration: showing full-term XIRR. Enter completed years and surrender value from the LIC app for the mid-term 3-way view.</span>
         </div>
 
         <p id="verdictSummaryText" style="margin:6px 0 12px;font-size:14.5px;font-weight:500;"></p>
@@ -778,9 +778,9 @@
 
       <!-- 3-Way Comparison -->
       <div class="card">
-        <h3>3-way wealth at maturity (₹)</h3>
-        <div style="font-size:12px;color:var(--ink-muted);margin-bottom:10px;">
-          Apples-to-apples at original maturity year (saved future premiums invested at your reinvestment rate).
+        <h3 id="lbl_three_way_heading">3-way value at maturity (₹)</h3>
+        <div id="lbl_three_way_sub" style="font-size:12px;color:var(--ink-muted);margin-bottom:10px;">
+          At original maturity year, with saved premiums reinvested.
         </div>
         <div id="pathsContainer"></div>
       </div>
@@ -788,7 +788,7 @@
       <!-- Bulbul v4-flash Voice Verdict -->
       <div class="card no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h3 style="margin:0;">Voice verdict (Bulbul v4-flash)</h3>
+          <h3 id="lbl_voice_heading" style="margin:0;">Voice verdict</h3>
           <span id="voiceLangPill" class="pill-meta">हिन्दी</span>
         </div>
         <button id="playVoiceBtn" class="btn btn-primary" type="button">
@@ -802,13 +802,13 @@
       <!-- Ask Aloud (Saaras v4 -> 105B -> Bulbul) -->
       <div class="card no-print">
         <h3 id="lbl_ask_heading" style="margin-bottom:4px;">Ask aloud about your policy</h3>
-        <div style="font-size:12px;color:var(--ink-muted);">
-          Tap mic (Saaras v4 codemix) or type a question. Replies use only verified numbers above.
+        <div id="lbl_ask_sub" style="font-size:12px;color:var(--ink-muted);">
+          Tap mic or type a question. Only verified numbers are used.
         </div>
         <div class="ask-row">
           <button id="micBtn" class="mic-btn" type="button" aria-label="Record question">Mic</button>
-          <input id="askInput" type="text" placeholder="e.g. Should I make it paid-up?" />
-          <button id="askSendBtn" class="btn btn-dark btn-sm" style="width:auto;min-height:44px;" type="button">Ask</button>
+          <input id="askInput" type="text" placeholder="e.g. What is the break-even rate?" />
+          <button id="askSendBtn" class="btn btn-dark btn-sm" style="width:auto;min-height:44px;" type="button"><span id="lbl_ask_button">Ask</span></button>
         </div>
         <div id="askStatus" style="font-size:12px;color:var(--ink-muted);margin-top:6px;"></div>
         <div id="askAnswerBox" class="card-soft hidden" style="margin-top:8px;font-size:13px;"></div>
@@ -821,17 +821,17 @@
           <button id="exportPngBtn" class="btn btn-dark btn-sm" type="button"><span id="lbl_report_button">Report card</span> (PNG)</button>
           <button id="agentSheetBtn" class="btn btn-outline btn-sm" type="button"><span id="lbl_agent_button">Questions for agent</span></button>
         </div>
-        <button id="printPdfBtn" class="btn btn-outline btn-sm" style="margin-top:8px;" type="button">Print / Save PDF</button>
+        <button id="printPdfBtn" class="btn btn-outline btn-sm" style="margin-top:8px;" type="button">Print / PDF</button>
 
         <div id="agentSheet" class="agent-sheet hidden">
-          <h3 style="margin-bottom:4px;">Questions to ask your LIC agent / insurer</h3>
+          <h3 style="margin-bottom:4px;">LIC</h3>
           <ol id="agentQuestionsList"></ol>
         </div>
       </div>
 
       <!-- Auditable Formulas -->
       <details>
-        <summary><span>Auditable inputs &amp; formulas (zero LLM math)</span><span>+</span></summary>
+        <summary><span id="lbl_formulas_heading">Auditable inputs &amp; formulas</span><span>+</span></summary>
         <div id="formulasList" style="margin-top:8px;"></div>
       </details>
 
@@ -942,8 +942,13 @@
       bindEvents();
       await applyLanguage(state.lang, false);
 
-      // Support shareable deep links: /?sample=lic_endowment_914&view=verdict
+      // Support shareable deep links: /?sample=lic_endowment_914&view=verdict&lang=hi
       const params = new URLSearchParams(window.location.search);
+      const langParam = params.get('lang');
+      if (langParam && state.languages.some((l) => l.code === langParam)) {
+        sel.value = langParam;
+        state.lang = langParam;
+      }
       const sampleParam = params.get('sample');
       if (sampleParam) {
         await loadSample(sampleParam);
@@ -970,6 +975,8 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             lang: langCode,
+            policy: state.policy || null,
+            assumptions: state.assumptions || null,
             summary_en: state.verdict ? state.verdict.plain_summary : null,
           }),
         });
@@ -979,12 +986,18 @@
           const el = $('lbl_' + k);
           if (el) el.textContent = v;
         });
+        if (state.labels.ask_placeholder) {
+          $('askInput').placeholder = state.labels.ask_placeholder;
+        }
         if (state.verdict && data.summary) {
           $('verdictSummaryText').textContent = data.summary;
         }
         if (state.verdict) {
           renderPaths();
           updatePrimaryMetricLabel();
+          if (state.verdict.fab_note && state.labels.fab_note_text) {
+            $('fabNoteBox').textContent = state.labels.fab_note_text;
+          }
         }
         if (refreshVoiceHint) {
           $('voiceAudio').classList.add('hidden');
@@ -1248,8 +1261,8 @@
         p.policy_type === 'ulip'
           ? 'ULIP'
           : p.policy_type === 'money_back'
-          ? 'Money-Back'
-          : `Endowment · Yr ${p.elapsed_years}`;
+          ? `LIC · ${p.policy_term_years}`
+          : `LIC · ${p.policy_term_years}`;
       $('verdictSummaryText').textContent = v.plain_summary;
       $('newPolicyBanner').classList.toggle('hidden', !v.is_new_policy_illustration);
 
@@ -1267,7 +1280,7 @@
       $('metricNiftyGap').textContent = (niftyGap >= 0 ? '-' : '+') + '₹' + Math.abs(niftyGap).toFixed(1) + 'L';
 
       if (v.fab_note) {
-        $('fabNoteBox').textContent = v.fab_note;
+        $('fabNoteBox').textContent = state.labels.fab_note_text || v.fab_note;
         $('fabNoteBox').classList.remove('hidden');
       } else {
         $('fabNoteBox').classList.add('hidden');
@@ -1291,23 +1304,28 @@
         v.paths[b[0]].total_wealth_at_maturity > v.paths[a[0]].total_wealth_at_maturity ? b : a
       )[0];
 
+      const highestLbl = labels.highest_badge || 'Highest';
+      const baseLbl = labels.baseline_label || 'Baseline';
+      const polLbl = labels.policy_value_label || 'Policy';
+      const savedLbl = labels.saved_premiums_label || 'Saved';
+      const vsLbl = labels.vs_continue_label || 'vs Continue';
       $('pathsContainer').innerHTML = entries
         .map(([k, title]) => {
           const po = v.paths[k];
           const pct = Math.max(4, Math.round((po.total_wealth_at_maturity / maxTotal) * 100));
           const deltaTxt =
             k === 'continue'
-              ? 'Baseline'
-              : (po.delta_vs_continue >= 0 ? '+' : '') + fmtINR(po.delta_vs_continue) + ' vs Continue';
+              ? baseLbl
+              : `${po.delta_vs_continue >= 0 ? '+' : ''}${fmtINR(po.delta_vs_continue)} ${vsLbl}`;
           return `
             <div class="path-card ${k === bestKey ? 'best' : ''}">
               <div class="path-top">
-                <div class="path-name">${title} ${k === bestKey ? '· Highest' : ''}</div>
+                <div class="path-name">${title}${k === bestKey ? ` · ${highestLbl}` : ''}</div>
                 <div class="path-total num">${fmtLakhs(po.total_wealth_at_maturity)}</div>
               </div>
               <div class="bar-track"><div class="bar-fill ${k === bestKey ? '' : 'muted'}" style="width:${pct}%"></div></div>
               <div class="path-meta num">
-                <span>Policy: ${fmtINR(po.policy_terminal_value)}${po.saved_premiums_fv > 0 ? ` + Saved: ${fmtINR(po.saved_premiums_fv)}` : ''}</span>
+                <span>${polLbl}: ${fmtINR(po.policy_terminal_value)}${po.saved_premiums_fv > 0 ? ` + ${savedLbl}: ${fmtINR(po.saved_premiums_fv)}` : ''}</span>
                 <strong>${deltaTxt}</strong>
               </div>
             </div>`;
