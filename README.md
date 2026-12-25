@@ -4,8 +4,8 @@
 
 Built for the **Sarvam Year-End Hackathon 2026** (Track: **Save More Money**).
 
-- **Live Demo URL:** _Ready to connect via [`render.yaml`](render.yaml) (Render free tier) or [`Dockerfile`](Dockerfile) (Hugging Face Spaces Docker) — paste live URL here after clicking Deploy._
-- **Demo Video (60s):** [Script, shot list & timings](docs/DEMO-SCRIPT.md) _(final video link to be added after recording)_
+- **Live demo:** PENDING_LIVE_URL
+- **Demo video:** PENDING_VIDEO_URL ([script & shot list](docs/DEMO-SCRIPT.md), local preview: [`docs/demo.mp4`](docs/demo.mp4))
 
 ---
 
