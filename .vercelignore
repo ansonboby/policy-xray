@@ -1,0 +1,15 @@
+.venv/
+.env
+.env.*
+.git/
+.planning/
+.vercel/
+archive-talktype/
+docs/
+social/
+smoke_out/
+local_docs/
+cache/
+__pycache__/
+*.pyc
+.pytest_cache/

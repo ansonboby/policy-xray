@@ -4,7 +4,7 @@
 
 Built for the **Sarvam Year-End Hackathon 2026** (Track: **Save More Money**).
 
-- **Live demo:** PENDING_LIVE_URL
+- **Live demo:** https://policy-xray.vercel.app
 - **Demo video:** https://github.com/ansonboby/policy-xray/blob/main/docs/demo.mp4 ([script & shot list](docs/DEMO-SCRIPT.md), local preview: [`docs/demo.mp4`](docs/demo.mp4))
 
 ---

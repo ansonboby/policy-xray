@@ -11,3 +11,6 @@ local_docs/
 *.mp4
 !docs/demo.mp4
 .DS_Store
+.vercel/
+.vercel
+.env*
