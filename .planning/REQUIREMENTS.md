@@ -19,11 +19,11 @@ Requirements for the Sarvam Year-End Hackathon 2026 release. Each maps to exactl
 
 ### Phase 2: Extraction & Caching Pipeline
 
-- [ ] **PIPE-01**: `sarvam/parse.py` wraps Document AI async job flow (`doc_ai.parse` → poll `get_status` → `get_download_url`) for PDF/PNG/JPG uploads with structured progress states and explicit error handling on timeout or parse failure.
-- [ ] **PIPE-02**: `sarvam/extract.py` calls Sarvam Prism (`sarvam-prism` / `decisions.create`) to classify policy type (`endowment`, `money-back`, `ulip`, `unsupported`), clause flags (participating, guaranteed additions, FAB eligible), and extraction confidence.
-- [ ] **PIPE-03**: `sarvam/extract.py` calls `sarvam-105b` to convert parsed markdown into validated `PolicySchema` JSON with source-line snippet links, retry/repair on malformed output, and per-field `needs_review` flags.
-- [ ] **PIPE-04**: Pipeline caches Document AI parses and Prism/105B extractions in `cache/` keyed by file SHA-256 hash so repeated uploads return immediately without redundant API calls.
-- [ ] **PIPE-05**: Unsupported policies (term, annuity, health) return a graceful `unsupported` result without computing a misleading verdict; unreadable/failed extractions return an explicit error asking for a clearer photo/PDF.
+- [x] **PIPE-01**: `sarvam/parse.py` wraps Document AI async job flow (`doc_ai.parse` → poll `get_status` → `get_download_url`) for PDF/PNG/JPG uploads with structured progress states and explicit error handling on timeout or parse failure.
+- [x] **PIPE-02**: `sarvam/extract.py` calls Sarvam Prism (`sarvam-prism` / `decisions.create`) to classify policy type (`endowment`, `money-back`, `ulip`, `unsupported`), clause flags (participating, guaranteed additions, FAB eligible), and extraction confidence.
+- [x] **PIPE-03**: `sarvam/extract.py` calls `sarvam-105b` to convert parsed markdown into validated `PolicySchema` JSON with source-line snippet links, retry/repair on malformed output, and per-field `needs_review` flags.
+- [x] **PIPE-04**: Pipeline caches Document AI parses and Prism/105B extractions in `cache/` keyed by file SHA-256 hash so repeated uploads return immediately without redundant API calls.
+- [x] **PIPE-05**: Unsupported policies (term, annuity, health) return a graceful `unsupported` result without computing a misleading verdict; unreadable/failed extractions return an explicit error asking for a clearer photo/PDF.
 
 ### Phase 3: Web UI, Voice & Public Deploy
 
@@ -75,11 +75,11 @@ Deferred beyond the hackathon v1 release. Tracked here so they do not creep into
 | FIN-02 | Phase 1 | Complete |
 | FIN-03 | Phase 1 | Complete |
 | FIN-04 | Phase 1 | Complete |
-| PIPE-01 | Phase 2 | Pending |
-| PIPE-02 | Phase 2 | Pending |
-| PIPE-03 | Phase 2 | Pending |
-| PIPE-04 | Phase 2 | Pending |
-| PIPE-05 | Phase 2 | Pending |
+| PIPE-01 | Phase 2 | Complete |
+| PIPE-02 | Phase 2 | Complete |
+| PIPE-03 | Phase 2 | Complete |
+| PIPE-04 | Phase 2 | Complete |
+| PIPE-05 | Phase 2 | Complete |
 | UI-01 | Phase 3 | Pending |
 | UI-02 | Phase 3 | Pending |
 | UI-03 | Phase 3 | Pending |

@@ -2,7 +2,10 @@
 .env
 __pycache__/
 *.pyc
+.pytest_cache/
 smoke_out/
+cache/
+local_docs/
 *.wav
 *.mp3
 *.mp4
