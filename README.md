@@ -5,7 +5,7 @@
 Built for the **Sarvam Year-End Hackathon 2026** (Track: **Save More Money**).
 
 - **Live demo:** PENDING_LIVE_URL
-- **Demo video:** PENDING_VIDEO_URL ([script & shot list](docs/DEMO-SCRIPT.md), local preview: [`docs/demo.mp4`](docs/demo.mp4))
+- **Demo video:** https://github.com/ansonboby/policy-xray/blob/main/docs/demo.mp4 ([script & shot list](docs/DEMO-SCRIPT.md), local preview: [`docs/demo.mp4`](docs/demo.mp4))
 
 ---
 
