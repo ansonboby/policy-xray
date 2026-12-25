@@ -196,7 +196,8 @@ def main() -> int:
         r = client.chat.completions(
             model="sarvam-105b",
             temperature=0.0,
-            max_tokens=400,
+            max_tokens=2500,
+            response_format={"type": "json_object"},
             messages=[
                 {
                     "role": "system",

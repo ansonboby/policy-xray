@@ -9,9 +9,9 @@ Requirements for the Sarvam Year-End Hackathon 2026 release. Each maps to exactl
 
 ### Phase 1: Smoke Test & Finance Engine
 
-- [ ] **SMOK-01**: Document AI (`doc_ai.parse` → poll `get_status` → `get_download_url`) runs on a real or realistic LIC endowment schedule PDF/photo and its raw extracted text/tables are verified for key schedule fields (premium, frequency, PPT, policy term, sum assured, bonuses/guaranteed additions, maturity date).
-- [ ] **SMOK-02**: Sarvam Prism (`decisions.create`) and `sarvam-105b` are verified against `sarvamai==0.1.52` on the parsed text, confirming exact SDK method signatures and Prism decision type names (`noul`, `choice`, `score`).
-- [ ] **SMOK-03**: Quick reachability calls succeed (or report exact API behavior) for Mayura (`text.translate`), Saaras v4 (`speech_to_text.transcribe`), and Bulbul v4-flash (`bulbul:v4-flash`) across all 10 Indian languages (`hi-IN`, `bn-IN`, `gu-IN`, `kn-IN`, `ml-IN`, `mr-IN`, `od-IN`, `pa-IN`, `ta-IN`, `te-IN`).
+- [x] **SMOK-01**: Document AI (`doc_ai.parse` → poll `get_status` → `get_download_url`) runs on a real or realistic LIC endowment schedule PDF/photo and its raw extracted text/tables are verified for key schedule fields (premium, frequency, PPT, policy term, sum assured, bonuses/guaranteed additions, maturity date).
+- [x] **SMOK-02**: Sarvam Prism (`decisions.create`) and `sarvam-105b` are verified against `sarvamai==0.1.52` on the parsed text, confirming exact SDK method signatures and Prism decision type names (`noul`, `choice`, `score`).
+- [x] **SMOK-03**: Quick reachability calls succeed (or report exact API behavior) for Mayura (`text.translate`), Saaras v4 (`speech_to_text.transcribe`), and Bulbul v4-flash (`bulbul:v4-flash`) across all 10 Indian languages (`hi-IN`, `bn-IN`, `gu-IN`, `kn-IN`, `ml-IN`, `mr-IN`, `od-IN`, `pa-IN`, `ta-IN`, `te-IN`).
 - [x] **FIN-01**: Pure Python `finance/schema.py` defines Pydantic models for `PolicySchema` (plan name/type, participating flags, policy year, premium amount & frequency, PPT, policy term, basic sum assured, guaranteed additions, accrued bonuses, surrender value, maturity date, source snippets, `needs_review` flags) and `Assumptions` (bonus default ₹45/₹1,000 SA/yr editable 40–60, FD 7%, Nifty 50 SIP 12%, paid-up bonus & FAB toggles).
 - [x] **FIN-02**: Pure Python `finance/engine.py` computes three-scenario maturity projections (guaranteed floor / base estimate / upside) with an explicit FAB-at-maturity floor note when mid-term.
 - [x] **FIN-03**: Pure Python `finance/engine.py` computes 3-way terminal values at maturity in ₹ (Continue / Make paid-up / Surrender & reinvest using editable surrender value), incremental XIRR on remaining premiums, break-even reinvestment rate, and opportunity cost in ₹ lakhs vs FD (7%) and Nifty 50 SIP (12%).
@@ -68,9 +68,9 @@ Deferred beyond the hackathon v1 release. Tracked here so they do not creep into
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SMOK-01 | Phase 1 | Blocked (API key) |
-| SMOK-02 | Phase 1 | Blocked (API key) |
-| SMOK-03 | Phase 1 | Blocked (API key) |
+| SMOK-01 | Phase 1 | Complete |
+| SMOK-02 | Phase 1 | Complete |
+| SMOK-03 | Phase 1 | Complete |
 | FIN-01 | Phase 1 | Complete |
 | FIN-02 | Phase 1 | Complete |
 | FIN-03 | Phase 1 | Complete |
