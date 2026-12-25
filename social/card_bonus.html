@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.card {
+  width: 1200px; height: 675px; padding: 52px 64px 44px; position: relative; overflow: hidden;
+  background: #f6f1e7; color: #171512; display: flex; flex-direction: column;
+  font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+}
+.kicker { font-size: 17px; letter-spacing: 3px; font-weight: 700; color: #8a6a1f; margin-bottom: 10px; }
+h1 { font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif; font-size: 60px; line-height: 1.02;
+     margin: 0 0 14px; letter-spacing: -1px; }
+.sub { font-size: 23px; line-height: 1.35; color: #4a443c; margin: 0 0 22px; max-width: 1000px; }
+.spacer { flex: 1; }
+.foot { font-size: 17px; color: #6b6257; display: flex; justify-content: space-between; align-items: center;
+        border-top: 2px solid #171512; padding-top: 14px; margin: 0; }
+.foot b { color: #171512; letter-spacing: 1.5px; }
+.three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+.stat { border: 2.5px solid #171512; border-radius: 16px; background: #fffdf8; padding: 20px 22px;
+        box-shadow: 4px 4px 0 #171512; display: flex; flex-direction: column; }
+.stat.hi { background: #ffe9b8; }
+.lab { font-size: 17px; font-weight: 700; letter-spacing: .3px; color: #5a5145; min-height: 44px; }
+.big { font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif; font-size: 58px; font-weight: 700; line-height: 1.1; }
+.pct { font-size: 25px; font-weight: 700; color: #1d6b3a; margin: 2px 0 8px; }
+.note { font-size: 16px; color: #6b6257; }
+.rows { display: flex; flex-direction: column; gap: 16px; }
+.row { display: grid; grid-template-columns: 330px 1fr 170px; align-items: center; gap: 18px; font-size: 24px; }
+.row .name { font-weight: 700; }
+.row .name small { display: block; font-size: 15px; font-weight: 400; color: #6b6257; }
+.bar { height: 46px; border: 2.5px solid #171512; border-radius: 10px; background: #e9dfcb; overflow: hidden; }
+.bar i { display: block; height: 100%; background: #1d6b3a; }
+.bar.mid i { background: #e8a33d; }
+.bar.low i { background: #c98a4b; }
+.val { font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif; font-size: 34px; font-weight: 700; text-align: right; }
+.val small { display: block; font-family: "Liberation Sans", Arial, sans-serif; font-size: 15px; font-weight: 700;
+             color: #a14a1f; text-align: right; }
+.callout { margin-top: 22px; border: 2.5px solid #171512; border-radius: 14px; background: #fffdf8;
+           padding: 16px 22px; font-size: 25px; font-weight: 700; box-shadow: 4px 4px 0 #171512; }
+.callout span { color: #1d6b3a; }
+.pipe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pstep { border: 2.5px solid #171512; border-radius: 14px; background: #fffdf8; padding: 16px 18px; box-shadow: 4px 4px 0 #171512; }
+.pstep .no { font-size: 15px; font-weight: 700; letter-spacing: 2px; color: #8a6a1f; }
+.pstep h3 { font-size: 26px; margin: 4px 0 4px; }
+.pstep p { font-size: 17px; color: #4a443c; margin: 0; line-height: 1.3; }
+.pstep.sarvam { background: #ffe9b8; }
+.bigstat { font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif; font-size: 92px; font-weight: 700; line-height: 1; margin: 4px 0 18px; }
+.bigstat span { font-family: "Liberation Sans", Arial, sans-serif; font-size: 30px; font-weight: 600; margin-left: 12px; }
+</style></head>
+<body><div class="card">
+<div class="kicker">POLICY X-RAY · WORKED EXAMPLE</div>
+<h1>The LIC bonus trap.</h1>
+<p class="sub">The schedule prints only Basic Sum Assured. The real payout hides in bonuses.
+Here is the honest range on a ₹10L SA, 20-year policy at ₹50k/year.</p>
+<div class="three">
+  <div class="stat"><span class="lab">GUARANTEED FLOOR</span><span class="big">₹14.0L</span>
+    <span class="pct">3.10% a year</span><span class="note">SA + vested bonus only</span></div>
+  <div class="stat hi"><span class="lab">BASE · ₹45 / ₹1,000 SA / yr</span><span class="big">₹18.5L</span>
+    <span class="pct">5.55% a year</span><span class="note">incl. future bonuses</span></div>
+  <div class="stat"><span class="lab">UPSIDE · ₹60 / ₹1,000 SA / yr</span><span class="big">₹20.0L</span>
+    <span class="pct">6.22% a year</span><span class="note">FAB counted at maturity only</span></div>
+</div>
+<div class="spacer"></div>
+<p class="foot"><span>Every assumption editable · illustrative, not advice</span><b>POLICY X-RAY</b></p>
+</div></body></html>
