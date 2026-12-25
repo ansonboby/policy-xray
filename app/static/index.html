@@ -1320,9 +1320,18 @@
 
     async function handleFileUpload(file) {
       if (!file) return;
+      const MAX_DEMO_BYTES = 4 * 1024 * 1024;
+      const TOO_BIG_MSG = 'File is too big for the live demo (4 MB max). Upload a photo or smaller PDF, or try a sample.';
+      const showUploadError = (msg) => {
+        clearInterval(state.elapsedTimer);
+        $('progressCard').classList.add('hidden');
+        $('uploadError').textContent = msg || 'Upload failed. Try a clearer PDF or photo.';
+        $('uploadError').classList.remove('hidden');
+      };
+
       $('uploadError').classList.add('hidden');
       $('progressCard').classList.remove('hidden');
-      setProgressStage('parsing', `Uploading ${file.name}`);
+      setProgressStage('parsing', `Preparing ${file.name}`);
 
       const t0 = performance.now();
       clearInterval(state.elapsedTimer);
@@ -1330,20 +1339,98 @@
         $('progressTimer').textContent = ((performance.now() - t0) / 1000).toFixed(1) + 's';
       }, 100);
 
+      let uploadFile = file;
+      const isImage = (file.type && file.type.startsWith('image/')) ||
+        /\.(jpe?g|png|webp|gif|bmp|tiff?|heic|heif)$/i.test(file.name || '');
+
+      if (isImage) {
+        let source = null;
+        let objectUrl = null;
+        try {
+          if (typeof createImageBitmap === 'function') {
+            try {
+              source = await createImageBitmap(file);
+            } catch (_) {
+              source = null;
+            }
+          }
+          if (!source) {
+            objectUrl = URL.createObjectURL(file);
+            source = await new Promise((resolve, reject) => {
+              const img = new Image();
+              img.onload = () => resolve(img);
+              img.onerror = () => reject(new Error('Image decode failed'));
+              img.src = objectUrl;
+            });
+          }
+          const srcW = source.width || source.naturalWidth;
+          const srcH = source.height || source.naturalHeight;
+          if (!srcW || !srcH) throw new Error('Image dimensions could not be read.');
+          const maxEdge = 1800;
+          const scale = Math.min(1, maxEdge / Math.max(srcW, srcH));
+          const dstW = Math.max(1, Math.round(srcW * scale));
+          const dstH = Math.max(1, Math.round(srcH * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = dstW;
+          canvas.height = dstH;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) throw new Error('Canvas is unavailable in this browser.');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, dstW, dstH);
+          ctx.drawImage(source, 0, 0, dstW, dstH);
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.82));
+          if (!blob) throw new Error('Could not convert image to JPEG.');
+          const baseName = (file.name || 'policy').replace(/\.[^.]+$/, '') || 'policy';
+          uploadFile = new File([blob], `${baseName}.jpg`, { type: 'image/jpeg' });
+        } catch (err) {
+          showUploadError(
+            'Could not read this image in your browser (HEIC may not be supported here). Please convert it to JPG/PNG or upload a PDF.'
+          );
+          return;
+        } finally {
+          if (source && typeof source.close === 'function') source.close();
+          if (objectUrl) URL.revokeObjectURL(objectUrl);
+        }
+      }
+
+      if (uploadFile.size > MAX_DEMO_BYTES) {
+        showUploadError(TOO_BIG_MSG);
+        return;
+      }
+
+      setProgressStage('parsing', `Uploading ${uploadFile.name}`);
       const form = new FormData();
-      form.append('file', file);
+      form.append('file', uploadFile);
       form.append('content_type', 'printed');
 
       try {
         const res = await fetch('/api/upload', { method: 'POST', body: form });
+        if (!res.ok) {
+          let errMsg = '';
+          try {
+            const rawText = await res.text();
+            if (rawText) {
+              try {
+                const errJson = JSON.parse(rawText);
+                if (errJson && typeof errJson.detail === 'string') errMsg = errJson.detail;
+              } catch (_) {
+                errMsg = res.status === 413 ? TOO_BIG_MSG : rawText.trim().slice(0, 240);
+              }
+            }
+          } catch (_) {
+            errMsg = '';
+          }
+          if (!errMsg) {
+            errMsg = res.status === 413
+              ? TOO_BIG_MSG
+              : `Upload failed (HTTP ${res.status}). Try a clearer PDF or photo.`;
+          }
+          throw new Error(errMsg);
+        }
         const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || 'Upload failed.');
         pollJob(data.job_id);
       } catch (err) {
-        clearInterval(state.elapsedTimer);
-        $('progressCard').classList.add('hidden');
-        $('uploadError').textContent = err.message || 'Upload failed. Try a clearer PDF or photo.';
-        $('uploadError').classList.remove('hidden');
+        showUploadError(err.message || 'Upload failed. Try a clearer PDF or photo.');
       }
     }
 
