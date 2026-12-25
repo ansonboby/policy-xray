@@ -38,9 +38,9 @@ Requirements for the Sarvam Year-End Hackathon 2026 release. Each maps to exactl
 
 ### Phase 4: Samples, Metrics, Docs, Demo & Submission
 
-- [ ] **SAMP-01**: Three pre-cached sample policies (LIC endowment, LIC money-back, ULIP with 5-year lock-in & charges note) load in one click from the landing page with zero API calls, with cited bonus rate footnotes for the traditional plans.
-- [ ] **EVAL-01**: Latency and field-level extraction accuracy are measured honestly across real/anonymized test cases (sample size clearly disclosed) and reported in `README.md`.
-- [ ] **SHIP-01**: `README.md` documents the 10 supported Indian languages, setup steps, architecture diagram, Sarvam stack table (product → `file:line`), bonus/surrender assumptions + disclaimer, measured latency/accuracy numbers, demo video link, and the live public link.
+- [x] **SAMP-01**: Three pre-cached sample policies (LIC endowment, LIC money-back, ULIP with 5-year lock-in & charges note) load in one click from the landing page with zero API calls, with cited bonus rate footnotes for the traditional plans.
+- [x] **EVAL-01**: Latency and field-level extraction accuracy are measured honestly across real/anonymized test cases (sample size clearly disclosed) and reported in `README.md`.
+- [x] **SHIP-01**: `README.md` documents the 10 supported Indian languages, setup steps, architecture diagram, Sarvam stack table (product → `file:line`), bonus/surrender assumptions + disclaimer, measured latency/accuracy numbers, demo video link, and the live public link.
 - [ ] **SHIP-02**: 60-second demo video (upload → verify/sliders → 3-way verdict → language switch / Bulbul voice → report card) is recorded and linked/ready for submission.
 - [ ] **SHIP-03**: Daily git commits span Dec 25–29, leaderboard items are completed honestly (only real repo-integrated Sarvam products ticked — 5–7 total; email `ansonboby@gmail.com`, feedback form, wall posts), and final hackathon submission is submitted by 18:00 IST Dec 29.
 
@@ -88,11 +88,11 @@ Deferred beyond the hackathon v1 release. Tracked here so they do not creep into
 | I18N-01 | Phase 3 | Complete |
 | ASK-01 | Phase 3 | Complete |
 | DEP-01 | Phase 3 | Ready (Dockerfile + render.yaml verified; awaiting cloud connect) |
-| SAMP-01 | Phase 4 | Pending |
-| EVAL-01 | Phase 4 | Pending |
-| SHIP-01 | Phase 4 | Pending |
-| SHIP-02 | Phase 4 | Pending |
-| SHIP-03 | Phase 4 | Pending |
+| SAMP-01 | Phase 4 | Complete |
+| EVAL-01 | Phase 4 | Complete |
+| SHIP-01 | Phase 4 | Complete (live URL/video slots marked pending deploy & record) |
+| SHIP-02 | Phase 4 | Script ready (`docs/DEMO-SCRIPT.md`); awaiting recording |
+| SHIP-03 | Phase 4 | In progress (Dec 25 pushed; daily commits Dec 26–29 + submit by 18:00 IST Dec 29) |
 
 **Coverage:**
 - v1 requirements: 25 total
