@@ -792,6 +792,7 @@
           <div id="previewVoiceStatus" class="meta-note" style="color:var(--carbon-muted);margin-top:6px;"></div>
         </div>
       </div>
+      <p id="landingAssumptionsFooter" class="meta-note" style="margin:8px 0 0;line-height:1.45;">Assumes ₹10L SA · 20y term · ₹50k/yr · 10 paid · vested ₹4L* · SV ₹3.5L* · future bonus ₹45/₹1,000 SA/yr · FAB at maturity · no tax/riders (*editable/estimate)</p>
 
       <!-- Hairline Sample Index Table -->
       <div class="ledger-section">
@@ -814,6 +815,8 @@
 
       <h2>Verify extracted fields</h2>
       <p class="subhead" style="margin-bottom:14px;">Every calculation runs deterministically on these inputs. Highlighted fields need review before continuing.</p>
+
+      <div id="verifyError" class="notice notice-err hidden" role="alert"></div>
 
       <div id="svPromptBanner" class="notice hidden">
         <svg class="ic" viewBox="0 0 24 24" style="margin-top:1px;"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
@@ -946,6 +949,12 @@
         <span id="verdictPolicyBadge" class="mono meta-note"></span>
       </div>
 
+      <div id="criticalReviewBanner" class="notice hidden no-print" role="status">
+        <svg class="ic" viewBox="0 0 24 24" style="margin-top:1px;"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <span id="criticalReviewText"></span>
+        <button id="criticalEditLink" type="button" style="background:none;border:none;padding:0;margin-left:auto;font:inherit;font-weight:600;color:inherit;text-decoration:underline;cursor:pointer;white-space:nowrap;">Edit fields →</button>
+      </div>
+
       <!-- Optical Carbon Tearsheet -->
       <div class="tearsheet" id="verdictTearsheet">
         <div class="ts-head">
@@ -990,6 +999,8 @@
           <audio id="voiceAudio" controls class="hidden"></audio>
         </div>
       </div>
+
+      <p id="verdictAssumptionsFooter" class="meta-note" style="margin:8px 0 0;line-height:1.45;">Assumes ₹10L SA · 20y term · ₹50k/yr · 10 paid · vested ₹4L* · SV ₹3.5L* · future bonus ₹45/₹1,000 SA/yr · FAB at maturity · no tax/riders (*editable/estimate)</p>
 
       <div id="voiceStatus" class="meta-note no-print" style="margin-top:8px;"></div>
       <div id="voiceTranscript" class="notice hidden no-print" style="background:var(--white);border-color:var(--rule);color:var(--ink-2);display:block;"></div>
@@ -1089,12 +1100,30 @@
   </div>
 
   <script>
+    const CRITICAL_FIELDS = [
+      'basic_sum_assured',
+      'premium_amount',
+      'policy_term_years',
+      'premium_paying_term_years',
+      'elapsed_years',
+      'premium_frequency',
+      'participating',
+    ];
+    const REQUIRED_FIELDS = [
+      ['f_basic_sum_assured', 'basic_sum_assured', 'Basic Sum Assured', (v) => v != null && Number.isFinite(v) && v > 0],
+      ['f_premium_amount', 'premium_amount', 'Installment Premium', (v) => v != null && Number.isFinite(v) && v > 0],
+      ['f_policy_term_years', 'policy_term_years', 'Policy term', (v) => v != null && Number.isFinite(v) && v >= 1],
+      ['f_elapsed_years', 'elapsed_years', 'Completed years', (v) => v != null && Number.isFinite(v) && v >= 0],
+    ];
+    const DEFAULT_ASSUMPTIONS_FOOTER = 'Assumes ₹10L SA · 20y term · ₹50k/yr · 10 paid · vested ₹4L* · SV ₹3.5L* · future bonus ₹45/₹1,000 SA/yr · FAB at maturity · no tax/riders (*editable/estimate)';
+
     const state = {
       lang: localStorage.getItem('pxr_lang') || 'en',
       languages: [],
       labels: {},
       previewSample: null,
       policy: null,
+      criticalReviewFields: [],
       assumptions: {
         base_bonus_per_1000: 45,
         upside_bonus_per_1000: 60,
@@ -1276,6 +1305,7 @@
       state.policy = data.policy;
       state.assumptions = data.assumptions;
       state.verdict = data.verdict;
+      state.criticalReviewFields = data.critical_review_fields || [];
       state.citation = data.citation || '';
       state.sourceMeta = 'Pre-cached';
       populateVerifyForm();
@@ -1345,6 +1375,7 @@
             state.policy = r.policy;
             state.assumptions = r.assumptions;
             state.verdict = r.verdict;
+            state.criticalReviewFields = [];
             state.citation = '';
             state.sourceMeta = r.cache_hit ? `Cache ${r.total_seconds.toFixed(3)}s` : `${r.total_seconds.toFixed(1)}s`;
             $('progressCard').classList.add('hidden');
@@ -1415,6 +1446,8 @@
         }
       });
 
+      $('verifyError').classList.add('hidden');
+      $('verifyError').textContent = '';
       $('svPromptBanner').classList.toggle('hidden', p.surrender_value != null);
 
       const notesEl = $('extractionNotes');
@@ -1437,16 +1470,18 @@
         const raw = $(id).value.trim();
         return raw === '' ? null : Number(raw);
       };
+      const termVal = numOrNull('f_policy_term_years');
+      const pptVal = numOrNull('f_premium_paying_term_years');
       state.policy = {
         ...state.policy,
         plan_name: $('f_plan_name').value.trim() || 'Policy',
         policy_type: $('f_policy_type').value,
         premium_frequency: $('f_premium_frequency').value,
-        basic_sum_assured: Number($('f_basic_sum_assured').value) || 1,
-        premium_amount: Number($('f_premium_amount').value) || 1,
-        policy_term_years: parseInt($('f_policy_term_years').value, 10) || 1,
-        premium_paying_term_years: parseInt($('f_premium_paying_term_years').value, 10) || 1,
-        elapsed_years: Math.max(0, Number($('f_elapsed_years').value) || 0),
+        basic_sum_assured: numOrNull('f_basic_sum_assured'),
+        premium_amount: numOrNull('f_premium_amount'),
+        policy_term_years: termVal == null ? null : parseInt(termVal, 10),
+        premium_paying_term_years: pptVal == null ? null : parseInt(pptVal, 10),
+        elapsed_years: numOrNull('f_elapsed_years'),
         surrender_value: numOrNull('f_surrender_value'),
         accrued_bonus: numOrNull('f_accrued_bonus'),
         guaranteed_additions: Number($('f_guaranteed_additions').value) || 0,
@@ -1467,7 +1502,30 @@
       };
     }
 
+    function showVerifyError(msg) {
+      const el = $('verifyError');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function findMissingRequiredFields() {
+      const missing = [];
+      for (const [id, key, label, ok] of REQUIRED_FIELDS) {
+        const raw = $(id).value.trim();
+        const val = raw === '' ? null : Number(raw);
+        if (!ok(val)) missing.push(label);
+      }
+      return missing;
+    }
+
     async function computeAndShowVerdict() {
+      $('verifyError').classList.add('hidden');
+      const missing = findMissingRequiredFields();
+      if (missing.length > 0) {
+        showVerifyError(`Cannot calculate verdict — enter valid value(s) for: ${missing.join(', ')}.`);
+        return;
+      }
       readFormIntoState();
       const btn = $('calcVerdictBtn');
       btn.disabled = true;
@@ -1481,10 +1539,11 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || 'Check policy term and PPT.');
         state.verdict = data.verdict;
+        state.criticalReviewFields = data.critical_review_fields || [];
         if (!state.verdict.supported) renderUnsupported(state.policy, state.verdict);
         else { renderVerdict(); showScreen('verdict'); await applyLanguage(state.lang, true); }
       } catch (err) {
-        alert(err.message || 'Could not compute verdict.');
+        showVerifyError(err.message || 'Could not compute verdict.');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Calculate verdict';
@@ -1503,13 +1562,69 @@
       }
     }
 
+    function fmtCompactRupee(n) {
+      if (n == null || Number.isNaN(n)) return '—';
+      if (n >= 100000) {
+        const l = n / 100000;
+        return '₹' + (Number.isInteger(l) ? l.toFixed(0) : l.toFixed(1).replace(/\.0$/, '')) + 'L';
+      }
+      if (n >= 1000) {
+        const k = n / 1000;
+        return '₹' + (Number.isInteger(k) ? k.toFixed(0) : k.toFixed(1).replace(/\.0$/, '')) + 'k';
+      }
+      return fmtINR(n);
+    }
+
+    function renderAssumptionsFooter() {
+      const p = state.policy;
+      const a = state.assumptions;
+      const isWorkedLic914 =
+        p.basic_sum_assured === 1000000 &&
+        p.policy_term_years === 20 &&
+        p.premium_amount === 50000 &&
+        p.premium_frequency === 'annual' &&
+        p.elapsed_years === 10 &&
+        p.accrued_bonus === 400000 &&
+        p.surrender_value === 350000 &&
+        a.base_bonus_per_1000 === 45;
+      if (isWorkedLic914) {
+        $('verdictAssumptionsFooter').textContent = DEFAULT_ASSUMPTIONS_FOOTER;
+        return;
+      }
+      const modeSuffix = { annual: 'yr', half_yearly: '6m', quarterly: 'qtr', monthly: 'mo', single: 'single' }[p.premium_frequency] || 'inst';
+      const vested = p.accrued_bonus != null ? ` · vested ${fmtCompactRupee(p.accrued_bonus)}*` : '';
+      const sv = p.surrender_value != null ? ` · SV ${fmtCompactRupee(p.surrender_value)}*` : ' · SV not entered';
+      const bonus = p.policy_type === 'ulip'
+        ? ` · charge drag ${(p.ulip_annual_charge_pct ?? 1.5).toFixed(1)}%/yr`
+        : ` · future bonus ₹${a.base_bonus_per_1000}/₹1,000 SA/yr · FAB at maturity`;
+      $('verdictAssumptionsFooter').textContent =
+        `Assumes ${fmtCompactRupee(p.basic_sum_assured)} SA · ${p.policy_term_years}y term · ${fmtCompactRupee(p.premium_amount)}/${modeSuffix} · ${p.elapsed_years} paid${vested}${sv}${bonus} · no tax/riders (*editable/estimate)`;
+    }
+
+    function renderCriticalReviewBanner() {
+      const flagged = new Set(state.policy.needs_review || []);
+      const critical = (state.criticalReviewFields && state.criticalReviewFields.length)
+        ? state.criticalReviewFields
+        : CRITICAL_FIELDS.filter((f) => flagged.has(f));
+      const banner = $('criticalReviewBanner');
+      if (critical.length > 0) {
+        const noun = critical.length === 1 ? 'field' : 'fields';
+        $('criticalReviewText').textContent = `${critical.length} ${noun} flagged for review — XIRR may change.`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
     function renderVerdict() {
       const p = state.policy;
       const v = state.verdict;
+      renderCriticalReviewBanner();
       $('verdictPlanTitle').textContent = p.plan_name;
       $('verdictPolicyBadge').textContent = p.policy_type === 'ulip' ? 'ULIP' : `LIC ${p.policy_term_years}y`;
       $('verdictSummaryText').textContent = v.plain_summary;
       $('newPolicyBanner').classList.toggle('hidden', !v.is_new_policy_illustration);
+      renderAssumptionsFooter();
 
       $('heroBaseVal').textContent = fmtLakhs(v.scenarios.base.maturity_value);
       $('heroBaseXirr').textContent = fmtPct(v.overall_xirr_base, 2);
@@ -1798,6 +1913,7 @@
       $('backToUploadBtn').addEventListener('click', () => showScreen('upload'));
       $('unsupHomeBtn').addEventListener('click', () => showScreen('upload'));
       $('editFieldsBtn').addEventListener('click', () => showScreen('verify'));
+      $('criticalEditLink').addEventListener('click', () => showScreen('verify'));
       $('trySampleCta').addEventListener('click', () => loadSample('lic_endowment_914', true));
 
       $('langSelect').addEventListener('change', (e) => applyLanguage(e.target.value, true));

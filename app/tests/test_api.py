@@ -115,3 +115,62 @@ def test_all_10_indian_language_tables_and_templates_are_native_script():
     assert "सरेंडर" in hi["path_surrender"]
     assert hi["path_continue"] == "जारी रखें"
     assert hi["breakeven_label"] == "ब्रेक-ईवन दर"
+
+
+def test_verdict_hard_blocks_missing_or_invalid_required_fields():
+    sample = client.get("/api/samples/lic_endowment_914").json()
+    for field in ("basic_sum_assured", "premium_amount", "policy_term_years", "elapsed_years"):
+        bad_policy = dict(sample["policy"])
+        bad_policy[field] = None
+        r = client.post("/api/verdict", json={"policy": bad_policy, "assumptions": sample["assumptions"]})
+        assert r.status_code == 422, f"expected 422 when {field} is None, got {r.status_code}"
+        assert field in r.json()["detail"], f"expected {field} named in error detail: {r.json()['detail']}"
+
+        omitted_policy = dict(sample["policy"])
+        omitted_policy.pop(field)
+        r2 = client.post("/api/verdict", json={"policy": omitted_policy, "assumptions": sample["assumptions"]})
+        assert r2.status_code == 422
+        assert field in r2.json()["detail"]
+
+    # Zero/negative basic_sum_assured also blocked; elapsed_years=0 remains valid
+    zero_sa = dict(sample["policy"])
+    zero_sa["basic_sum_assured"] = 0
+    assert client.post("/api/verdict", json={"policy": zero_sa, "assumptions": sample["assumptions"]}).status_code == 422
+
+
+def test_verdict_reports_critical_review_fields_and_ui_trust_gate():
+    sample = client.get("/api/samples/lic_endowment_914").json()
+    # Default LIC 914 only flags non-critical surrender_value
+    r_clean = client.post("/api/verdict", json={"policy": sample["policy"], "assumptions": sample["assumptions"]})
+    assert r_clean.status_code == 200
+    assert r_clean.json()["critical_review_count"] == 0
+    assert r_clean.json()["critical_review_fields"] == []
+
+    flagged_policy = dict(sample["policy"])
+    flagged_policy["needs_review"] = [
+        "surrender_value",  # non-critical — excluded from critical count
+        "basic_sum_assured",
+        "premium_paying_term_years",
+        "participating",
+    ]
+    r_flag = client.post("/api/verdict", json={"policy": flagged_policy, "assumptions": sample["assumptions"]})
+    assert r_flag.status_code == 200
+    body = r_flag.json()
+    assert body["critical_review_count"] == 3
+    assert body["critical_review_fields"] == [
+        "basic_sum_assured",
+        "premium_paying_term_years",
+        "participating",
+    ]
+
+    # Verify UI HTML includes trust gate banner, hard-block error container, and assumptions footer under both bands
+    home = client.get("/")
+    assert home.status_code == 200
+    expected_footer = (
+        "Assumes ₹10L SA · 20y term · ₹50k/yr · 10 paid · vested ₹4L* · SV ₹3.5L* · "
+        "future bonus ₹45/₹1,000 SA/yr · FAB at maturity · no tax/riders (*editable/estimate)"
+    )
+    assert home.text.count(expected_footer) >= 2
+    assert 'id="criticalReviewBanner"' in home.text
+    assert 'id="verifyError"' in home.text
+    assert "flagged for review — XIRR may change." in home.text

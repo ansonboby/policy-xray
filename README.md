@@ -159,6 +159,16 @@ On the degraded single-page JPEG (simulated from page 1 of `lic_jeevan_lakshya_b
 
 ## Assumptions & Disclaimer
 
+### Worked example (LIC 914) assumptions
+
+Under the pre-cached LIC New Endowment (914) sample inputs (`₹10L` basic SA, `20y` term / `20y` PPT, `₹50k/yr` annual premium, `10` years paid, `₹4L*` vested bonus, `₹3.5L*` surrender value, `₹45/₹1,000 SA/yr` future bonus, FAB at maturity, no tax/riders):
+
+```text
+IRR([-₹3.5L at t0, -₹50k at t0..9, +₹18.5L at t10]) = 10.49%
+```
+
+This **10.49%** figure is the **incremental return on surrender value plus remaining premiums** under those specific inputs — **not a universal LIC 914 rate**. (*Vested bonus and surrender value are editable/estimated inputs.)
+
 - **Bonus rate default:** `₹45 per ₹1,000 SA/yr` (editable `30–65`, suggested range `40–60`). Illustrative midpoint of typical participating endowment bonus declarations — verify against LIC's published bonus history for your exact plan number and term.
 - **Benchmarks:** Bank FD `7.0%`, Nifty 50 SIP `12.0%`, reinvestment rate `7.0%` (all editable).
 - **Surrender value:** Explicit user-editable input (never silently guessed in the final verdict).

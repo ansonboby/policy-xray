@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Optional
 from fastapi import FastAPI, File, Form, HTTPException, Response, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from finance.engine import analyze_policy
 from finance.schema import Assumptions, PolicySchema, VerdictResult
@@ -66,8 +66,61 @@ def _get_sarvam_client():
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
+CRITICAL_VERDICT_FIELDS = (
+    "basic_sum_assured",
+    "premium_amount",
+    "policy_term_years",
+    "premium_paying_term_years",
+    "elapsed_years",
+    "premium_frequency",
+    "participating",
+)
+REQUIRED_VERDICT_FIELDS = (
+    "basic_sum_assured",
+    "premium_amount",
+    "policy_term_years",
+    "elapsed_years",
+)
+
+
+def _critical_review_fields(policy: PolicySchema) -> List[str]:
+    flagged = set(policy.needs_review or [])
+    return [f for f in CRITICAL_VERDICT_FIELDS if f in flagged]
+
+
+def _validate_required_policy_fields(raw_policy: Dict[str, Any]) -> None:
+    if not isinstance(raw_policy, dict):
+        raise HTTPException(status_code=422, detail="Cannot compute verdict: policy payload must be an object.")
+    missing: List[str] = []
+    for field in REQUIRED_VERDICT_FIELDS:
+        val = raw_policy.get(field)
+        if val is None or val == "" or isinstance(val, bool):
+            missing.append(field)
+            continue
+        try:
+            num = float(val)
+        except (TypeError, ValueError):
+            missing.append(field)
+            continue
+        if field == "elapsed_years":
+            if num < 0:
+                missing.append(field)
+        elif field == "policy_term_years":
+            if num < 1:
+                missing.append(field)
+        else:
+            if num <= 0:
+                missing.append(field)
+    if missing:
+        joined = ", ".join(missing)
+        raise HTTPException(
+            status_code=422,
+            detail=f"Cannot compute verdict — missing or invalid required field(s): {joined}.",
+        )
+
+
 class VerdictRequest(BaseModel):
-    policy: PolicySchema
+    policy: Dict[str, Any]
     assumptions: Assumptions = Field(default_factory=Assumptions)
 
 
@@ -133,6 +186,7 @@ def api_get_sample(sample_id: str) -> Dict[str, Any]:
         if s["id"] == sample_id:
             policy = PolicySchema.model_validate(s["policy"])
             verdict = analyze_policy(policy, Assumptions())
+            critical = _critical_review_fields(policy)
             return {
                 "id": s["id"],
                 "citation": s["citation"],
@@ -141,6 +195,8 @@ def api_get_sample(sample_id: str) -> Dict[str, Any]:
                 "policy": policy.model_dump(mode="json"),
                 "verdict": verdict.model_dump(mode="json"),
                 "assumptions": Assumptions().model_dump(mode="json"),
+                "critical_review_fields": critical,
+                "critical_review_count": len(critical),
             }
     raise HTTPException(status_code=404, detail="Sample not found.")
 
@@ -271,8 +327,21 @@ def api_job_status(job_id: str) -> Dict[str, Any]:
 
 @app.post("/api/verdict")
 def api_verdict(req: VerdictRequest) -> Dict[str, Any]:
-    verdict: VerdictResult = analyze_policy(req.policy, req.assumptions)
-    return {"verdict": verdict.model_dump(mode="json")}
+    _validate_required_policy_fields(req.policy)
+    try:
+        policy = PolicySchema.model_validate(req.policy)
+    except ValidationError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Cannot compute verdict — invalid policy fields: {exc.errors()[0]['msg']}",
+        ) from exc
+    verdict: VerdictResult = analyze_policy(policy, req.assumptions)
+    critical = _critical_review_fields(policy)
+    return {
+        "verdict": verdict.model_dump(mode="json"),
+        "critical_review_fields": critical,
+        "critical_review_count": len(critical),
+    }
 
 
 @app.post("/api/labels")

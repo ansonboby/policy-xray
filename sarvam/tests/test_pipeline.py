@@ -278,3 +278,46 @@ def test_failed_parse_raises_clear_user_error(tmp_path: Path):
             cache_dir=tmp_path / "cache",
             poll_interval_seconds=0.0,
         )
+
+
+def test_rider_and_annuity_text_does_not_flip_endowment_from_prism(tmp_path: Path):
+    pdf = tmp_path / "rider_mentions.pdf"
+    pdf.write_bytes(b"%PDF-1.4 rider and annuity mentions")
+    md = (
+        "LIC's New Endowment Plan (Plan No. 914). Basic Sum Assured: Rs. 10,00,000. "
+        "Policy Term: 20 years. PPT: 20 years. Annual Premium: Rs. 50,000. "
+        "Optional rider available: LIC's Term Assurance Rider. "
+        "Maturity proceeds may optionally be taken in Annuity / Settlement instalments."
+    )
+    # Even if raw 105B JSON mistakenly picks "unsupported" because of rider/annuity text,
+    # confident Prism classification keeps PolicyType.ENDOWMENT.
+    llm_json = json.dumps(
+        {
+            "insurer": "LIC of India",
+            "plan_name": "LIC's New Endowment Plan",
+            "plan_number": "914",
+            "policy_type": "unsupported",
+            "participating": True,
+            "basic_sum_assured": 1000000,
+            "policy_term_years": 20,
+            "premium_paying_term_years": 20,
+            "premium_amount": 50000,
+            "premium_frequency": "annual",
+            "elapsed_years": 0,
+        }
+    )
+    fake = _FakeClient(
+        md_text=md,
+        prism_type="endowment",
+        prism_conf=0.93,
+        chat_outputs=[llm_json],
+    )
+    res = run_pipeline(
+        pdf,
+        client=fake,
+        cache_dir=tmp_path / "cache",
+        poll_interval_seconds=0.0,
+        http_get=lambda *_a, **_kw: _FakeHttpResp(_make_zip_bytes(md)),
+    )
+    assert res.policy.policy_type == PolicyType.ENDOWMENT
+    assert res.verdict.supported is True
