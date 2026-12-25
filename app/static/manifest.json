@@ -4,8 +4,8 @@
   "description": "See what your Indian life-insurance policy actually earns — in 20 seconds and your language.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FBF9F4",
-  "theme_color": "#0F2A22",
+  "background_color": "#F4F5F2",
+  "theme_color": "#0E1110",
   "orientation": "portrait",
   "icons": [
     {

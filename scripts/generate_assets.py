@@ -1,31 +1,31 @@
-"""Generate minimal crisp PWA icons (192x192 and 512x512) using Pillow."""
+"""Generate crisp minimalist PWA icons matching the Carbon + Cobalt ledger identity."""
 
 from pathlib import Path
 from PIL import Image, ImageDraw
 
 
 def draw_icon(size: int, out_path: Path) -> None:
-    img = Image.new("RGBA", (size, size), (15, 42, 34, 255))  # #0F2A22 forest ink
-    draw = ImageDraw.Draw(img)
+    img = Image.new("RGBA", (size, size), (14, 17, 16, 255))  # #0E1110 carbon
+    d = ImageDraw.Draw(img)
 
-    pad = int(size * 0.14)
-    # Soft inner rounded frame
-    draw.rounded_rectangle(
-        [pad, pad, size - pad, size - pad],
-        radius=int(size * 0.18),
-        outline=(110, 231, 183, 255),  # mint highlight
-        width=max(3, size // 28),
-    )
+    # Clean optical aperture frame
+    p = int(size * 0.16)
+    s = size - p
+    # Two ledger bars + one bold cobalt signal bar
+    bw = max(5, size // 16)
+    r = max(2, bw // 2)
+    x0 = int(size * 0.24)
+    d.rounded_rectangle([x0, int(size * 0.30), int(size * 0.76), int(size * 0.30) + bw], radius=r, fill=(244, 245, 242, 235))
+    d.rounded_rectangle([x0, int(size * 0.46), int(size * 0.64), int(size * 0.46) + bw], radius=r, fill=(29, 78, 216, 255))  # #1D4ED8 cobalt
+    d.rounded_rectangle([x0, int(size * 0.62), int(size * 0.50), int(size * 0.62) + bw], radius=r, fill=(244, 245, 242, 160))
 
-    # Stylized document lines (X-ray scan vibe)
-    lx = int(size * 0.28)
-    rx = int(size * 0.72)
-    for i, frac in enumerate([0.32, 0.44, 0.56, 0.68]):
-        y = int(size * frac)
-        end_x = rx if i != 3 else int(size * 0.56)
-        col = (251, 249, 244, 220) if i != 1 else (245, 183, 66, 255)  # amber scan bar
-        h = max(4, size // 22)
-        draw.rounded_rectangle([lx, y - h // 2, end_x, y + h // 2], radius=h // 2, fill=col)
+    # Crisp corner registration ticks (optical plate)
+    tl = int(size * 0.11)
+    tw = max(2, size // 36)
+    col = (244, 245, 242, 95)
+    for (cx, cy, dx, dy) in [(p, p, 1, 1), (s, p, -1, 1), (p, s, 1, -1), (s, s, -1, -1)]:
+        d.line([(cx, cy), (cx + dx * tl, cy)], fill=col, width=tw)
+        d.line([(cx, cy), (cx, cy + dy * tl)], fill=col, width=tw)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_path, "PNG")
@@ -34,7 +34,7 @@ def draw_icon(size: int, out_path: Path) -> None:
 def main() -> None:
     draw_icon(192, Path("app/static/icon-192.png"))
     draw_icon(512, Path("app/static/icon-512.png"))
-    print("Generated app/static/icon-192.png and icon-512.png")
+    print("Generated Carbon + Cobalt PWA icons.")
 
 
 if __name__ == "__main__":

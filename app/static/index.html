@@ -3,65 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0E241E" />
+  <meta name="theme-color" content="#0E1110" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png" />
   <link rel="apple-touch-icon" href="/static/icon-192.png" />
-  <title>Policy X-ray — What Your LIC Policy Actually Earns</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Policy X-ray — Real returns on your Indian life insurance</title>
   <style>
     :root {
-      --bg: #FAF8F3;
-      --surface: #FFFFFF;
-      --surface-soft: #F2EEE5;
-      --film: #0E241E;
-      --film-line: rgba(250, 248, 243, 0.14);
-      --film-muted: rgba(250, 248, 243, 0.68);
-      --film-mint: #6EE7B7;
-      --ink: #0E241E;
-      --ink-muted: #50635C;
-      --line: #E2DCD0;
-      --accent: #0E7C5B;
-      --accent-dark: #0A5E45;
-      --accent-soft: #E8F3EE;
-      --warn-ink: #854D0E;
-      --warn-bg: #FEF9E7;
-      --warn-line: #E8C56B;
-      --err-ink: #991B1B;
-      --err-bg: #FEF2F2;
-      --err-line: #DC2626;
-      --radius: 14px;
-      --radius-sm: 10px;
+      --paper: #F4F5F2;
+      --white: #FFFFFF;
+      --wash: #EAECE7;
+      --rule: #D6D9D1;
+      --rule-strong: #BFC4BA;
+
+      --carbon: #0E1110;
+      --carbon-2: #171C1A;
+      --carbon-rule: rgba(244, 245, 242, 0.14);
+      --carbon-muted: rgba(244, 245, 242, 0.62);
+      --carbon-ink: #F4F5F2;
+
+      --ink: #0E1110;
+      --ink-2: #2D3532;
+      --muted: #59635F;
+
+      --cobalt: #1D4ED8;
+      --cobalt-dark: #1E40AF;
+      --cobalt-soft: #EBF1FE;
+      --cobalt-on-dark: #93B4FF;
+
+      --ochre: #92400E;
+      --ochre-bg: #FEF7E6;
+      --ochre-rule: #E3BE6F;
+
+      --danger: #991B1B;
+      --danger-bg: #FEF2F2;
+      --danger-rule: #E6A8A8;
+
+      --font-display: 'Fraunces', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Bengali', 'Noto Sans Malayalam', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Gujarati', 'Noto Sans Oriya', 'Noto Sans Gurmukhi', Georgia, serif;
+      --font-sans: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Bengali', 'Noto Sans Malayalam', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Gujarati', 'Noto Sans Oriya', 'Noto Sans Gurmukhi', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --r-xs: 4px;
+      --r-sm: 8px;
+      --r-md: 12px;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    button, input, select, textarea { font-family: inherit; }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    ::selection { background: var(--cobalt); color: #FFFFFF; }
 
     html, body {
       margin: 0;
       padding: 0;
       max-width: 100%;
       overflow-x: hidden;
-      background: var(--bg);
+      background: var(--paper);
       color: var(--ink);
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Bengali', 'Noto Sans Malayalam', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Gujarati', 'Noto Sans Oriya', 'Noto Sans Gurmukhi', 'Noto Sans', sans-serif;
-      line-height: 1.45;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      caret-color: var(--cobalt);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scrollbar-color: var(--rule-strong) transparent;
+      scrollbar-width: thin;
     }
 
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
     .num { font-variant-numeric: tabular-nums; }
 
-    /* Sticky Header + Language Picker */
-    .topbar {
+    /* Icons */
+    .ic {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* Sticky Masthead — light, calm, architectural */
+    .masthead {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--film);
-      color: #FAF8F3;
-      border-bottom: 1px solid var(--film-line);
+      background: rgba(244, 245, 242, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
     }
-    .topbar-inner {
-      max-width: 1020px;
+    .masthead-inner {
+      max-width: 1080px;
       margin: 0 auto;
       padding: 10px 16px;
       display: flex;
@@ -69,326 +117,372 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand {
+    .wordmark {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      color: #FAF8F3;
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: -0.02em;
-      cursor: pointer;
       border: none;
-      background: none;
-      padding: 0;
+      background: transparent;
+      padding: 4px 0;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15.5px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
       white-space: nowrap;
     }
-    .brand-icon { width: 26px; height: 26px; border-radius: 7px; display: block; }
+    .wordmark img { width: 24px; height: 24px; border-radius: 5px; display: block; }
+
+    .lang-picker {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
     .lang-select {
       appearance: none;
-      background: rgba(255, 255, 255, 0.11);
-      color: #FAF8F3;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 9px;
-      padding: 7px 26px 7px 11px;
+      -webkit-appearance: none;
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r-sm);
+      padding: 7px 30px 7px 11px;
       font-size: 13px;
       font-weight: 600;
-      min-height: 38px;
-      max-width: 152px;
+      min-height: 36px;
+      max-width: 154px;
       cursor: pointer;
-      background-image: linear-gradient(45deg, transparent 50%, #D1FAE5 50%), linear-gradient(135deg, #D1FAE5 50%, transparent 50%);
-      background-position: calc(100% - 14px) 15px, calc(100% - 9px) 15px;
-      background-size: 5px 5px, 5px 5px;
-      background-repeat: no-repeat;
+      transition: border-color 140ms var(--ease-out);
     }
-    .lang-select option { color: var(--ink); background: #FFFFFF; }
+    .lang-picker .ic {
+      position: absolute;
+      right: 9px;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      color: var(--muted);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .lang-select:hover { border-color: var(--ink); }
+    }
 
-    /* Shell */
-    .app {
+    /* Layout Container */
+    .shell {
       width: 100%;
-      max-width: 1020px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 18px 16px 104px;
+      padding: 20px 16px 104px;
     }
-    .narrow { max-width: 640px; margin: 0 auto; }
+    .narrow { max-width: 680px; margin: 0 auto; }
 
     .screen { display: none; }
     .screen.active { display: block; }
 
-    /* Typography */
+    /* Display Type */
     h1 {
-      margin: 0 0 8px;
-      font-size: clamp(28px, 6.2vw, 44px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      font-weight: 800;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(32px, 7.6vw, 56px);
+      line-height: 1.04;
+      letter-spacing: -0.028em;
+      margin: 0 0 12px;
+      text-wrap: balance;
+      color: var(--ink);
     }
     h2 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(22px, 5vw, 28px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
       margin: 0 0 6px;
-      font-size: 20px;
-      line-height: 1.22;
-      letter-spacing: -0.02em;
-      font-weight: 750;
     }
-    h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 750; letter-spacing: -0.01em; }
-    .lead { margin: 0 0 14px; font-size: 14.5px; color: var(--ink-muted); }
-    .kicker {
-      font-size: 11px;
+    h3 {
+      font-size: 14px;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+      margin: 0 0 4px;
+    }
+    .subhead {
+      margin: 0 0 20px;
+      font-size: 15.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 52ch;
     }
 
-    /* Dark Ink "X-ray Film" Band */
-    .xray-film {
-      background:
-        repeating-linear-gradient(
-          0deg,
-          rgba(255, 255, 255, 0.025) 0px,
-          rgba(255, 255, 255, 0.025) 1px,
-          transparent 1px,
-          transparent 4px
-        ),
-        linear-gradient(155deg, #102B23 0%, #0B1D18 100%);
-      color: #FAF8F3;
-      border-radius: var(--radius);
-      padding: 18px 18px 16px;
-      border: 1px solid rgba(110, 231, 183, 0.16);
-      box-shadow: 0 10px 28px rgba(14, 36, 30, 0.16);
+    /* Landing Opening — clean vertical editorial flow on mobile, wide balanced stack on desktop */
+    .landing-top {
+      max-width: 820px;
+      margin: 0 0 18px;
     }
-    .film-top {
+    .action-cluster {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
       gap: 10px;
-      font-size: 12px;
-      color: var(--film-muted);
-      margin-bottom: 10px;
+      margin-bottom: 18px;
     }
-    .film-tag {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--film-mint);
-    }
-    .film-hero {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px 14px;
-      margin: 2px 0 14px;
-    }
-    .film-big {
-      font-size: clamp(38px, 10.5vw, 58px);
-      line-height: 1;
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      color: #FFFFFF;
-    }
-    .film-xirr {
-      font-size: clamp(19px, 4.8vw, 26px);
-      font-weight: 700;
-      color: var(--film-mint);
-      letter-spacing: -0.02em;
-    }
-    .film-xirr small {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--film-muted);
-      margin-left: 3px;
-    }
-    .film-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--film-line);
-      padding-top: 12px;
-      gap: 8px;
-    }
-    .film-cell {
-      padding-right: 6px;
-    }
-    .film-cell + .film-cell {
-      border-left: 1px solid var(--film-line);
-      padding-left: 10px;
-    }
-    .film-k {
-      font-size: 10.5px;
-      color: var(--film-muted);
-      margin-bottom: 2px;
-      line-height: 1.25;
-    }
-    .film-v {
-      font-size: 15px;
-      font-weight: 750;
-      color: #FFFFFF;
-    }
-    .film-r {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--film-mint);
-    }
-    .film-foot {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--film-line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .film-voice-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 36px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(110, 231, 183, 0.38);
-      background: rgba(14, 124, 91, 0.28);
-      color: #FFFFFF;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .film-voice-btn:hover { background: rgba(14, 124, 91, 0.5); }
-
-    /* Landing Grid (mobile single col, desktop 2-col editorial) */
-    .landing-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-    @media (min-width: 860px) {
-      .app { padding-top: 32px; }
-      .landing-grid {
-        grid-template-columns: 1.05fr 0.95fr;
-        gap: 36px;
+    @media (min-width: 620px) {
+      .shell { padding: 26px 24px 104px; }
+      .action-cluster {
+        flex-direction: row;
         align-items: center;
+        flex-wrap: nowrap;
+        gap: 10px;
       }
+      .action-cluster .btn-primary { width: auto; min-width: 176px; padding: 0 24px; }
+      .upload-pair { display: inline-flex; width: auto; gap: 8px; }
+      .upload-pair .btn { width: auto; padding: 0 18px; }
     }
 
-    /* Buttons */
+    /* Buttons — Emil Kowalski tactile feedback */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       width: 100%;
-      min-height: 48px;
-      padding: 12px 16px;
-      border-radius: var(--radius-sm);
-      border: none;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.08s ease;
-    }
-    .btn:active { transform: scale(0.988); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary { background: var(--accent); color: #FFFFFF; }
-    .btn-primary:hover { background: var(--accent-dark); }
-    .btn-dark { background: var(--ink); color: #FAF8F3; }
-    .btn-outline {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--line);
-    }
-    .btn-outline:hover { border-color: var(--ink-muted); }
-    .btn-ghost {
-      background: transparent;
-      border: none;
-      color: var(--ink-muted);
-      width: auto;
-      min-height: 40px;
-      padding: 6px 2px;
-      font-size: 13.5px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: var(--r-sm);
+      border: 1px solid transparent;
+      font-size: 14.5px;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+      white-space: nowrap;
     }
-    .btn-ghost:hover { color: var(--ink); }
-    .btn-sm { min-height: 44px; padding: 9px 12px; font-size: 13.5px; }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-    /* Secondary Upload Strip */
-    .upload-strip {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-    }
-    .upload-strip.dragover { background: var(--accent-soft); border-radius: var(--radius-sm); padding: 10px; }
-    .upload-hint { font-size: 12px; color: var(--ink-muted); margin-top: 8px; }
-    .file-input-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-
-    /* Other Samples (clean hairline list) */
-    .sample-list {
-      margin-top: 20px;
-      border-top: 1px solid var(--line);
-    }
-    .sample-list-head {
-      padding: 12px 0 6px;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-    .sample-row {
-      width: 100%;
+    .btn:active { transform: scale(0.975); }
+    .btn:disabled { opacity: 0.52; cursor: not-allowed; }
+    .btn-primary { background: var(--cobalt); color: #FFFFFF; }
+    .btn-dark { background: var(--carbon); color: var(--carbon-ink); }
+    .btn-outline { background: var(--white); color: var(--ink); border-color: var(--rule-strong); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: transparent;
       border: none;
-      border-bottom: 1px solid var(--line);
-      padding: 12px 2px;
+      padding: 6px 0;
+      min-height: 40px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 140ms var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover { background: var(--cobalt-dark); }
+      .btn-dark:hover { background: #1D2422; }
+      .btn-outline:hover { border-color: var(--ink); }
+      .btn-ghost:hover { color: var(--ink); }
+    }
+    .upload-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    .file-input-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+    /* Signature Optical Tearsheet Band (Carbon Black — zero fake stripes!) */
+    .tearsheet {
+      background: var(--carbon);
+      color: var(--carbon-ink);
+      border-radius: var(--r-md);
+      padding: 20px 18px 18px;
+      border: 1px solid #222927;
+    }
+    @media (min-width: 720px) {
+      .tearsheet { padding: 22px 28px 18px; }
+    }
+    .ts-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--carbon-rule);
+      font-size: 13px;
+      color: var(--carbon-muted);
+    }
+    .ts-plan { font-weight: 600; color: var(--carbon-ink); min-width: 0; }
+    .ts-head-tag { white-space: nowrap; flex-shrink: 0; }
+    .ts-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--carbon-rule);
+    }
+    @media (min-width: 720px) {
+      .ts-main {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: end;
+        gap: 28px;
+        padding: 20px 0;
+      }
+    }
+    .ts-figure-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: nowrap;
+      gap: 12px;
+    }
+    .ts-big {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(40px, 10.8vw, 60px);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .ts-rate {
+      font-family: var(--font-mono);
+      font-size: clamp(16px, 4.2vw, 21px);
+      font-weight: 500;
+      color: var(--cobalt-on-dark);
+      white-space: nowrap;
+    }
+    .ts-rate span {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--carbon-muted);
+      margin-left: 4px;
+      font-weight: 500;
+    }
+    .ts-scenarios {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .ts-sc {
+      padding-left: 10px;
+      border-left: 1px solid var(--carbon-rule);
+    }
+    .ts-sc:first-child { padding-left: 0; border-left: none; }
+    .ts-sc-label { font-size: 11.5px; color: var(--carbon-muted); margin-bottom: 4px; line-height: 1.25; }
+    .ts-sc-val { font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: #FFFFFF; }
+    .ts-sc-pct { font-family: var(--font-mono); font-size: 12px; color: var(--cobalt-on-dark); margin-top: 2px; }
+
+    /* Crisp SVG comparison bars inside tearsheet */
+    .ts-chart { padding-top: 14px; }
+    #verdictTearsheet .ts-chart { padding-top: 12px; }
+    #verdictTearsheet .ts-chart-head { margin-top: 0; padding-top: 0; border-top: none; }
+    .ts-chart-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--carbon-rule);
+    }
+    .ts-chart-note { font-size: 12.5px; color: var(--carbon-muted); }
+    .ts-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: var(--r-xs);
+      border: 1px solid rgba(147, 180, 255, 0.45);
+      background: rgba(29, 78, 216, 0.24);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out);
+    }
+    .ts-play:active { transform: scale(0.97); }
+    @media (hover: hover) and (pointer: fine) {
+      .ts-play:hover { background: rgba(29, 78, 216, 0.48); }
+    }
+    .ts-play:disabled { opacity: 0.55; cursor: not-allowed; }
+    .ts-bar-row {
+      display: grid;
+      grid-template-columns: 112px 1fr 78px;
+      align-items: center;
       gap: 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+    .ts-bar-row:last-child { margin-bottom: 0; }
+    .ts-bar-name { color: var(--carbon-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ts-bar-row.best .ts-bar-name { color: #FFFFFF; font-weight: 600; }
+    .ts-bar-track { height: 7px; background: rgba(255, 255, 255, 0.1); border-radius: 2px; overflow: hidden; }
+    .ts-bar-fill { height: 100%; background: rgba(244, 245, 242, 0.36); transition: width 360ms var(--ease-out); }
+    .ts-bar-row.best .ts-bar-fill { background: var(--cobalt-on-dark); }
+    .ts-bar-val { font-family: var(--font-mono); text-align: right; color: #FFFFFF; font-size: 12.5px; font-weight: 500; }
+
+    /* Sample Ledger Table (Zero SaaS cards!) */
+    .ledger-section { margin-top: 32px; }
+    .ledger-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--ink);
+      margin-bottom: 0;
+    }
+    .ledger-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      padding: 15px 2px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 16px;
+      align-items: center;
       text-align: left;
       cursor: pointer;
-      min-height: 54px;
-      color: var(--ink);
+      min-height: 60px;
+      transition: background-color 140ms var(--ease-out);
     }
-    .sample-row:hover .sample-title { color: var(--accent-dark); }
-    .sample-title { font-size: 14.5px; font-weight: 700; }
-    .sample-sub { font-size: 12.5px; color: var(--ink-muted); }
-    .sample-arrow { color: var(--accent); font-size: 16px; font-weight: 700; flex-shrink: 0; }
-
-    /* Flat Panel */
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+    @media (hover: hover) and (pointer: fine) {
+      .ledger-row:hover { background: var(--wash); padding-left: 10px; padding-right: 10px; }
     }
-    .panel-soft {
-      background: var(--surface-soft);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-    }
-    .note-warn {
-      background: var(--warn-bg);
-      border-left: 3px solid var(--warn-line);
-      color: var(--warn-ink);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      margin: 12px 0;
-    }
-    .note-err {
-      background: var(--err-bg);
-      border-left: 3px solid var(--err-line);
-      color: var(--err-ink);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      padding: 10px 12px;
+    .ledger-name { font-size: 15px; font-weight: 600; color: var(--ink); }
+    .ledger-sub { font-size: 13px; color: var(--muted); margin-top: 1px; }
+    .ledger-action {
       font-size: 13px;
-      margin: 12px 0;
+      font-weight: 600;
+      color: var(--cobalt);
+      white-space: nowrap;
     }
 
-    /* Progress Steps */
+    /* Notices — full hairline border, zero one-sided stripe bars */
+    .notice {
+      border: 1px solid var(--ochre-rule);
+      background: var(--ochre-bg);
+      color: var(--ochre);
+      border-radius: var(--r-sm);
+      padding: 11px 13px;
+      font-size: 13px;
+      line-height: 1.45;
+      margin: 14px 0;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+    .notice-err {
+      border-color: var(--danger-rule);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Upload Progress */
+    .progress-panel {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-sm);
+      padding: 16px;
+      margin: 12px 0;
+    }
     .progress-list { list-style: none; padding: 0; margin: 10px 0 4px; }
     .progress-item {
       display: flex;
@@ -396,145 +490,167 @@
       gap: 10px;
       font-size: 13.5px;
       padding: 5px 0;
-      color: var(--ink-muted);
+      color: var(--muted);
     }
-    .progress-item.done { color: var(--accent-dark); font-weight: 600; }
-    .progress-item.active { color: var(--ink); font-weight: 700; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
-    .progress-item.done .dot { background: var(--accent); }
-    .progress-item.active .dot { background: var(--accent); box-shadow: 0 0 0 4px rgba(14, 124, 91, 0.22); }
+    .progress-item.done { color: var(--cobalt-dark); font-weight: 600; }
+    .progress-item.active { color: var(--ink); font-weight: 600; }
+    .step-mark {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid var(--rule-strong);
+      flex-shrink: 0;
+    }
+    .progress-item.done .step-mark { background: var(--cobalt); border-color: var(--cobalt); }
+    .progress-item.active .step-mark { background: var(--ink); border-color: var(--ink); }
 
-    /* Form Fields */
-    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .field { margin-bottom: 11px; }
+    /* Verify Form */
+    .form-sheet {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-md);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { margin-bottom: 4px; }
     .field-full { grid-column: 1 / -1; }
     .field label {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
+      align-items: baseline;
       gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 5px;
     }
-    .flag-txt { font-size: 10.5px; font-weight: 700; color: var(--warn-ink); white-space: nowrap; }
-    .field input[type="text"],
-    .field input[type="number"],
-    .field select {
+    .flag-txt { font-size: 11px; font-weight: 600; color: var(--ochre); white-space: nowrap; }
+    .field input[type="text"], .field input[type="number"], .field select {
       width: 100%;
       min-height: 44px;
       padding: 9px 11px;
-      font-size: 15px;
-      border-radius: 9px;
-      border: 1px solid var(--line);
-      background: #FFFFFF;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r-xs);
+      background: var(--white);
       color: var(--ink);
       font-variant-numeric: tabular-nums;
+      transition: border-color 140ms var(--ease-out);
     }
-    .field input:focus, .field select:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(14, 124, 91, 0.14);
-    }
+    .field input:focus, .field select:focus { border-color: var(--cobalt); outline: none; }
     .field.needs-review input, .field.needs-review select {
-      border-color: var(--warn-line);
-      background: var(--warn-bg);
+      border-color: var(--ochre-rule);
+      background: var(--ochre-bg);
     }
     .snippet {
+      font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--ink-muted);
-      margin-top: 3px;
-      padding-left: 7px;
-      border-left: 2px solid var(--line);
+      color: var(--muted);
+      margin-top: 4px;
       word-break: break-word;
     }
+    .range-wrap { margin: 8px 0 14px; }
+    .range-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    input[type="range"] { width: 100%; accent-color: var(--cobalt); height: 28px; cursor: pointer; }
+    .check-row { display: flex; align-items: center; gap: 10px; font-size: 13.5px; padding: 7px 0; cursor: pointer; }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--cobalt); flex-shrink: 0; }
 
-    /* Slider & Checks */
-    .range-wrap { margin: 8px 0 12px; }
-    .range-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-    input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; cursor: pointer; }
-    .check-row { display: flex; align-items: center; gap: 10px; font-size: 13px; padding: 7px 0; cursor: pointer; }
-    .check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
-
-    /* Verdict Headline Summary & Hairline Rate Strip */
-    .verdict-summary {
-      font-size: 15px;
-      line-height: 1.5;
-      margin: 14px 0 0;
-      color: var(--ink);
+    /* Verdict Reading Flow */
+    .verdict-prose {
+      font-size: 16px;
+      line-height: 1.62;
+      color: var(--ink-2);
+      margin: 20px 0 0;
+      max-width: 62ch;
     }
-    .metric-strip {
+    .metric-ledger {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 12px 0;
-      margin: 14px 0 0;
-      gap: 8px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin: 20px 0;
+      padding: 14px 0;
+      gap: 10px;
     }
     .metric-cell + .metric-cell {
-      border-left: 1px solid var(--line);
-      padding-left: 10px;
+      border-left: 1px solid var(--rule);
+      padding-left: 12px;
     }
-    .metric-k { font-size: 11px; color: var(--ink-muted); margin-bottom: 2px; line-height: 1.25; }
-    .metric-v { font-size: 16px; font-weight: 800; color: var(--ink); }
+    .metric-k { font-size: 11.5px; color: var(--muted); margin-bottom: 3px; line-height: 1.25; }
+    .metric-v { font-family: var(--font-mono); font-size: 15.5px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; white-space: nowrap; }
 
-    /* 3 Futures Hairline Rows (zero nested cards!) */
-    .future-row { padding: 12px 0; border-bottom: 1px solid var(--line); }
-    .future-row:first-child { padding-top: 4px; }
-    .future-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    /* 3 Futures Ledger */
+    .futures-block {
+      margin: 22px 0;
+      border-top: 1px solid var(--ink);
+    }
+    .futures-head { padding: 12px 0 4px; }
+    .futures-sub { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .future-row {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--rule);
+    }
     .future-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-    .future-name { font-size: 14.5px; font-weight: 700; color: var(--ink); }
-    .future-row.best .future-name { color: var(--accent-dark); }
-    .future-total { font-size: 16.5px; font-weight: 800; color: var(--ink); }
-    .bar-track {
-      height: 6px;
-      background: var(--surface-soft);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 7px 0 5px;
-    }
-    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
-    .bar-fill.muted { background: #9FB0A9; }
-    .future-meta { font-size: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .future-name { font-size: 15px; font-weight: 600; color: var(--ink); }
+    .future-row.best .future-name { color: var(--cobalt-dark); }
+    .future-total { font-family: var(--font-mono); font-size: 16.5px; font-weight: 600; color: var(--ink); }
+    .bar-track { height: 5px; background: var(--wash); border-radius: 2px; overflow: hidden; margin: 8px 0 6px; }
+    .bar-fill { height: 100%; background: var(--rule-strong); }
+    .future-row.best .bar-fill { background: var(--cobalt); }
+    .future-meta { font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
-    /* Audio & Ask Aloud */
-    audio { width: 100%; margin-top: 10px; height: 42px; }
+    /* Ask Aloud & Secondary Sections */
+    .section-band {
+      padding: 18px 0;
+      border-top: 1px solid var(--rule);
+    }
     .ask-row { display: flex; gap: 8px; margin-top: 10px; }
     .ask-row input {
       flex: 1;
       min-width: 0;
       min-height: 44px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 8px 11px;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r-sm);
+      padding: 8px 12px;
+      background: var(--white);
       font-size: 14px;
     }
     .mic-btn {
-      min-width: 54px;
+      min-width: 48px;
       min-height: 44px;
-      padding: 0 12px;
-      border-radius: 9px;
-      border: none;
-      background: var(--ink);
-      color: #FAF8F3;
-      font-weight: 700;
-      font-size: 13.5px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--carbon);
+      background: var(--carbon);
+      color: var(--carbon-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
     }
-    .mic-btn.recording { background: var(--err-line); }
+    .mic-btn.recording { background: var(--danger); border-color: var(--danger); }
 
-    /* Details */
+    audio { width: 100%; margin-top: 12px; height: 40px; }
+
+    .export-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .agent-sheet {
+      margin-top: 12px;
+      padding: 14px;
+      border: 1px solid var(--rule);
+      border-radius: var(--r-sm);
+      background: var(--white);
+    }
+    .agent-sheet ol { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5; }
+    .agent-sheet li { margin-bottom: 6px; }
+
     details {
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 12px 2px;
-      margin-bottom: 12px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 12px 0;
+      margin: 8px 0 14px;
     }
     summary {
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -543,129 +659,143 @@
       min-height: 28px;
     }
     summary::-webkit-details-marker { display: none; }
-    .formula-row { font-size: 12px; color: var(--ink-muted); padding: 4px 0; border-bottom: 1px dashed var(--line); }
+    .formula-row { font-size: 12px; color: var(--muted); padding: 5px 0; border-bottom: 1px dashed var(--rule); }
     .formula-row:last-child { border-bottom: none; }
-    .formula-row code { font-size: 11px; color: var(--ink); background: var(--surface-soft); padding: 1px 4px; border-radius: 4px; }
+    .formula-row code { font-family: var(--font-mono); font-size: 11px; color: var(--ink); }
 
-    .agent-sheet { margin-top: 10px; padding: 12px; border-radius: var(--radius-sm); background: var(--surface-soft); }
-    .agent-sheet ol { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
-    .agent-sheet li { margin-bottom: 5px; }
-
-    /* Sticky Bottom Action on Verify */
     .sticky-cta {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 30;
-      background: rgba(250, 248, 243, 0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--line);
+      background: rgba(244, 245, 242, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--rule);
       padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
     }
-    .sticky-cta-inner { max-width: 640px; margin: 0 auto; }
+    .sticky-cta-inner { max-width: 680px; margin: 0 auto; }
 
-    .meta-mono { font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-    .disclaimer { font-size: 11.5px; color: var(--ink-muted); text-align: center; padding: 10px 4px; margin: 0; }
+    .meta-note { font-size: 12px; color: var(--muted); }
+    .disclaimer { font-size: 12px; color: var(--muted); padding: 14px 0 6px; margin: 0; }
     .hidden { display: none !important; }
 
+    .upload-strip.dragover .upload-pair { outline: 2px dashed var(--cobalt); outline-offset: 6px; border-radius: var(--r-sm); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+
     @media print {
-      .topbar, .sticky-cta, .no-print { display: none !important; }
+      .masthead, .sticky-cta, .no-print { display: none !important; }
       body { background: #FFFFFF; }
-      .app { max-width: 100%; padding: 0; }
-      .xray-film { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .shell { max-width: 100%; padding: 0; }
+      .tearsheet { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <button class="brand" id="homeBtn" type="button" aria-label="Policy X-ray Home">
-        <img src="/static/icon-192.png" alt="" class="brand-icon" />
+  <header class="masthead">
+    <div class="masthead-inner">
+      <button class="wordmark" id="homeBtn" type="button" aria-label="Policy X-ray Home">
+        <img src="/static/icon-192.png" alt="" />
         <span>Policy X-ray</span>
       </button>
-      <select id="langSelect" class="lang-select" aria-label="Language"></select>
+      <div class="lang-picker">
+        <select id="langSelect" class="lang-select" aria-label="Language"></select>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
     </div>
   </header>
 
-  <main class="app">
-    <!-- SCREEN 1: LANDING WITH ABOVE-THE-FOLD PAYOFF -->
+  <main class="shell">
+    <!-- SCREEN 1: LANDING -->
     <section id="screen-upload" class="screen active">
-      <div class="landing-grid">
-        <div>
-          <div class="kicker">Deterministic XIRR · 10 Indian languages</div>
-          <h1>See what your LIC policy actually earns.</h1>
-          <p class="lead">Upload any policy PDF or phone photo. Verify the extracted lines, compare all 3 futures at maturity, and hear the verdict in your language.</p>
+      <div class="landing-top">
+        <h1>What your LIC policy really earns.</h1>
+        <p class="subhead">Upload a policy PDF or phone photo. Verify the extracted schedule lines, compare all three maturity outcomes in pure Python, and listen in ten Indian languages.</p>
 
-          <button id="trySampleCta" class="btn btn-primary" type="button">Try a sample →</button>
-
-          <div id="uploadDropzone" class="upload-strip">
-            <input id="cameraInput" class="file-input-hidden" type="file" accept="image/*" capture="environment" />
-            <input id="fileInput" class="file-input-hidden" type="file" accept=".pdf,image/png,image/jpeg,image/*" />
-            <div class="btn-row">
-              <button id="takePhotoBtn" class="btn btn-outline btn-sm" type="button">Take Photo</button>
-              <button id="uploadFileBtn" class="btn btn-outline btn-sm" type="button">Upload PDF</button>
-            </div>
-            <div class="upload-hint">PDF, PNG, or JPG · Zero LLM math · Uploads stay private</div>
+        <div id="uploadDropzone" class="action-cluster upload-strip">
+          <input id="cameraInput" class="file-input-hidden" type="file" accept="image/*" capture="environment" />
+          <input id="fileInput" class="file-input-hidden" type="file" accept=".pdf,image/png,image/jpeg,image/*" />
+          <button id="trySampleCta" class="btn btn-primary" type="button">Try a sample</button>
+          <div class="upload-pair">
+            <button id="takePhotoBtn" class="btn btn-outline" type="button">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="3.5"/></svg>
+              <span>Take photo</span>
+            </button>
+            <button id="uploadFileBtn" class="btn btn-outline" type="button">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <span>Upload PDF</span>
+            </button>
           </div>
-
-          <div id="progressCard" class="panel hidden" style="margin-top:12px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <h3 id="progressTitle" style="margin:0;">Scanning policy...</h3>
-              <span id="progressTimer" class="meta-mono">0.0s</span>
-            </div>
-            <ul class="progress-list">
-              <li id="st-parsing" class="progress-item"><span class="dot"></span><span>Reading pages with Document AI</span></li>
-              <li id="st-classifying" class="progress-item"><span class="dot"></span><span>Classifying policy &amp; clauses with Prism</span></li>
-              <li id="st-extracting" class="progress-item"><span class="dot"></span><span>Extracting fields with Sarvam 105B</span></li>
-              <li id="st-ready" class="progress-item"><span class="dot"></span><span>Computing deterministic verdict</span></li>
-            </ul>
-            <div id="progressDetail" style="font-size:12px;color:var(--ink-muted);"></div>
-          </div>
-
-          <div id="uploadError" class="note-err hidden"></div>
         </div>
 
-        <!-- Above-the-fold X-ray film preview from pre-warmed sample (0 API calls) -->
-        <div>
-          <div class="xray-film" aria-label="Sample Policy X-ray Preview">
-            <div class="film-top">
-              <span class="film-tag">Sample X-ray · LIC 914</span>
-              <span class="num">Yr 10 / 20</span>
-            </div>
-            <div class="film-hero">
-              <div id="previewBaseVal" class="film-big num">₹18.50L</div>
-              <div id="previewBaseXirr" class="film-xirr num">5.55%<small>XIRR</small></div>
-            </div>
-            <div class="film-strip">
-              <div class="film-cell">
-                <div class="film-k">Floor</div>
-                <div id="previewFloorVal" class="film-v num">₹14.00L</div>
-                <div id="previewFloorRate" class="film-r num">3.1%</div>
-              </div>
-              <div class="film-cell">
-                <div class="film-k">Base</div>
-                <div id="previewBaseMini" class="film-v num">₹18.50L</div>
-                <div id="previewBaseRate" class="film-r num">5.5%</div>
-              </div>
-              <div class="film-cell">
-                <div class="film-k">Upside</div>
-                <div id="previewUpsideVal" class="film-v num">₹20.00L</div>
-                <div id="previewUpsideRate" class="film-r num">6.2%</div>
-              </div>
-            </div>
-            <div class="film-foot">
-              <span style="font-size:11.5px;color:var(--film-muted);">Break-even today: <strong id="previewBe" style="color:#fff;" class="num">10.5%</strong></span>
-              <button id="previewVoiceBtn" class="film-voice-btn" type="button">▶ Listen</button>
-            </div>
-            <audio id="previewAudio" controls class="hidden"></audio>
+        <div id="progressCard" class="progress-panel hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h3 id="progressTitle" style="margin:0;">Scanning policy</h3>
+            <span id="progressTimer" class="mono meta-note">0.0s</span>
           </div>
-          <div id="previewVoiceStatus" class="meta-mono" style="margin-top:6px;text-align:right;"></div>
+          <ul class="progress-list">
+            <li id="st-parsing" class="progress-item"><span class="step-mark"></span><span>Reading pages with Document AI</span></li>
+            <li id="st-classifying" class="progress-item"><span class="step-mark"></span><span>Classifying policy and clauses with Prism</span></li>
+            <li id="st-extracting" class="progress-item"><span class="step-mark"></span><span>Extracting fields with Sarvam 105B</span></li>
+            <li id="st-ready" class="progress-item"><span class="step-mark"></span><span>Computing deterministic verdict</span></li>
+          </ul>
+          <div id="progressDetail" class="meta-note"></div>
+        </div>
+
+        <div id="uploadError" class="notice notice-err hidden"></div>
+      </div>
+
+      <!-- Signature Optical Carbon Tearsheet (live from pre-warmed sample LIC 914) -->
+      <div class="tearsheet" aria-label="Sample Policy Tearsheet">
+        <div class="ts-head">
+          <span class="ts-plan">LIC New Endowment Plan (914)</span>
+          <span class="mono">Year 10 of 20</span>
+        </div>
+        <div class="ts-main">
+          <div>
+            <div class="ts-figure-row">
+              <div id="previewBaseVal" class="ts-big">₹18.50L</div>
+              <div class="ts-rate"><span id="previewBaseXirr" style="font-size:inherit;color:inherit;margin:0;">5.55%</span><span>XIRR</span></div>
+            </div>
+          </div>
+          <div class="ts-scenarios">
+            <div class="ts-sc">
+              <div class="ts-sc-label">Floor</div>
+              <div id="previewFloorVal" class="ts-sc-val">₹14.00L</div>
+              <div id="previewFloorRate" class="ts-sc-pct">3.1%</div>
+            </div>
+            <div class="ts-sc">
+              <div class="ts-sc-label">Base</div>
+              <div id="previewBaseMini" class="ts-sc-val">₹18.50L</div>
+              <div id="previewBaseRate" class="ts-sc-pct">5.5%</div>
+            </div>
+            <div class="ts-sc">
+              <div class="ts-sc-label">Upside</div>
+              <div id="previewUpsideVal" class="ts-sc-val">₹20.00L</div>
+              <div id="previewUpsideRate" class="ts-sc-pct">6.2%</div>
+            </div>
+          </div>
+        </div>
+        <div class="ts-chart">
+          <div id="previewBars"></div>
+          <div class="ts-chart-head">
+            <span class="ts-chart-note">Break-even today: <strong id="previewBe" class="mono" style="color:#fff;">10.49%</strong></span>
+            <button id="previewVoiceBtn" class="ts-play" type="button">
+              <svg class="ic" style="width:14px;height:14px;fill:currentColor;stroke:none;" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>
+              <span>Play verdict</span>
+            </button>
+          </div>
+          <audio id="previewAudio" controls class="hidden"></audio>
+          <div id="previewVoiceStatus" class="meta-note" style="color:var(--carbon-muted);margin-top:6px;"></div>
         </div>
       </div>
 
-      <div class="sample-list">
-        <div class="sample-list-head">All instant samples · 0 API calls</div>
+      <!-- Hairline Sample Index Table -->
+      <div class="ledger-section">
+        <div class="ledger-title">Pre-cached sample policies (zero API calls)</div>
         <div id="sampleList"></div>
       </div>
 
@@ -674,19 +804,23 @@
 
     <!-- SCREEN 2: VERIFY & ASSUMPTIONS -->
     <section id="screen-verify" class="screen narrow">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
-        <button id="backToUploadBtn" class="btn-ghost" type="button">← Back</button>
-        <span id="verifyMetaPill" class="meta-mono">Pre-cached sample</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;">
+        <button id="backToUploadBtn" class="btn-ghost" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5m0 0l6 6m-6-6l6-6"/></svg>
+          <span>Back</span>
+        </button>
+        <span id="verifyMetaPill" class="mono meta-note">Pre-cached</span>
       </div>
 
       <h2>Verify extracted fields</h2>
-      <p class="lead">Every calculation runs deterministically on these inputs. Amber rows need review.</p>
+      <p class="subhead" style="margin-bottom:14px;">Every calculation runs deterministically on these inputs. Highlighted fields need review before continuing.</p>
 
-      <div id="svPromptBanner" class="note-warn hidden">
-        <strong>Enter surrender value from the LIC app:</strong> Enter your completed policy years and current surrender value for an accurate mid-term 3-way comparison.
+      <div id="svPromptBanner" class="notice hidden">
+        <svg class="ic" viewBox="0 0 24 24" style="margin-top:1px;"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <span>Enter completed policy years and current surrender value from the LIC app for the mid-term 3-way view.</span>
       </div>
 
-      <div class="panel">
+      <div class="form-sheet">
         <div class="field-grid">
           <div class="field field-full" data-field="plan_name">
             <label for="f_plan_name">Plan name <span class="flag-txt hidden">Review</span></label>
@@ -752,7 +886,7 @@
             <input id="f_guaranteed_additions" type="number" step="1000" min="0" />
           </div>
           <div class="field ulip-only hidden" data-field="ulip_fund_value">
-            <label for="f_ulip_fund_value">ULIP Fund value (₹)</label>
+            <label for="f_ulip_fund_value">ULIP fund value (₹)</label>
             <input id="f_ulip_fund_value" type="number" step="1000" min="0" />
             <div class="snippet hidden"></div>
           </div>
@@ -761,21 +895,21 @@
             <input id="f_ulip_annual_charge_pct" type="number" step="0.1" min="0" max="15" />
           </div>
         </div>
-        <label class="check-row trad-only">
+        <label class="check-row trad-only" style="margin-top:8px;">
           <input id="f_participating" type="checkbox" checked />
-          <span>Participating (with-profits / earns reversionary bonus)</span>
+          <span>Participating (with-profits policy)</span>
         </label>
       </div>
 
-      <div class="panel">
-        <h3>Assumptions (transparent &amp; editable)</h3>
+      <div class="form-sheet">
+        <h3 style="margin-bottom:8px;">Assumptions</h3>
         <div class="trad-only range-wrap">
           <div class="range-head">
             <span>Bonus rate (₹ per ₹1,000 SA/yr)</span>
-            <span id="bonusVal" class="num">₹45</span>
+            <span id="bonusVal" class="mono">₹45</span>
           </div>
           <input id="a_bonus" type="range" min="30" max="65" step="1" value="45" />
-          <div id="bonusCitation" style="font-size:11.5px;color:var(--ink-muted);">
+          <div id="bonusCitation" class="meta-note">
             Default ₹45 (editable 40–60). Illustrative midpoint of LIC endowment bonus rates; verify your plan's declared history.
           </div>
         </div>
@@ -793,124 +927,143 @@
             <input id="a_reinvest" type="number" step="0.5" min="0" max="25" value="7" />
           </div>
         </div>
-        <div class="trad-only">
+        <div class="trad-only" style="margin-top:6px;">
           <label class="check-row"><input id="a_pu_bonus" type="checkbox" /><span>Future bonuses continue on paid-up SA</span></label>
           <label class="check-row"><input id="a_pu_fab" type="checkbox" /><span>Final Additional Bonus (FAB) eligible on paid-up</span></label>
         </div>
       </div>
 
-      <div id="extractionNotes" class="panel-soft hidden" style="font-size:12px;color:var(--ink-muted);"></div>
+      <div id="extractionNotes" class="notice hidden" style="background:var(--wash);border-color:var(--rule);color:var(--ink-2);display:block;font-size:12.5px;"></div>
     </section>
 
-    <!-- SCREEN 3: VERDICT (DARK X-RAY FILM HERO + 3 FUTURES + DETAILS) -->
+    <!-- SCREEN 3: VERDICT -->
     <section id="screen-verdict" class="screen narrow">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;" class="no-print">
-        <button id="editFieldsBtn" class="btn-ghost" type="button"><span id="lbl_edit_fields_button">← Edit fields</span></button>
-        <span id="verdictPolicyBadge" class="meta-mono"></span>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;" class="no-print">
+        <button id="editFieldsBtn" class="btn-ghost" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5m0 0l6 6m-6-6l6-6"/></svg>
+          <span id="lbl_edit_fields_button">Edit fields</span>
+        </button>
+        <span id="verdictPolicyBadge" class="mono meta-note"></span>
       </div>
 
-      <!-- Dark Ink "X-ray Film" Band: ONE huge figure leads -->
-      <div class="xray-film" id="verdictFilmBand">
-        <div class="film-top">
-          <span class="film-tag" id="lbl_verdict_heading">Policy Verdict</span>
-          <span id="verdictPlanTitle" style="text-align:right;font-weight:600;color:#FAF8F3;"></span>
+      <!-- Optical Carbon Tearsheet -->
+      <div class="tearsheet" id="verdictTearsheet">
+        <div class="ts-head">
+          <span id="verdictPlanTitle" class="ts-plan"></span>
+          <span id="lbl_verdict_heading" class="ts-head-tag" style="color:var(--cobalt-on-dark);font-weight:600;">Policy Verdict</span>
         </div>
 
-        <div class="film-hero">
-          <div id="heroBaseVal" class="film-big num">—</div>
-          <div class="film-xirr num"><span id="heroBaseXirr">—</span><small>XIRR</small></div>
+        <div class="ts-main">
+          <div>
+            <div class="ts-figure-row">
+              <div id="heroBaseVal" class="ts-big">—</div>
+              <div class="ts-rate"><span id="heroBaseXirr" style="font-size:inherit;color:inherit;margin:0;">—</span><span>XIRR</span></div>
+            </div>
+          </div>
+          <div class="ts-scenarios">
+            <div class="ts-sc">
+              <div class="ts-sc-label" id="lbl_floor_label">Guaranteed floor</div>
+              <div id="scenFloorVal" class="ts-sc-val">—</div>
+              <div id="scenFloorRate" class="ts-sc-pct">—</div>
+            </div>
+            <div class="ts-sc">
+              <div class="ts-sc-label" id="lbl_base_label">Base estimate</div>
+              <div id="scenBaseVal" class="ts-sc-val">—</div>
+              <div id="scenBaseRate" class="ts-sc-pct">—</div>
+            </div>
+            <div class="ts-sc">
+              <div class="ts-sc-label" id="lbl_upside_label">Upside case</div>
+              <div id="scenUpsideVal" class="ts-sc-val">—</div>
+              <div id="scenUpsideRate" class="ts-sc-pct">—</div>
+            </div>
+          </div>
         </div>
 
-        <div class="film-strip">
-          <div class="film-cell">
-            <div class="film-k" id="lbl_floor_label">Guaranteed floor</div>
-            <div id="scenFloorVal" class="film-v num">—</div>
-            <div id="scenFloorRate" class="film-r num">—</div>
+        <div class="ts-chart no-print">
+          <div class="ts-chart-head">
+            <span id="voiceLangLabel" class="ts-chart-note">English</span>
+            <button id="playVoiceBtn" class="ts-play" type="button">
+              <svg class="ic" style="width:14px;height:14px;fill:currentColor;stroke:none;" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>
+              <span id="lbl_listen_button">Listen to verdict</span>
+            </button>
           </div>
-          <div class="film-cell">
-            <div class="film-k" id="lbl_base_label">Base estimate</div>
-            <div id="scenBaseVal" class="film-v num">—</div>
-            <div id="scenBaseRate" class="film-r num">—</div>
-          </div>
-          <div class="film-cell">
-            <div class="film-k" id="lbl_upside_label">Upside case</div>
-            <div id="scenUpsideVal" class="film-v num">—</div>
-            <div id="scenUpsideRate" class="film-r num">—</div>
-          </div>
+          <audio id="voiceAudio" controls class="hidden"></audio>
         </div>
-
-        <div class="film-foot no-print">
-          <span id="voiceLangLabel" style="font-size:12px;color:var(--film-muted);">English</span>
-          <button id="playVoiceBtn" class="film-voice-btn" type="button">▶ <span id="lbl_listen_button">Listen to verdict</span></button>
-        </div>
-        <audio id="voiceAudio" controls class="hidden"></audio>
       </div>
-      <div id="voiceStatus" class="meta-mono no-print" style="margin-top:6px;"></div>
-      <div id="voiceTranscript" class="panel-soft hidden no-print" style="font-size:12.5px;margin-top:6px;"></div>
 
-      <div id="newPolicyBanner" class="note-warn hidden">
+      <div id="voiceStatus" class="meta-note no-print" style="margin-top:8px;"></div>
+      <div id="voiceTranscript" class="notice hidden no-print" style="background:var(--white);border-color:var(--rule);color:var(--ink-2);display:block;"></div>
+
+      <div id="newPolicyBanner" class="notice hidden">
+        <svg class="ic" viewBox="0 0 24 24" style="margin-top:1px;"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
         <span id="lbl_new_policy_banner">New policy or illustration: showing full-term XIRR. Enter completed years and surrender value from the LIC app for the mid-term 3-way view.</span>
       </div>
 
-      <p id="verdictSummaryText" class="verdict-summary"></p>
+      <p id="verdictSummaryText" class="verdict-prose"></p>
 
-      <div class="metric-strip">
+      <div class="metric-ledger">
         <div class="metric-cell">
           <div class="metric-k" id="metricPrimaryLabel">Break-even rate</div>
-          <div id="metricPrimaryVal" class="metric-v num">—</div>
+          <div id="metricPrimaryVal" class="metric-v">—</div>
         </div>
         <div class="metric-cell">
           <div class="metric-k" id="lbl_fd_gap_label">FD gap</div>
-          <div id="metricFdGap" class="metric-v num">—</div>
+          <div id="metricFdGap" class="metric-v">—</div>
         </div>
         <div class="metric-cell">
           <div class="metric-k" id="lbl_nifty_gap_label">Nifty 50 SIP gap</div>
-          <div id="metricNiftyGap" class="metric-v num">—</div>
+          <div id="metricNiftyGap" class="metric-v">—</div>
         </div>
       </div>
 
-      <div id="fabNoteBox" class="note-warn hidden" style="font-size:12px;"></div>
+      <div id="fabNoteBox" class="notice hidden" style="font-size:12.5px;"></div>
 
-      <!-- 3 Futures Block -->
-      <div class="panel" style="margin-top:16px;">
-        <h3 id="lbl_three_way_heading">3-way value at maturity (₹)</h3>
-        <div id="lbl_three_way_sub" style="font-size:12px;color:var(--ink-muted);margin-bottom:8px;">
-          At original maturity year, with saved premiums reinvested.
+      <!-- 3 Futures Ledger -->
+      <div class="futures-block">
+        <div class="futures-head">
+          <h3 id="lbl_three_way_heading">3-way value at maturity (₹)</h3>
+          <div id="lbl_three_way_sub" class="futures-sub">At original maturity year, with saved premiums reinvested.</div>
         </div>
         <div id="pathsContainer"></div>
       </div>
 
-      <!-- Ask Aloud (Saaras v4 -> 105B -> Bulbul) -->
-      <div class="panel no-print">
+      <!-- Ask Aloud -->
+      <div class="section-band no-print">
         <h3 id="lbl_ask_heading">Ask aloud about your policy</h3>
-        <div id="lbl_ask_sub" style="font-size:12.5px;color:var(--ink-muted);">
-          Tap mic or type a question. Only verified numbers are used.
-        </div>
+        <div id="lbl_ask_sub" class="meta-note">Tap mic or type a question. Only verified numbers are used.</div>
         <div class="ask-row">
-          <button id="micBtn" class="mic-btn" type="button" aria-label="Record question">Mic</button>
+          <button id="micBtn" class="mic-btn" type="button" aria-label="Record question">
+            <svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
+          </button>
           <input id="askInput" type="text" placeholder="e.g. What is the break-even rate?" />
-          <button id="askSendBtn" class="btn btn-dark btn-sm" style="width:auto;" type="button"><span id="lbl_ask_button">Ask</span></button>
+          <button id="askSendBtn" class="btn btn-dark" style="width:auto;padding:0 18px;" type="button"><span id="lbl_ask_button">Ask</span></button>
         </div>
-        <div id="askStatus" style="font-size:12px;color:var(--ink-muted);margin-top:6px;"></div>
-        <div id="askAnswerBox" class="panel-soft hidden" style="margin-top:8px;font-size:13px;"></div>
+        <div id="askStatus" class="meta-note" style="margin-top:6px;"></div>
+        <div id="askAnswerBox" class="notice hidden" style="background:var(--white);border-color:var(--rule);color:var(--ink-2);display:block;"></div>
         <audio id="askAudio" controls class="hidden"></audio>
       </div>
 
-      <!-- Report Card & Agent Questions -->
-      <div class="panel no-print">
-        <div class="btn-row">
-          <button id="exportPngBtn" class="btn btn-dark btn-sm" type="button"><span id="lbl_report_button">Report card</span> (PNG)</button>
-          <button id="agentSheetBtn" class="btn btn-outline btn-sm" type="button"><span id="lbl_agent_button">Questions for agent</span></button>
+      <!-- Export & Agent Questions -->
+      <div class="section-band no-print">
+        <div class="export-row">
+          <button id="exportPngBtn" class="btn btn-outline" type="button">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <span id="lbl_report_button">Report card</span>
+          </button>
+          <button id="agentSheetBtn" class="btn btn-outline" type="button">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            <span id="lbl_agent_button">Questions for agent</span>
+          </button>
         </div>
-        <button id="printPdfBtn" class="btn btn-outline btn-sm" style="margin-top:8px;" type="button">Print / PDF</button>
+        <button id="printPdfBtn" class="btn btn-ghost" style="margin-top:6px;" type="button">Print or save PDF</button>
         <div id="agentSheet" class="agent-sheet hidden">
-          <h3 style="margin-bottom:4px;">LIC</h3>
+          <h3>LIC</h3>
           <ol id="agentQuestionsList"></ol>
         </div>
       </div>
 
       <details>
-        <summary><span id="lbl_formulas_heading">Auditable inputs &amp; formulas</span><span>+</span></summary>
+        <summary><span id="lbl_formulas_heading">Auditable inputs and formulas</span><svg class="ic" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary>
         <div id="formulasList" style="margin-top:8px;"></div>
       </details>
 
@@ -919,20 +1072,19 @@
       </p>
     </section>
 
-    <!-- SCREEN 4: UNSUPPORTED POLICY -->
+    <!-- SCREEN 4: UNSUPPORTED -->
     <section id="screen-unsupported" class="screen narrow">
-      <div class="panel">
-        <div class="kicker" style="color:var(--warn-ink);">Not supported yet</div>
+      <div class="form-sheet">
         <h2 id="unsupTitle">Unsupported policy type</h2>
-        <p id="unsupBody" class="lead"></p>
-        <button id="unsupHomeBtn" class="btn btn-primary" type="button">Try another policy</button>
+        <p id="unsupBody" class="subhead"></p>
+        <button id="unsupHomeBtn" class="btn btn-primary" style="width:auto;" type="button">Try another policy</button>
       </div>
     </section>
   </main>
 
   <div id="verifyStickyBar" class="sticky-cta hidden no-print">
     <div class="sticky-cta-inner">
-      <button id="calcVerdictBtn" class="btn btn-primary" type="button">See Policy Verdict →</button>
+      <button id="calcVerdictBtn" class="btn btn-primary" type="button">Calculate verdict</button>
     </div>
   </div>
 
@@ -998,31 +1150,47 @@
       sel.value = state.languages.some((l) => l.code === state.lang) ? state.lang : 'en';
       state.lang = sel.value;
 
-      // Populate above-the-fold preview card from pre-warmed sample (0 API calls)
       state.previewSample = heroRes;
       if (heroRes && heroRes.verdict) {
         const hv = heroRes.verdict;
         $('previewBaseVal').textContent = fmtLakhs(hv.scenarios.base.maturity_value);
-        $('previewBaseXirr').innerHTML = `${fmtPct(hv.overall_xirr_base, 2)}<small>XIRR</small>`;
+        $('previewBaseXirr').textContent = fmtPct(hv.overall_xirr_base, 2);
         $('previewFloorVal').textContent = fmtLakhs(hv.scenarios.floor.maturity_value);
         $('previewFloorRate').textContent = fmtPct(hv.scenarios.floor.overall_xirr);
         $('previewBaseMini').textContent = fmtLakhs(hv.scenarios.base.maturity_value);
         $('previewBaseRate').textContent = fmtPct(hv.scenarios.base.overall_xirr);
         $('previewUpsideVal').textContent = fmtLakhs(hv.scenarios.upside.maturity_value);
         $('previewUpsideRate').textContent = fmtPct(hv.scenarios.upside.overall_xirr);
-        $('previewBe').textContent = fmtPct(hv.breakeven_reinvest_rate);
+        $('previewBe').textContent = fmtPct(hv.breakeven_reinvest_rate, 2);
+
+        const rows = [
+          ['Continue', hv.paths.continue.total_wealth_at_maturity, true],
+          ['Paid-up', hv.paths.paid_up.total_wealth_at_maturity, false],
+          ['Surrender', hv.paths.surrender.total_wealth_at_maturity, false],
+        ];
+        const maxV = Math.max(...rows.map((r) => r[1]), 1);
+        $('previewBars').innerHTML = rows
+          .map(
+            ([label, val, best]) => `
+            <div class="ts-bar-row ${best ? 'best' : ''}">
+              <span class="ts-bar-name">${label}</span>
+              <div class="ts-bar-track"><div class="ts-bar-fill" style="width:${Math.round((val / maxV) * 100)}%"></div></div>
+              <span class="ts-bar-val">${fmtLakhs(val)}</span>
+            </div>`
+          )
+          .join('');
       }
 
       const list = $('sampleList');
       list.innerHTML = (sampleRes.samples || [])
         .map(
           (s) => `
-          <button class="sample-row" type="button" data-sample="${s.id}">
+          <button class="ledger-row" type="button" data-sample="${s.id}">
             <div>
-              <div class="sample-title">${s.title}</div>
-              <div class="sample-sub">${s.subtitle}</div>
+              <div class="ledger-name">${s.title}</div>
+              <div class="ledger-sub">${s.subtitle}</div>
             </div>
-            <div class="sample-arrow">→</div>
+            <span class="ledger-action">Open</span>
           </button>`
         )
         .join('');
@@ -1077,7 +1245,9 @@
         state.labels = data.labels || {};
         Object.entries(state.labels).forEach(([k, v]) => {
           const el = $('lbl_' + k);
-          if (el) el.textContent = v;
+          if (el) {
+            el.textContent = k === 'edit_fields_button' ? v.replace(/^←\s*/, '') : v;
+          }
         });
         if (state.labels.ask_placeholder) $('askInput').placeholder = state.labels.ask_placeholder;
         if (state.verdict && data.summary) $('verdictSummaryText').textContent = data.summary;
@@ -1107,7 +1277,7 @@
       state.assumptions = data.assumptions;
       state.verdict = data.verdict;
       state.citation = data.citation || '';
-      state.sourceMeta = 'Pre-cached sample · 0 API calls';
+      state.sourceMeta = 'Pre-cached';
       populateVerifyForm();
       if (goVerdict) {
         renderVerdict();
@@ -1122,7 +1292,7 @@
       if (!file) return;
       $('uploadError').classList.add('hidden');
       $('progressCard').classList.remove('hidden');
-      setProgressStage('parsing', `Uploading ${file.name}...`);
+      setProgressStage('parsing', `Uploading ${file.name}`);
 
       const t0 = performance.now();
       clearInterval(state.elapsedTimer);
@@ -1142,7 +1312,7 @@
       } catch (err) {
         clearInterval(state.elapsedTimer);
         $('progressCard').classList.add('hidden');
-        $('uploadError').textContent = err.message || 'Upload failed. Please try a clearer PDF or photo.';
+        $('uploadError').textContent = err.message || 'Upload failed. Try a clearer PDF or photo.';
         $('uploadError').classList.remove('hidden');
       }
     }
@@ -1170,27 +1340,21 @@
           } else if (job.status === 'completed') {
             clearInterval(state.pollTimer);
             clearInterval(state.elapsedTimer);
-            setProgressStage('ready', 'Done.');
+            setProgressStage('ready', 'Done');
             const r = job.result;
             state.policy = r.policy;
             state.assumptions = r.assumptions;
             state.verdict = r.verdict;
             state.citation = '';
-            state.sourceMeta = r.cache_hit
-              ? `Cache hit · ${r.total_seconds.toFixed(3)}s`
-              : `Live parse · ${r.total_seconds.toFixed(1)}s`;
+            state.sourceMeta = r.cache_hit ? `Cache ${r.total_seconds.toFixed(3)}s` : `${r.total_seconds.toFixed(1)}s`;
             $('progressCard').classList.add('hidden');
-            if (!r.verdict.supported) {
-              renderUnsupported(r.policy, r.verdict);
-            } else {
-              populateVerifyForm();
-              showScreen('verify');
-            }
+            if (!r.verdict.supported) renderUnsupported(r.policy, r.verdict);
+            else { populateVerifyForm(); showScreen('verify'); }
           } else {
             clearInterval(state.pollTimer);
             clearInterval(state.elapsedTimer);
             $('progressCard').classList.add('hidden');
-            $('uploadError').textContent = job.error || 'Could not read this file. Please try a clearer photo or PDF.';
+            $('uploadError').textContent = job.error || 'Could not read this file. Upload a clearer photo or PDF.';
             $('uploadError').classList.remove('hidden');
           }
         } catch (err) {
@@ -1243,7 +1407,7 @@
         const sn = wrap.querySelector('.snippet');
         if (sn) {
           if (snippets[key]) {
-            sn.textContent = `Source: "${snippets[key]}"`;
+            sn.textContent = `"${snippets[key]}"`;
             sn.classList.remove('hidden');
           } else {
             sn.classList.add('hidden');
@@ -1255,7 +1419,7 @@
 
       const notesEl = $('extractionNotes');
       if (p.notes && p.notes.length) {
-        notesEl.innerHTML = '<strong>Notes:</strong> ' + p.notes.map((n) => `<div>• ${n}</div>`).join('');
+        notesEl.innerHTML = p.notes.map((n) => `<div>${n}</div>`).join('');
         notesEl.classList.remove('hidden');
       } else {
         notesEl.classList.add('hidden');
@@ -1307,7 +1471,7 @@
       readFormIntoState();
       const btn = $('calcVerdictBtn');
       btn.disabled = true;
-      btn.textContent = 'Calculating...';
+      btn.textContent = 'Calculating';
       try {
         const res = await fetch('/api/verdict', {
           method: 'POST',
@@ -1315,20 +1479,15 @@
           body: JSON.stringify({ policy: state.policy, assumptions: state.assumptions }),
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || 'Check term/PPT inputs.');
+        if (!res.ok) throw new Error(data.detail || 'Check policy term and PPT.');
         state.verdict = data.verdict;
-        if (!state.verdict.supported) {
-          renderUnsupported(state.policy, state.verdict);
-        } else {
-          renderVerdict();
-          showScreen('verdict');
-          await applyLanguage(state.lang, true);
-        }
+        if (!state.verdict.supported) renderUnsupported(state.policy, state.verdict);
+        else { renderVerdict(); showScreen('verdict'); await applyLanguage(state.lang, true); }
       } catch (err) {
         alert(err.message || 'Could not compute verdict.');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'See Policy Verdict →';
+        btn.textContent = 'Calculate verdict';
       }
     }
 
@@ -1348,7 +1507,7 @@
       const p = state.policy;
       const v = state.verdict;
       $('verdictPlanTitle').textContent = p.plan_name;
-      $('verdictPolicyBadge').textContent = p.policy_type === 'ulip' ? 'ULIP' : `LIC · ${p.policy_term_years}`;
+      $('verdictPolicyBadge').textContent = p.policy_type === 'ulip' ? 'ULIP' : `LIC ${p.policy_term_years}y`;
       $('verdictSummaryText').textContent = v.plain_summary;
       $('newPolicyBanner').classList.toggle('hidden', !v.is_new_policy_illustration);
 
@@ -1402,20 +1561,17 @@
         .map(([k, title]) => {
           const po = v.paths[k];
           const pct = Math.max(4, Math.round((po.total_wealth_at_maturity / maxTotal) * 100));
-          const deltaTxt =
-            k === 'continue'
-              ? baseLbl
-              : `${po.delta_vs_continue >= 0 ? '+' : ''}${fmtINR(po.delta_vs_continue)} ${vsLbl}`;
+          const deltaTxt = k === 'continue' ? baseLbl : `${po.delta_vs_continue >= 0 ? '+' : ''}${fmtINR(po.delta_vs_continue)} ${vsLbl}`;
           return `
             <div class="future-row ${k === bestKey ? 'best' : ''}">
               <div class="future-top">
-                <div class="future-name">${title}${k === bestKey ? ` · ${highestLbl}` : ''}</div>
-                <div class="future-total num">${fmtLakhs(po.total_wealth_at_maturity)}</div>
+                <div class="future-name">${title}${k === bestKey ? ` (${highestLbl})` : ''}</div>
+                <div class="future-total">${fmtLakhs(po.total_wealth_at_maturity)}</div>
               </div>
-              <div class="bar-track"><div class="bar-fill ${k === bestKey ? '' : 'muted'}" style="width:${pct}%"></div></div>
-              <div class="future-meta num">
-                <span>${polLbl}: ${fmtINR(po.policy_terminal_value)}${po.saved_premiums_fv > 0 ? ` + ${savedLbl}: ${fmtINR(po.saved_premiums_fv)}` : ''}</span>
-                <strong>${deltaTxt}</strong>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+              <div class="future-meta">
+                <span class="num">${polLbl}: ${fmtINR(po.policy_terminal_value)}${po.saved_premiums_fv > 0 ? `, ${savedLbl}: ${fmtINR(po.saved_premiums_fv)}` : ''}</span>
+                <strong class="num">${deltaTxt}</strong>
               </div>
             </div>`;
         })
@@ -1439,7 +1595,7 @@
         `How much Final Additional Bonus (FAB) has historically applied to a ${p.policy_term_years}-year term in this plan?`,
         p.policy_type === 'ulip'
           ? `What is the exact breakdown of mortality, fund management, and admin charges reducing my NAV return?`
-          : `What is the total annual premium I am paying including GST and any riders vs base plan (${fmtINR(p.premium_amount)})?`,
+          : `What is the total annual premium including GST and any riders vs base plan (${fmtINR(p.premium_amount)})?`,
       ];
       $('agentQuestionsList').innerHTML = qs.map((q) => `<li>${q}</li>`).join('');
     }
@@ -1452,7 +1608,7 @@
 
     async function fetchVoice(policy, assumptions, audioEl, statusEl, transcriptEl, btnEl) {
       btnEl.disabled = true;
-      statusEl.textContent = 'Generating voice verdict (Bulbul v4-flash)...';
+      statusEl.textContent = 'Generating voice verdict...';
       try {
         const res = await fetch('/api/voice', {
           method: 'POST',
@@ -1476,7 +1632,7 @@
           }
         }
         const hit = res.headers.get('X-Cache-Hit') === 'true';
-        statusEl.textContent = hit ? 'Audio cache hit (0 API calls).' : 'Synthesized with Bulbul v4-flash and cached.';
+        statusEl.textContent = hit ? 'Played from audio cache.' : 'Synthesized with Bulbul v4-flash.';
       } catch (err) {
         statusEl.textContent = err.message || 'Voice unavailable right now.';
       } finally {
@@ -1488,7 +1644,7 @@
       const status = $('askStatus');
       const box = $('askAnswerBox');
       const audio = $('askAudio');
-      status.textContent = audioBlob ? 'Transcribing with Saaras v4...' : 'Thinking with Sarvam 105B...';
+      status.textContent = audioBlob ? 'Transcribing speech...' : 'Checking verified policy numbers...';
       box.classList.add('hidden');
       audio.classList.add('hidden');
 
@@ -1503,9 +1659,9 @@
         const res = await fetch('/api/ask', { method: 'POST', body: fd });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || 'Could not answer question.');
-        box.innerHTML = `<div><strong>You asked:</strong> ${data.transcript}</div><div style="margin-top:6px;"><strong>Answer:</strong> ${data.answer}</div>`;
+        box.innerHTML = `<div><strong>You:</strong> ${data.transcript}</div><div style="margin-top:6px;"><strong>Answer:</strong> ${data.answer}</div>`;
         box.classList.remove('hidden');
-        status.textContent = 'Grounded in verified policy numbers (Bulbul v4-flash reply).';
+        status.textContent = 'Grounded in verified policy figures.';
         if (data.audio_wav_b64) {
           const bin = Uint8Array.from(atob(data.audio_wav_b64), (c) => c.charCodeAt(0));
           audio.src = URL.createObjectURL(new Blob([bin], { type: 'audio/wav' }));
@@ -1522,11 +1678,10 @@
       if (state.recorder && state.recorder.state === 'recording') {
         state.recorder.stop();
         btn.classList.remove('recording');
-        btn.textContent = 'Mic';
         return;
       }
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        $('askStatus').textContent = 'Mic not available in this browser — type your question instead.';
+        $('askStatus').textContent = 'Mic unavailable in this browser — type your question instead.';
         return;
       }
       try {
@@ -1541,8 +1696,7 @@
         mr.start();
         state.recorder = mr;
         btn.classList.add('recording');
-        btn.textContent = 'Stop';
-        $('askStatus').textContent = 'Listening... tap Stop when done.';
+        $('askStatus').textContent = 'Listening. Tap mic again to send.';
       } catch (err) {
         $('askStatus').textContent = 'Mic permission denied — type your question instead.';
       }
@@ -1556,98 +1710,82 @@
       c.height = 1350;
       const ctx = c.getContext('2d');
 
-      ctx.fillStyle = '#FAF8F3';
+      ctx.fillStyle = '#F4F5F2';
       ctx.fillRect(0, 0, c.width, c.height);
-      ctx.fillStyle = '#0E241E';
-      ctx.fillRect(0, 0, c.width, 320);
+      ctx.fillStyle = '#0E1110';
+      ctx.fillRect(0, 0, c.width, 340);
 
-      ctx.fillStyle = '#6EE7B7';
-      ctx.font = '700 24px system-ui, sans-serif';
-      ctx.fillText('POLICY X-RAY REPORT CARD', 72, 76);
+      ctx.fillStyle = 'rgba(244,245,242,0.68)';
+      ctx.font = '600 24px Inter, sans-serif';
+      ctx.fillText('Policy X-ray', 72, 76);
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 34px system-ui, sans-serif';
-      ctx.fillText(p.plan_name.slice(0, 38), 72, 128);
-      ctx.font = '800 84px system-ui, sans-serif';
-      ctx.fillText(fmtLakhs(v.scenarios.base.maturity_value), 72, 232);
-      ctx.fillStyle = '#6EE7B7';
-      ctx.font = '700 42px system-ui, sans-serif';
-      ctx.fillText(`${fmtPct(v.overall_xirr_base, 2)} XIRR`, 470, 232);
+      ctx.font = '600 34px Inter, sans-serif';
+      ctx.fillText(p.plan_name.slice(0, 40), 72, 130);
+      ctx.font = '600 92px Fraunces, Georgia, serif';
+      ctx.fillText(fmtLakhs(v.scenarios.base.maturity_value), 72, 248);
+      ctx.fillStyle = '#93B4FF';
+      ctx.font = '500 40px "IBM Plex Mono", monospace';
+      ctx.fillText(`${fmtPct(v.overall_xirr_base, 2)} XIRR`, 495, 248);
 
-      const cols = [
-        ['Guaranteed Floor', v.scenarios.floor],
-        ['Base Estimate', v.scenarios.base],
-        ['Upside Case', v.scenarios.upside],
-      ];
+      const cols = [['Guaranteed Floor', v.scenarios.floor], ['Base Estimate', v.scenarios.base], ['Upside Case', v.scenarios.upside]];
       cols.forEach(([label, sc], i) => {
         const x = 72 + i * 316;
-        ctx.fillStyle = i === 1 ? '#E8F3EE' : '#FFFFFF';
-        ctx.strokeStyle = i === 1 ? '#0E7C5B' : '#E2DCD0';
-        ctx.lineWidth = 3;
-        ctx.fillRect(x, 376, 294, 180);
-        ctx.strokeRect(x, 376, 294, 180);
-        ctx.fillStyle = '#50635C';
-        ctx.font = '700 22px system-ui, sans-serif';
-        ctx.fillText(label, x + 22, 424);
-        ctx.fillStyle = '#0E241E';
-        ctx.font = '800 42px system-ui, sans-serif';
-        ctx.fillText(fmtLakhs(sc.maturity_value), x + 22, 486);
-        ctx.fillStyle = '#0A5E45';
-        ctx.font = '700 28px system-ui, sans-serif';
-        ctx.fillText(fmtPct(sc.overall_xirr) + '/yr', x + 22, 532);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = i === 1 ? '#1D4ED8' : '#D6D9D1';
+        ctx.lineWidth = i === 1 ? 3 : 2;
+        ctx.fillRect(x, 396, 294, 176);
+        ctx.strokeRect(x, 396, 294, 176);
+        ctx.fillStyle = '#59635F';
+        ctx.font = '600 22px Inter, sans-serif';
+        ctx.fillText(label, x + 22, 444);
+        ctx.fillStyle = '#0E1110';
+        ctx.font = '600 40px "IBM Plex Mono", monospace';
+        ctx.fillText(fmtLakhs(sc.maturity_value), x + 22, 504);
+        ctx.fillStyle = '#1D4ED8';
+        ctx.font = '500 26px "IBM Plex Mono", monospace';
+        ctx.fillText(fmtPct(sc.overall_xirr), x + 22, 548);
       });
 
-      ctx.fillStyle = '#0E241E';
-      ctx.font = '700 30px system-ui, sans-serif';
-      ctx.fillText('3-Way Value at Maturity', 72, 632);
+      ctx.fillStyle = '#0E1110';
+      ctx.font = '700 28px Inter, sans-serif';
+      ctx.fillText('Three futures at maturity', 72, 646);
 
-      const maxT = Math.max(
-        v.paths.continue.total_wealth_at_maturity,
-        v.paths.paid_up.total_wealth_at_maturity,
-        v.paths.surrender.total_wealth_at_maturity,
-        1
-      );
-      [
-        ['Continue', v.paths.continue],
-        ['Make Paid-up', v.paths.paid_up],
-        ['Surrender & Reinvest', v.paths.surrender],
-      ].forEach(([name, po], i) => {
-        const y = 668 + i * 114;
+      const maxT = Math.max(v.paths.continue.total_wealth_at_maturity, v.paths.paid_up.total_wealth_at_maturity, v.paths.surrender.total_wealth_at_maturity, 1);
+      [['Continue', v.paths.continue], ['Make Paid-up', v.paths.paid_up], ['Surrender & Reinvest', v.paths.surrender]].forEach(([name, po], i) => {
+        const y = 682 + i * 112;
         ctx.fillStyle = '#FFFFFF';
-        ctx.strokeStyle = '#E2DCD0';
+        ctx.strokeStyle = '#D6D9D1';
         ctx.lineWidth = 2;
-        ctx.fillRect(72, y, 936, 92);
-        ctx.strokeRect(72, y, 936, 92);
-        ctx.fillStyle = i === 0 ? '#0E7C5B' : '#9FB0A9';
-        ctx.fillRect(72, y + 80, Math.round(936 * (po.total_wealth_at_maturity / maxT)), 12);
-        ctx.fillStyle = '#0E241E';
-        ctx.font = '700 30px system-ui, sans-serif';
-        ctx.fillText(name, 96, y + 52);
-        ctx.font = '800 34px system-ui, sans-serif';
+        ctx.fillRect(72, y, 936, 90);
+        ctx.strokeRect(72, y, 936, 90);
+        ctx.fillStyle = i === 0 ? '#1D4ED8' : '#BFC4BA';
+        ctx.fillRect(72, y + 78, Math.round(936 * (po.total_wealth_at_maturity / maxT)), 12);
+        ctx.fillStyle = '#0E1110';
+        ctx.font = '600 28px Inter, sans-serif';
+        ctx.fillText(name, 96, y + 50);
+        ctx.font = '600 32px "IBM Plex Mono", monospace';
         ctx.textAlign = 'right';
-        ctx.fillText(fmtLakhs(po.total_wealth_at_maturity), 984, y + 52);
+        ctx.fillText(fmtLakhs(po.total_wealth_at_maturity), 984, y + 50);
         ctx.textAlign = 'left';
       });
 
       const fdGap = v.benchmarks.fd.full_term_opportunity_cost_lakhs;
       const niftyGap = v.benchmarks.nifty_sip.full_term_opportunity_cost_lakhs;
-      ctx.fillStyle = '#0E241E';
-      ctx.font = '700 28px system-ui, sans-serif';
-      const headlineMetric = v.is_new_policy_illustration
-        ? `Full-term XIRR: ${fmtPct(v.overall_xirr_base, 2)}`
-        : `Break-even rate: ${fmtPct(v.breakeven_reinvest_rate, 2)}/yr`;
-      ctx.fillText(headlineMetric, 72, 1072);
-      ctx.fillStyle = '#50635C';
-      ctx.font = '600 24px system-ui, sans-serif';
-      ctx.fillText(`vs Bank FD (${(state.assumptions.fd_rate * 100).toFixed(0)}%): ${fdGap >= 0 ? '-' : '+'}₹${Math.abs(fdGap).toFixed(1)}L   ·   vs Nifty 50 SIP (${(state.assumptions.nifty_sip_rate * 100).toFixed(0)}%): ${niftyGap >= 0 ? '-' : '+'}₹${Math.abs(niftyGap).toFixed(1)}L`, 72, 1118);
+      ctx.fillStyle = '#0E1110';
+      ctx.font = '600 26px "IBM Plex Mono", monospace';
+      ctx.fillText(v.is_new_policy_illustration ? `Full-term XIRR: ${fmtPct(v.overall_xirr_base, 2)}` : `Break-even rate: ${fmtPct(v.breakeven_reinvest_rate, 2)}`, 72, 1080);
+      ctx.fillStyle = '#59635F';
+      ctx.font = '500 24px Inter, sans-serif';
+      ctx.fillText(`FD gap (${(state.assumptions.fd_rate * 100).toFixed(0)}%): ${fdGap >= 0 ? '-' : '+'}₹${Math.abs(fdGap).toFixed(1)}L     Nifty 50 SIP gap (${(state.assumptions.nifty_sip_rate * 100).toFixed(0)}%): ${niftyGap >= 0 ? '-' : '+'}₹${Math.abs(niftyGap).toFixed(1)}L`, 72, 1126);
 
-      ctx.fillStyle = '#F2EEE5';
-      ctx.fillRect(0, 1200, 1080, 150);
-      ctx.fillStyle = '#50635C';
-      ctx.font = '500 21px system-ui, sans-serif';
-      ctx.fillText('Educational analysis only — not personalized financial or insurance advice.', 72, 1258);
-      ctx.fillStyle = '#0A5E45';
-      ctx.font = '700 22px system-ui, sans-serif';
-      ctx.fillText('Sarvam Document AI · Prism · 105B · Mayura · Bulbul v4 · Saaras v4', 72, 1300);
+      ctx.fillStyle = '#EAECE7';
+      ctx.fillRect(0, 1210, 1080, 140);
+      ctx.fillStyle = '#59635F';
+      ctx.font = '400 21px Inter, sans-serif';
+      ctx.fillText('Educational analysis only — not personalized financial or insurance advice.', 72, 1270);
+      ctx.fillStyle = '#1D4ED8';
+      ctx.font = '600 22px Inter, sans-serif';
+      ctx.fillText('Sarvam Document AI, Prism, 105B, Mayura, Bulbul v4, Saaras v4', 72, 1312);
 
       const a = document.createElement('a');
       a.download = `policy-xray-${(p.plan_number || 'report').toLowerCase()}.png`;
@@ -1683,25 +1821,11 @@
 
       $('previewVoiceBtn').addEventListener('click', () => {
         if (state.previewSample) {
-          fetchVoice(
-            state.previewSample.policy,
-            state.previewSample.assumptions,
-            $('previewAudio'),
-            $('previewVoiceStatus'),
-            null,
-            $('previewVoiceBtn')
-          );
+          fetchVoice(state.previewSample.policy, state.previewSample.assumptions, $('previewAudio'), $('previewVoiceStatus'), null, $('previewVoiceBtn'));
         }
       });
       $('playVoiceBtn').addEventListener('click', () => {
-        fetchVoice(
-          state.policy,
-          state.assumptions,
-          $('voiceAudio'),
-          $('voiceStatus'),
-          $('voiceTranscript'),
-          $('playVoiceBtn')
-        );
+        fetchVoice(state.policy, state.assumptions, $('voiceAudio'), $('voiceStatus'), $('voiceTranscript'), $('playVoiceBtn'));
       });
       $('micBtn').addEventListener('click', toggleMic);
       $('askSendBtn').addEventListener('click', () => {

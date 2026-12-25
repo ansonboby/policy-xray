@@ -30,8 +30,9 @@ CDP_PORT = 9229
 BASE_URL = f"http://127.0.0.1:{PORT}"
 
 W, H = 1280, 720
-FONT_BOLD = "/usr/share/fonts/noto/NotoSans-Bold.ttf"
-FONT_REG = "/usr/share/fonts/noto/NotoSans-Regular.ttf"
+FONT_BOLD = "/home/anson/.local/share/fonts/Inter-var.ttf"
+FONT_REG = "/home/anson/.local/share/fonts/Inter-var.ttf"
+FONT_DISPLAY = "/home/anson/.local/share/fonts/Fraunces-var.ttf"
 FONT_DEVA = "/usr/share/fonts/noto/NotoSansDevanagari-Bold.ttf"
 
 
@@ -161,21 +162,17 @@ def _compose_phone_slide(
     *,
     is_deva: bool = False,
 ) -> Path:
-    bg = Image.new("RGB", (W, H), (14, 36, 30))  # #0E241E deep X-ray ink
+    bg = Image.new("RGB", (W, H), (14, 17, 16))  # #0E1110 matte carbon
     d = ImageDraw.Draw(bg)
 
-    # Subtle radiograph horizontal scanlines
-    for y in range(0, H, 5):
-        d.line([(0, y), (W, y)], fill=(18, 44, 37), width=1)
-
-    # Top brand mark & slide pill
-    d.text((64, 46), "POLICY X-RAY", font=_font(FONT_BOLD, 20), fill=(110, 231, 183))
-    d.text((64, 74), "Sarvam Year-End Hackathon 2026  ·  Save More Money", font=_font(FONT_REG, 15), fill=(170, 195, 185))
-    d.text((64, H - 58), f"{idx:02d} / {total:02d}   ·   Educational analysis only — zero LLM math", font=_font(FONT_REG, 15), fill=(150, 178, 167))
+    # Top brand mark & slide counter (zero scanlines!)
+    d.text((64, 46), "Policy X-ray", font=_font(FONT_BOLD, 20), fill=(244, 245, 242))
+    d.text((64, 74), "Sarvam Year-End Hackathon 2026  /  Save More Money", font=_font(FONT_REG, 15), fill=(156, 166, 162))
+    d.text((64, H - 58), f"{idx:02d} / {total:02d}   Educational analysis only — zero LLM math", font=_font(FONT_REG, 15), fill=(140, 150, 146))
 
     # Left column editorial caption
-    d.text((64, 195), kicker.upper(), font=_font(FONT_BOLD, 17), fill=(110, 231, 183))
-    t_font = _font(FONT_DEVA if is_deva else FONT_BOLD, 44)
+    d.text((64, 192), kicker, font=_font(FONT_BOLD, 16), fill=(147, 180, 255))
+    t_font = _font(FONT_DEVA if is_deva else FONT_DISPLAY, 46)
     # Word wrap title
     y_cur = 232
     words = title.split()
@@ -217,9 +214,9 @@ def _compose_phone_slide(
     bezel = 12
     d.rounded_rectangle(
         [px - bezel, py - bezel, px + target_w + bezel, py + target_h + bezel],
-        radius=30,
-        fill=(8, 20, 16),
-        outline=(110, 231, 183),
+        radius=28,
+        fill=(22, 26, 25),
+        outline=(64, 72, 70),
         width=2,
     )
     mask = Image.new("L", (target_w, target_h), 0)
@@ -231,10 +228,8 @@ def _compose_phone_slide(
 
 
 def _compose_desktop_end(desktop_png: Path, out_png: Path) -> Path:
-    bg = Image.new("RGB", (W, H), (14, 36, 30))
+    bg = Image.new("RGB", (W, H), (14, 17, 16))
     d = ImageDraw.Draw(bg)
-    for y in range(0, H, 5):
-        d.line([(0, y), (W, y)], fill=(18, 44, 37), width=1)
 
     shot = Image.open(desktop_png).convert("RGB")
     sw = 860
@@ -242,13 +237,13 @@ def _compose_desktop_end(desktop_png: Path, out_png: Path) -> Path:
     shot = shot.resize((sw, sh), Image.Resampling.LANCZOS)
     sx = (W - sw) // 2
     sy = 46
-    d.rounded_rectangle([sx - 4, sy - 4, sx + sw + 4, sy + sh + 4], radius=14, outline=(110, 231, 183), width=2)
+    d.rounded_rectangle([sx - 3, sy - 3, sx + sw + 3, sy + sh + 3], radius=14, outline=(64, 72, 70), width=2)
     mask = Image.new("L", (sw, sh), 0)
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, sw, sh], radius=12, fill=255)
     bg.paste(shot, (sx, sy), mask)
 
-    d.text((W // 2, 622), "Policy X-ray  ·  6 Sarvam APIs  ·  10 Indian Languages", font=_font(FONT_BOLD, 30), fill=(250, 248, 243), anchor="mm")
-    d.text((W // 2, 668), "github.com/ansonboby/policy-xray   ·   Track: Save More Money", font=_font(FONT_REG, 19), fill=(110, 231, 183), anchor="mm")
+    d.text((W // 2, 622), "Policy X-ray — 6 Sarvam APIs, 10 Indian languages", font=_font(FONT_DISPLAY, 30), fill=(244, 245, 242), anchor="mm")
+    d.text((W // 2, 668), "github.com/ansonboby/policy-xray   /   Save More Money", font=_font(FONT_REG, 18), fill=(147, 180, 255), anchor="mm")
     bg.save(out_png, "PNG")
     return out_png
 
