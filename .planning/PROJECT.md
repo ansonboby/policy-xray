@@ -12,7 +12,7 @@ Turn a messy, unreadable Indian life-insurance policy PDF/photo into verified fi
 
 - **Customer**: Indian adults holding traditional LIC endowment / money-back policies or ULIPs (often bought by parents or agents) who want to know their real return.
 - **Revenue model**: Hackathon build (free public demo; no monetization in v1).
-- **Success metric**: Shipped public live link + README setup steps + 60s demo video submitted by 18:00 IST Dec 29, 2026, scoring well on judges' review (90%) and leaderboard (10%, 100/100 target).
+- **Success metric**: Shipped public live link + README setup steps + 60s demo video submitted by 18:00 IST Dec 29, 2026, scoring well on judges' review (up to 50 pts on leaderboard + 90% final score).
 - **Strategy notes**: [WINNING-IDEA.md](../WINNING-IDEA.md)
 
 ## Requirements
@@ -23,10 +23,10 @@ Turn a messy, unreadable Indian life-insurance policy PDF/photo into verified fi
 
 ### Active
 
-- [ ] Document AI smoke test on a real endowment schedule + pure Python `finance/` engine with hand-checked unit tests (Phase 1)
+- [ ] Document AI smoke test on a real endowment schedule + Prism/105B + Mayura/Saaras v4/Bulbul v4-flash (10 languages) reachability checks + pure Python `finance/` engine with hand-checked unit tests (Phase 1)
 - [ ] Async extraction pipeline: `doc_ai.parse` → poll/download → Prism classification → Sarvam 105B schema extraction → Pydantic validation → SHA-256 hash cache (Phase 2)
-- [ ] Single-page FastAPI + HTML/JS web UI (upload → editable verify screen → verdict card → Bulbul v4 Hindi voice verdict → report card export) deployed to a public URL (Phase 3)
-- [ ] 3 pre-cached sample policies (LIC endowment, money-back, ULIP), honest latency/accuracy numbers, README (setup + architecture + Sarvam stack table), 60s demo video, and final submission (Phase 4)
+- [ ] Single-page FastAPI + HTML/JS web UI with 10-language picker (`hi, bn, gu, kn, ml, mr, od, pa, ta, te` + English), Mayura translation, Bulbul v4-flash voice verdict, and "Ask aloud" (Saaras v4 → 105B → Bulbul), deployed to a public URL (Phase 3)
+- [ ] 3 pre-cached sample policies (LIC endowment, money-back, ULIP), honest latency/accuracy numbers, README (10 languages, setup, architecture, Sarvam stack table with `file:line`, live link, demo video), 60s demo video, and final submission (Phase 4)
 
 ### Out of Scope
 
@@ -35,7 +35,7 @@ Turn a messy, unreadable Indian life-insurance policy PDF/photo into verified fi
 - **Product recommendations / financial advice** — strictly educational framing with disclaimer and "questions to ask your agent" export.
 - **Login / accounts / multi-user persistence** — stateless demo + local hash cache only.
 - **Mobile app & Node frontend build** — single FastAPI + HTML/JS page keeps solo execution fast and reliable.
-- **Multi-language UI translation in v1** — English UI + Hindi voice verdict first; additional Indic voice languages deferred to v2.
+- **English + 10 Indian languages supported (amended Dec 25)**: Verdict card labels + Bulbul v4-flash voice verdict in `hi, bn, gu, kn, ml, mr, od, pa, ta, te`; Mayura translates explanations when not Hindi/English. (Worth 20 leaderboard pts.)
 
 ## Context
 
@@ -46,7 +46,10 @@ Turn a messy, unreadable Indian life-insurance policy PDF/photo into verified fi
   - **Document AI** (`doc_ai.parse`, async poll `get_status` → `get_download_url`) — parse policy PDF/photo to markdown/HTML/JSON
   - **Sarvam Prism** (`sarvam-prism` / `client.decisions.create`) — classify policy type, clause flags (participating, guaranteed additions, FAB), confidence
   - **Sarvam 105B** (`sarvam-105b`) — structure parsed text into typed `PolicySchema` and generate plain-language verdict narration
-  - **Bulbul v4** (`bulbul:v4-flash`) — ~20-second Hindi spoken verdict
+  - **Bulbul v4** (`bulbul:v4-flash`) — ~20-second spoken verdict across 10 Indian languages (`hi, bn, gu, kn, ml, mr, od, pa, ta, te`)
+  - **Mayura** (`mayura:v1`) — translates verdict explanations into non-Hindi/English Indian languages
+  - **Saaras v4** (`saaras:v4`, `mode="codemix"`) — powers "Ask aloud" mic follow-up questions grounded in the extracted policy
+  - **Token Factory** (stretch, if time) — optional extraction cross-check fallback (7th product)
 - **Financial rigor**:
   - Pure Python only for math (no LLM arithmetic).
   - Three bonus scenarios (never one): guaranteed floor, base estimate (default ₹45 per ₹1,000 SA/yr, editable 40–60, cited), upside.
@@ -54,7 +57,7 @@ Turn a messy, unreadable Indian life-insurance policy PDF/photo into verified fi
   - Surrender value is an explicit, editable user input (never silently guessed).
   - Benchmarks: FD 7% and Nifty 50 SIP 12% (both editable).
   - Educational disclaimer on verdict & report card; no "you should surrender" advice.
-- **Leaderboard cadence**: Commit every day Dec 25–29 (5 distinct days = 15 pts), 3+ Sarvam products in public repo (30 pts), shipped submission (25 pts), 5 approved wall posts (20 pts), feedback form `https://tally.so/r/EqK2bo` (10 pts).
+- **Leaderboard cadence & integrity**: Commit every day Dec 25–29, 10 Indian languages (+20 pts), judges' review project score (up to 50 pts), shipped submission (25 pts), feedback form `https://tally.so/r/EqK2bo`, wall posts. **Never tick a Sarvam product on the update form unless the repo actually calls it** (real integrations only: 5–7).
 
 ## Constraints
 
@@ -75,7 +78,7 @@ Turn a messy, unreadable Indian life-insurance policy PDF/photo into verified fi
 | Pure Python `finance/` engine + Pydantic schemas | Eliminates LLM arithmetic errors; auditable & unit-testable with hand-checked example | — Pending |
 | Bonus default ₹45/₹1,000 SA/yr (editable 40–60, cited) + FD 7% + Nifty SIP 12% | Avoids the LIC Sum-Assured-only XIRR trap while keeping all assumptions transparent | — Pending |
 | Surrender value as editable user input | Real surrender values depend on year-specific insurer factors; never silently invent them | — Pending |
-| English UI + Hindi Bulbul v4 voice verdict first | Delivers Sarvam's signature Indic voice wow moment quickly without UI i18n overhead in v1 | — Pending |
+| 10-language picker (`hi, bn, gu, kn, ml, mr, od, pa, ta, te`) + Mayura + "Ask aloud" (Saaras v4) | New Discord rules award +20 pts for 10 languages and judges reward real multi-product integration (5–7 real products, zero unverified claims) | — Pending |
 | Skip GSD agent installation; run inline | Avoids setup overhead during a tight hackathon sprint | ✓ Good |
 | 4-phase roadmap (P1–P4) | Tightly maps Dec 25–29 hackathon schedule and de-risks Document AI first | — Pending |
 
