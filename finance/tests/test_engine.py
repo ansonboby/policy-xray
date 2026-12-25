@@ -222,6 +222,30 @@ def test_ulip_lock_in_note_and_projection():
     assert v.scenarios["upside"].maturity_value > v.scenarios["base"].maturity_value > v.scenarios["floor"].maturity_value
 
 
+def test_new_policy_illustration_copy_omits_surrender_value_framing():
+    policy = PolicySchema(
+        plan_name="LIC's Jeevan Lakshya (Plan No. 733)",
+        plan_number="733",
+        policy_type=PolicyType.ENDOWMENT,
+        participating=True,
+        basic_sum_assured=300_000,
+        policy_term_years=21,
+        premium_paying_term_years=18,
+        premium_amount=4_376,
+        premium_frequency=PremiumFrequency.QUARTERLY,
+        elapsed_years=0,
+        guaranteed_additions=0,
+        accrued_bonus=None,
+        surrender_value=None,
+    )
+    v = analyze_policy(policy)
+    assert v.is_new_policy_illustration is True
+    assert v.surrender_value_prompt_required is True
+    assert "on your surrender value" not in v.plain_summary.lower()
+    assert "enter your completed years and current surrender value" in v.plain_summary.lower()
+    assert "21-year term" in v.plain_summary
+
+
 def test_unsupported_policy_returns_graceful_result():
     policy = PolicySchema(
         plan_name="Pure Term Shield",

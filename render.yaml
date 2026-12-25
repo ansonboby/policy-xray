@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: policy-xray
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: POLICY_XRAY_CACHE_DIR
+        value: /tmp/policy-xray-cache

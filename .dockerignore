@@ -1,0 +1,15 @@
+.venv
+.env
+.git
+.pytest_cache
+__pycache__
+*.pyc
+cache
+smoke_out
+local_docs
+social
+archive-talktype
+.planning
+*.wav
+*.mp3
+*.mp4

@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F2A22" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png" />
+  <link rel="apple-touch-icon" href="/static/icon-192.png" />
+  <title>Policy X-ray — What Your LIC Policy Actually Earns</title>
+  <style>
+    :root {
+      --bg: #FBF9F4;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE6;
+      --ink: #0F2A22;
+      --ink-muted: #4A6058;
+      --line: #E2DDD0;
+      --accent: #0E7C5B;
+      --accent-dark: #095C43;
+      --accent-soft: #E6F4EE;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --red: #B91C1C;
+      --red-soft: #FEE2E2;
+      --radius: 16px;
+      --radius-sm: 11px;
+      --shadow: 0 2px 14px rgba(15, 42, 34, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', 'Noto Sans', sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Sticky Top Header + Language Picker */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 42, 34, 0.96);
+      backdrop-filter: blur(10px);
+      color: #FBF9F4;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #FBF9F4;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      white-space: nowrap;
+    }
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: block;
+    }
+    .lang-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .lang-select {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 8px 28px 8px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 38px;
+      cursor: pointer;
+      max-width: 148px;
+      background-image: linear-gradient(45deg, transparent 50%, #E6F4EE 50%), linear-gradient(135deg, #E6F4EE 50%, transparent 50%);
+      background-position: calc(100% - 14px) 15px, calc(100% - 9px) 15px;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+    .lang-select option { color: #0F2A22; background: #FFFFFF; }
+
+    /* Container */
+    .app {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 14px 104px;
+    }
+
+    .screen { display: none; animation: fadeIn 0.2s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Typography & Hero */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 27px;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      font-weight: 750;
+    }
+    h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+    .lead {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .card-soft {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+    .callout-amber {
+      background: var(--amber-soft);
+      border: 1px solid #F59E0B;
+      color: #78350F;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .callout-red {
+      background: var(--red-soft);
+      border: 1px solid #DC2626;
+      color: #7F1D1D;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    /* Buttons (big 48px+ mobile tap targets) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-dark { background: var(--ink); color: #FBF9F4; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+    }
+    .btn-sm {
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Upload Zone */
+    .upload-box {
+      border: 2px dashed #C7C0B0;
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      text-align: center;
+      background: var(--surface);
+      margin-bottom: 12px;
+    }
+    .upload-box.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .upload-hint { font-size: 12px; color: var(--ink-muted); margin-top: 10px; }
+    .file-input-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+    /* Sample Cards */
+    .sample-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      min-height: 62px;
+      transition: border-color 0.15s ease, transform 0.08s ease;
+    }
+    .sample-card:hover, .sample-card:active {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .sample-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .sample-title { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .sample-sub { font-size: 12px; color: var(--ink-muted); }
+    .sample-arrow { font-size: 18px; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+    /* Progress Steps */
+    .progress-list { list-style: none; padding: 0; margin: 12px 0 4px; }
+    .progress-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      padding: 6px 0;
+      color: var(--ink-muted);
+    }
+    .progress-item.done { color: var(--accent-dark); font-weight: 600; }
+    .progress-item.active { color: var(--ink); font-weight: 700; }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--line);
+      flex-shrink: 0;
+    }
+    .progress-item.done .dot { background: var(--accent); }
+    .progress-item.active .dot { background: #F59E0B; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25); }
+
+    /* Form Fields */
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field { margin-bottom: 11px; }
+    .field-full { grid-column: 1 / -1; }
+    .field label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+      gap: 6px;
+    }
+    .review-pill {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .field input[type="text"],
+    .field input[type="number"],
+    .field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 11px;
+      font-size: 15px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(14, 124, 91, 0.14);
+    }
+    .field.needs-review input, .field.needs-review select {
+      border-color: #F59E0B;
+      background: #FFFBEB;
+    }
+    .snippet {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      padding-left: 7px;
+      border-left: 2px solid var(--accent-soft);
+      word-break: break-word;
+    }
+
+    /* Slider & Checkboxes */
+    .range-wrap { margin: 8px 0 12px; }
+    .range-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; cursor: pointer; }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      padding: 8px 0;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+
+    /* Sticky Bottom Action */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(251, 249, 244, 0.94);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    }
+    .sticky-cta-inner { max-width: 520px; margin: 0 auto; }
+
+    /* Verdict Screen */
+    .scenario-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .scen-box {
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      background: var(--surface);
+    }
+    .scen-box.base {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .scen-label { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); margin-bottom: 3px; }
+    .scen-val { font-size: 15px; font-weight: 800; color: var(--ink); }
+    .scen-rate { font-size: 12px; font-weight: 700; color: var(--accent-dark); margin-top: 2px; }
+
+    .path-card {
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 9px;
+      background: var(--surface);
+    }
+    .path-card.best { border-color: var(--accent); background: #F5FBF8; }
+    .path-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .path-name { font-size: 14px; font-weight: 800; }
+    .path-total { font-size: 16px; font-weight: 800; }
+    .bar-track {
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.35s ease; }
+    .bar-fill.muted { background: #8DA29B; }
+    .path-meta { font-size: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .metric-tile {
+      background: var(--surface-soft);
+      border-radius: 11px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .metric-k { font-size: 10px; font-weight: 700; color: var(--ink-muted); margin-bottom: 3px; line-height: 1.2; }
+    .metric-v { font-size: 15px; font-weight: 800; color: var(--ink); }
+
+    audio { width: 100%; margin-top: 10px; height: 42px; }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--surface);
+      margin-bottom: 10px;
+    }
+    summary {
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 30px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .formula-row { font-size: 12px; color: var(--ink-muted); padding: 4px 0; border-bottom: 1px dashed var(--line); }
+    .formula-row:last-child { border-bottom: none; }
+    .formula-row code { font-size: 11px; color: var(--ink); background: var(--surface-soft); padding: 1px 4px; border-radius: 4px; }
+
+    .pill-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .disclaimer {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    .ask-row { display: flex; gap: 8px; margin-top: 8px; }
+    .ask-row input {
+      flex: 1;
+      min-height: 44px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 14px;
+    }
+    .mic-btn {
+      width: auto;
+      min-width: 52px;
+      padding: 0 14px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: none;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .mic-btn.recording { background: var(--red); animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.65; } }
+
+    .agent-sheet {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+    .agent-sheet ol { margin: 8px 0 0; padding-left: 18px; font-size: 13px; }
+    .agent-sheet li { margin-bottom: 6px; }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      .topbar, .sticky-cta, .no-print { display: none !important; }
+      body { background: #FFFFFF; }
+      .app { max-width: 100%; padding: 0; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="homeBtn" type="button" aria-label="Policy X-ray Home">
+      <img src="/static/icon-192.png" alt="" class="brand-icon" />
+      <span>Policy X-ray</span>
+    </button>
+    <div class="lang-wrap">
+      <select id="langSelect" class="lang-select" aria-label="Language"></select>
+    </div>
+  </header>
+
+  <main class="app">
+    <!-- SCREEN 1: UPLOAD & SAMPLES -->
+    <section id="screen-upload" class="screen active">
+      <div class="eyebrow">Zero LLM math · 10 Indian languages</div>
+      <h1>See what your LIC policy actually earns.</h1>
+      <p class="lead">Upload a policy schedule or snap a photo. Get the real XIRR, a 3-way maturity comparison, and a voice verdict in your language.</p>
+
+      <div id="uploadDropzone" class="upload-box">
+        <input id="cameraInput" class="file-input-hidden" type="file" accept="image/*" capture="environment" />
+        <input id="fileInput" class="file-input-hidden" type="file" accept=".pdf,image/png,image/jpeg,image/*" />
+        <div class="btn-row">
+          <button id="takePhotoBtn" class="btn btn-primary" type="button">Take Photo</button>
+          <button id="uploadFileBtn" class="btn btn-dark" type="button">Upload PDF</button>
+        </div>
+        <div class="upload-hint">PDF, PNG, or JPG up to 15 MB · Digital &amp; scanned policies · Files are never stored permanently</div>
+      </div>
+
+      <div id="progressCard" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <h3 id="progressTitle" style="margin:0;">Analyzing your policy...</h3>
+          <span id="progressTimer" class="pill-meta num">0.0s</span>
+        </div>
+        <ul class="progress-list">
+          <li id="st-parsing" class="progress-item"><span class="dot"></span><span>Reading pages with Document AI</span></li>
+          <li id="st-classifying" class="progress-item"><span class="dot"></span><span>Classifying policy &amp; clauses with Prism</span></li>
+          <li id="st-extracting" class="progress-item"><span class="dot"></span><span>Extracting fields with Sarvam 105B</span></li>
+          <li id="st-ready" class="progress-item"><span class="dot"></span><span>Computing deterministic verdict</span></li>
+        </ul>
+        <div id="progressDetail" style="font-size:12px;color:var(--ink-muted);"></div>
+      </div>
+
+      <div id="uploadError" class="callout-red hidden"></div>
+
+      <div style="margin-top:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h2 style="margin:0;">Try an instant sample</h2>
+          <span class="pill-meta">0 API calls</span>
+        </div>
+        <div id="sampleList"></div>
+      </div>
+
+      <p class="disclaimer">Educational analysis only — not personalized financial or insurance advice.</p>
+    </section>
+
+    <!-- SCREEN 2: VERIFY & ASSUMPTIONS -->
+    <section id="screen-verify" class="screen">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+        <button id="backToUploadBtn" class="btn btn-outline btn-sm" style="width:auto;" type="button">← Back</button>
+        <span id="verifyMetaPill" class="pill-meta">Pre-cached sample</span>
+      </div>
+
+      <h2>Verify extracted fields</h2>
+      <p class="lead" style="margin-bottom:12px;">Every calculation below uses only these numbers. Edit anything highlighted in amber.</p>
+
+      <div id="svPromptBanner" class="callout-amber hidden">
+        <strong>Enter surrender value from the LIC app:</strong> For an accurate mid-term 3-way comparison, enter your completed policy years and current surrender value (never silently guessed).
+      </div>
+
+      <div class="card">
+        <div class="field-grid">
+          <div class="field field-full" data-field="plan_name">
+            <label for="f_plan_name">Plan name <span class="review-pill hidden">Needs review</span></label>
+            <input id="f_plan_name" type="text" />
+            <div class="snippet hidden"></div>
+          </div>
+          <div class="field" data-field="policy_type">
+            <label for="f_policy_type">Policy type</label>
+            <select id="f_policy_type">
+              <option value="endowment">Endowment</option>
+              <option value="money_back">Money-Back</option>
+              <option value="ulip">ULIP</option>
+              <option value="unsupported">Unsupported (Term/Annuity)</option>
+            </select>
+          </div>
+          <div class="field" data-field="premium_frequency">
+            <label for="f_premium_frequency">Premium mode</label>
+            <select id="f_premium_frequency">
+              <option value="annual">Yearly</option>
+              <option value="half_yearly">Half-yearly</option>
+              <option value="quarterly">Quarterly</option>
+              <option value="monthly">Monthly</option>
+              <option value="single">Single</option>
+            </select>
+          </div>
+          <div class="field" data-field="basic_sum_assured">
+            <label for="f_basic_sum_assured">Basic Sum Assured (₹) <span class="review-pill hidden">Needs review</span></label>
+            <input id="f_basic_sum_assured" type="number" step="1000" min="1" />
+            <div class="snippet hidden"></div>
+          </div>
+          <div class="field" data-field="premium_amount">
+            <label for="f_premium_amount">Installment Premium (₹) <span class="review-pill hidden">Needs review</span></label>
+            <input id="f_premium_amount" type="number" step="100" min="1" />
+            <div class="snippet hidden"></div>
+          </div>
+          <div class="field" data-field="policy_term_years">
+            <label for="f_policy_term_years">Policy term (yrs) <span class="review-pill hidden">Needs review</span></label>
+            <input id="f_policy_term_years" type="number" min="1" max="100" />
+            <div class="snippet hidden"></div>
+          </div>
+          <div class="field" data-field="premium_paying_term_years">
+            <label for="f_premium_paying_term_years">Premium term (PPT) <span class="review-pill hidden">Needs review</span></label>
+            <input id="f_premium_paying_term_years" type="number" min="1" max="100" />
+            <div class="snippet hidden"></div>
+          </div>
+          <div class="field" data-field="elapsed_years">
+            <label for="f_elapsed_years">Completed years <span class="review-pill hidden">Needs review</span></label>
+            <input id="f_elapsed_years" type="number" step="0.5" min="0" max="100" />
+            <div class="snippet hidden"></div>
+          </div>
+          <div class="field" data-field="surrender_value">
+            <label for="f_surrender_value">Surrender value (₹) <span class="review-pill hidden">Editable input</span></label>
+            <input id="f_surrender_value" type="number" step="1000" min="0" placeholder="From LIC app" />
+            <div class="snippet hidden"></div>
+          </div>
+          <div class="field trad-only" data-field="accrued_bonus">
+            <label for="f_accrued_bonus">Vested bonus (₹) <span class="review-pill hidden">Needs review</span></label>
+            <input id="f_accrued_bonus" type="number" step="1000" min="0" placeholder="Optional" />
+            <div class="snippet hidden"></div>
+          </div>
+          <div class="field trad-only" data-field="guaranteed_additions">
+            <label for="f_guaranteed_additions">Guaranteed additions (₹)</label>
+            <input id="f_guaranteed_additions" type="number" step="1000" min="0" />
+          </div>
+          <div class="field ulip-only hidden" data-field="ulip_fund_value">
+            <label for="f_ulip_fund_value">ULIP Fund value (₹)</label>
+            <input id="f_ulip_fund_value" type="number" step="1000" min="0" />
+            <div class="snippet hidden"></div>
+          </div>
+          <div class="field ulip-only hidden" data-field="ulip_annual_charge_pct">
+            <label for="f_ulip_annual_charge_pct">Annual charge drag (%)</label>
+            <input id="f_ulip_annual_charge_pct" type="number" step="0.1" min="0" max="15" />
+          </div>
+        </div>
+        <label class="check-row trad-only">
+          <input id="f_participating" type="checkbox" checked />
+          <span>Participating (with-profits / earns reversionary bonus)</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <h3>Assumptions (transparent &amp; editable)</h3>
+        <div class="trad-only range-wrap">
+          <div class="range-head">
+            <span>Bonus rate (₹ per ₹1,000 SA/yr)</span>
+            <span id="bonusVal" class="num">₹45</span>
+          </div>
+          <input id="a_bonus" type="range" min="30" max="65" step="1" value="45" />
+          <div id="bonusCitation" style="font-size:11px;color:var(--ink-muted);">
+            Default ₹45 (editable 40–60). Illustrative midpoint of LIC endowment bonus rates; verify your plan's declared history.
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="a_fd">Bank FD rate (%)</label>
+            <input id="a_fd" type="number" step="0.5" min="0" max="20" value="7" />
+          </div>
+          <div class="field">
+            <label for="a_nifty">Nifty 50 SIP (%)</label>
+            <input id="a_nifty" type="number" step="0.5" min="0" max="25" value="12" />
+          </div>
+          <div class="field field-full">
+            <label for="a_reinvest">Reinvestment rate for Surrender / Paid-up (%)</label>
+            <input id="a_reinvest" type="number" step="0.5" min="0" max="25" value="7" />
+          </div>
+        </div>
+
+        <div class="trad-only">
+          <label class="check-row">
+            <input id="a_pu_bonus" type="checkbox" />
+            <span>Future bonuses continue on paid-up Sum Assured</span>
+          </label>
+          <label class="check-row">
+            <input id="a_pu_fab" type="checkbox" />
+            <span>Final Additional Bonus (FAB) eligible on paid-up</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="extractionNotes" class="card-soft hidden" style="font-size:12px;color:var(--ink-muted);"></div>
+    </section>
+
+    <!-- SCREEN 3: VERDICT CARD -->
+    <section id="screen-verdict" class="screen">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;" class="no-print">
+        <button id="editFieldsBtn" class="btn btn-outline btn-sm" style="width:auto;" type="button">← Edit fields &amp; sliders</button>
+        <span id="verdictPolicyBadge" class="pill-meta"></span>
+      </div>
+
+      <div class="card" id="verdictHeroCard">
+        <div class="eyebrow" id="lbl_verdict_heading">Your Policy Verdict</div>
+        <h2 id="verdictPlanTitle" style="font-size:20px;margin-bottom:6px;"></h2>
+
+        <div id="newPolicyBanner" class="callout-amber hidden">
+          <strong>New policy / illustration detected:</strong> Showing full-term XIRR and saved-premium comparison. Enter completed years and surrender value from the LIC app for the mid-term 3-way view.
+        </div>
+
+        <p id="verdictSummaryText" style="margin:6px 0 12px;font-size:14.5px;font-weight:500;"></p>
+
+        <div class="scenario-strip">
+          <div class="scen-box">
+            <div class="scen-label" id="lbl_floor_label">Guaranteed floor</div>
+            <div id="scenFloorVal" class="scen-val num">—</div>
+            <div id="scenFloorRate" class="scen-rate num">—</div>
+          </div>
+          <div class="scen-box base">
+            <div class="scen-label" id="lbl_base_label">Base estimate</div>
+            <div id="scenBaseVal" class="scen-val num">—</div>
+            <div id="scenBaseRate" class="scen-rate num">—</div>
+          </div>
+          <div class="scen-box">
+            <div class="scen-label" id="lbl_upside_label">Upside case</div>
+            <div id="scenUpsideVal" class="scen-val num">—</div>
+            <div id="scenUpsideRate" class="scen-rate num">—</div>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric-tile">
+            <div class="metric-k" id="metricPrimaryLabel">Break-even rate</div>
+            <div id="metricPrimaryVal" class="metric-v num">—</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-k" id="lbl_fd_gap_label">Gap vs Bank FD</div>
+            <div id="metricFdGap" class="metric-v num">—</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-k" id="lbl_nifty_gap_label">Gap vs Nifty 50 SIP</div>
+            <div id="metricNiftyGap" class="metric-v num">—</div>
+          </div>
+        </div>
+
+        <div id="fabNoteBox" class="callout-amber hidden" style="margin-top:12px;margin-bottom:0;font-size:12px;"></div>
+      </div>
+
+      <!-- 3-Way Comparison -->
+      <div class="card">
+        <h3>3-way wealth at maturity (₹)</h3>
+        <div style="font-size:12px;color:var(--ink-muted);margin-bottom:10px;">
+          Apples-to-apples at original maturity year (saved future premiums invested at your reinvestment rate).
+        </div>
+        <div id="pathsContainer"></div>
+      </div>
+
+      <!-- Bulbul v4-flash Voice Verdict -->
+      <div class="card no-print">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0;">Voice verdict (Bulbul v4-flash)</h3>
+          <span id="voiceLangPill" class="pill-meta">हिन्दी</span>
+        </div>
+        <button id="playVoiceBtn" class="btn btn-primary" type="button">
+          <span id="lbl_listen_button">Listen to verdict</span>
+        </button>
+        <div id="voiceStatus" style="font-size:12px;color:var(--ink-muted);margin-top:6px;"></div>
+        <audio id="voiceAudio" controls class="hidden"></audio>
+        <div id="voiceTranscript" class="card-soft hidden" style="font-size:12.5px;margin-top:8px;"></div>
+      </div>
+
+      <!-- Ask Aloud (Saaras v4 -> 105B -> Bulbul) -->
+      <div class="card no-print">
+        <h3 id="lbl_ask_heading" style="margin-bottom:4px;">Ask aloud about your policy</h3>
+        <div style="font-size:12px;color:var(--ink-muted);">
+          Tap mic (Saaras v4 codemix) or type a question. Replies use only verified numbers above.
+        </div>
+        <div class="ask-row">
+          <button id="micBtn" class="mic-btn" type="button" aria-label="Record question">Mic</button>
+          <input id="askInput" type="text" placeholder="e.g. Should I make it paid-up?" />
+          <button id="askSendBtn" class="btn btn-dark btn-sm" style="width:auto;min-height:44px;" type="button">Ask</button>
+        </div>
+        <div id="askStatus" style="font-size:12px;color:var(--ink-muted);margin-top:6px;"></div>
+        <div id="askAnswerBox" class="card-soft hidden" style="margin-top:8px;font-size:13px;"></div>
+        <audio id="askAudio" controls class="hidden"></audio>
+      </div>
+
+      <!-- Report Card & Agent Questions -->
+      <div class="card no-print">
+        <div class="btn-row">
+          <button id="exportPngBtn" class="btn btn-dark btn-sm" type="button"><span id="lbl_report_button">Report card</span> (PNG)</button>
+          <button id="agentSheetBtn" class="btn btn-outline btn-sm" type="button"><span id="lbl_agent_button">Questions for agent</span></button>
+        </div>
+        <button id="printPdfBtn" class="btn btn-outline btn-sm" style="margin-top:8px;" type="button">Print / Save PDF</button>
+
+        <div id="agentSheet" class="agent-sheet hidden">
+          <h3 style="margin-bottom:4px;">Questions to ask your LIC agent / insurer</h3>
+          <ol id="agentQuestionsList"></ol>
+        </div>
+      </div>
+
+      <!-- Auditable Formulas -->
+      <details>
+        <summary><span>Auditable inputs &amp; formulas (zero LLM math)</span><span>+</span></summary>
+        <div id="formulasList" style="margin-top:8px;"></div>
+      </details>
+
+      <p id="lbl_disclaimer_short" class="disclaimer">
+        Educational analysis only — not personalized financial or insurance advice.
+      </p>
+    </section>
+
+    <!-- SCREEN 4: UNSUPPORTED POLICY -->
+    <section id="screen-unsupported" class="screen">
+      <div class="card">
+        <div class="eyebrow" style="color:var(--amber);background:var(--amber-soft);">Not supported yet</div>
+        <h2 id="unsupTitle">Unsupported policy type</h2>
+        <p id="unsupBody" class="lead"></p>
+        <button id="unsupHomeBtn" class="btn btn-primary" type="button">Try another policy</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="verifyStickyBar" class="sticky-cta hidden no-print">
+    <div class="sticky-cta-inner">
+      <button id="calcVerdictBtn" class="btn btn-primary" type="button">See Policy Verdict →</button>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      lang: localStorage.getItem('pxr_lang') || 'en',
+      languages: [],
+      labels: {},
+      policy: null,
+      assumptions: {
+        base_bonus_per_1000: 45,
+        upside_bonus_per_1000: 60,
+        fd_rate: 0.07,
+        nifty_sip_rate: 0.12,
+        reinvest_rate: 0.07,
+        bonuses_continue_on_paid_up: false,
+        fab_eligible_on_paid_up: false,
+      },
+      verdict: null,
+      citation: '',
+      sourceMeta: '',
+      voiceCache: {},
+      recorder: null,
+      recordChunks: [],
+      pollTimer: null,
+      elapsedTimer: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function fmtINR(n) {
+      if (n == null || Number.isNaN(n)) return '—';
+      const sign = n < 0 ? '-' : '';
+      return sign + '₹' + Math.round(Math.abs(n)).toLocaleString('en-IN');
+    }
+
+    function fmtLakhs(n) {
+      if (n == null || Number.isNaN(n)) return '—';
+      return '₹' + (n / 100000).toFixed(2) + 'L';
+    }
+
+    function fmtPct(r) {
+      if (r == null || Number.isNaN(r)) return '—';
+      return (r * 100).toFixed(1) + '%';
+    }
+
+    function showScreen(name) {
+      document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+      $('screen-' + name).classList.add('active');
+      $('verifyStickyBar').classList.toggle('hidden', name !== 'verify');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function init() {
+      const [langRes, sampleRes] = await Promise.all([
+        fetch('/api/languages').then((r) => r.json()),
+        fetch('/api/samples').then((r) => r.json()),
+      ]);
+      state.languages = langRes.languages || [];
+      const sel = $('langSelect');
+      sel.innerHTML = state.languages
+        .map((l) => `<option value="${l.code}">${l.native_name}${l.code === 'en' ? '' : ' (' + l.code.toUpperCase() + ')'}</option>`)
+        .join('');
+      sel.value = state.languages.some((l) => l.code === state.lang) ? state.lang : 'hi';
+      state.lang = sel.value;
+      updateVoiceLangPill();
+
+      const list = $('sampleList');
+      list.innerHTML = (sampleRes.samples || [])
+        .map(
+          (s) => `
+          <button class="sample-card" type="button" data-sample="${s.id}">
+            <div>
+              <div class="sample-badge">${s.badge}</div>
+              <div class="sample-title">${s.title}</div>
+              <div class="sample-sub">${s.subtitle}</div>
+            </div>
+            <div class="sample-arrow">→</div>
+          </button>`
+        )
+        .join('');
+      list.querySelectorAll('[data-sample]').forEach((btn) => {
+        btn.addEventListener('click', () => loadSample(btn.dataset.sample));
+      });
+
+      bindEvents();
+      await applyLanguage(state.lang, false);
+
+      // Support shareable deep links: /?sample=lic_endowment_914&view=verdict
+      const params = new URLSearchParams(window.location.search);
+      const sampleParam = params.get('sample');
+      if (sampleParam) {
+        await loadSample(sampleParam);
+        if (params.get('view') === 'verdict' && state.verdict) {
+          renderVerdict();
+          showScreen('verdict');
+          await applyLanguage(state.lang, false);
+        }
+      }
+    }
+
+    function updateVoiceLangPill() {
+      const cfg = state.languages.find((l) => l.code === state.lang);
+      $('voiceLangPill').textContent = cfg ? cfg.native_name : state.lang.toUpperCase();
+    }
+
+    async function applyLanguage(langCode, refreshVoiceHint = true) {
+      state.lang = langCode;
+      localStorage.setItem('pxr_lang', langCode);
+      updateVoiceLangPill();
+      try {
+        const res = await fetch('/api/labels', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            lang: langCode,
+            summary_en: state.verdict ? state.verdict.plain_summary : null,
+          }),
+        });
+        const data = await res.json();
+        state.labels = data.labels || {};
+        Object.entries(state.labels).forEach(([k, v]) => {
+          const el = $('lbl_' + k);
+          if (el) el.textContent = v;
+        });
+        if (state.verdict && data.summary) {
+          $('verdictSummaryText').textContent = data.summary;
+        }
+        if (state.verdict) {
+          renderPaths();
+          updatePrimaryMetricLabel();
+        }
+        if (refreshVoiceHint) {
+          $('voiceAudio').classList.add('hidden');
+          $('voiceTranscript').classList.add('hidden');
+          $('voiceStatus').textContent = '';
+        }
+      } catch (err) {
+        console.warn('Label load failed:', err);
+      }
+    }
+
+    async function loadSample(sampleId) {
+      $('uploadError').classList.add('hidden');
+      const res = await fetch('/api/samples/' + sampleId);
+      if (!res.ok) return;
+      const data = await res.json();
+      state.policy = data.policy;
+      state.assumptions = data.assumptions;
+      state.verdict = data.verdict;
+      state.citation = data.citation || '';
+      state.sourceMeta = 'Pre-cached sample · 0 API calls';
+      populateVerifyForm();
+      showScreen('verify');
+    }
+
+    async function handleFileUpload(file) {
+      if (!file) return;
+      $('uploadError').classList.add('hidden');
+      $('progressCard').classList.remove('hidden');
+      setProgressStage('parsing', `Uploading ${file.name}...`);
+
+      const t0 = performance.now();
+      clearInterval(state.elapsedTimer);
+      state.elapsedTimer = setInterval(() => {
+        $('progressTimer').textContent = ((performance.now() - t0) / 1000).toFixed(1) + 's';
+      }, 100);
+
+      const form = new FormData();
+      form.append('file', file);
+      form.append('content_type', 'printed');
+
+      try {
+        const res = await fetch('/api/upload', { method: 'POST', body: form });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Upload failed.');
+        pollJob(data.job_id);
+      } catch (err) {
+        clearInterval(state.elapsedTimer);
+        $('progressCard').classList.add('hidden');
+        $('uploadError').textContent = err.message || 'Upload failed. Please try a clearer PDF or photo.';
+        $('uploadError').classList.remove('hidden');
+      }
+    }
+
+    function setProgressStage(stage, msg) {
+      const order = ['parsing', 'classifying', 'extracting', 'ready'];
+      const idx = order.indexOf(stage);
+      order.forEach((s, i) => {
+        const el = $('st-' + s);
+        el.classList.remove('done', 'active');
+        if (i < idx) el.classList.add('done');
+        else if (i === idx) el.classList.add('active');
+      });
+      $('progressDetail').textContent = msg || '';
+    }
+
+    function pollJob(jobId) {
+      clearInterval(state.pollTimer);
+      state.pollTimer = setInterval(async () => {
+        try {
+          const res = await fetch('/api/jobs/' + jobId);
+          const job = await res.json();
+          if (job.status === 'running') {
+            setProgressStage(job.stage || 'parsing', job.message || '');
+          } else if (job.status === 'completed') {
+            clearInterval(state.pollTimer);
+            clearInterval(state.elapsedTimer);
+            setProgressStage('ready', 'Done!');
+            const r = job.result;
+            state.policy = r.policy;
+            state.assumptions = r.assumptions;
+            state.verdict = r.verdict;
+            state.citation = '';
+            state.sourceMeta = r.cache_hit
+              ? `Cache hit · ${r.total_seconds.toFixed(3)}s (0 API calls)`
+              : `Live parse · ${r.total_seconds.toFixed(1)}s`;
+            setTimeout(() => {
+              $('progressCard').classList.add('hidden');
+              if (!r.verdict.supported) {
+                renderUnsupported(r.policy, r.verdict);
+              } else {
+                populateVerifyForm();
+                showScreen('verify');
+              }
+            }, 350);
+          } else {
+            clearInterval(state.pollTimer);
+            clearInterval(state.elapsedTimer);
+            $('progressCard').classList.add('hidden');
+            $('uploadError').textContent = job.error || 'Could not read this file. Please try a clearer photo or PDF.';
+            $('uploadError').classList.remove('hidden');
+          }
+        } catch (err) {
+          clearInterval(state.pollTimer);
+          clearInterval(state.elapsedTimer);
+          $('progressCard').classList.add('hidden');
+          $('uploadError').textContent = 'Connection lost while checking job status.';
+          $('uploadError').classList.remove('hidden');
+        }
+      }, 900);
+    }
+
+    function populateVerifyForm() {
+      const p = state.policy;
+      $('verifyMetaPill').textContent = state.sourceMeta;
+      $('f_plan_name').value = p.plan_name || '';
+      $('f_policy_type').value = p.policy_type || 'endowment';
+      $('f_premium_frequency').value = p.premium_frequency || 'annual';
+      $('f_basic_sum_assured').value = p.basic_sum_assured ?? '';
+      $('f_premium_amount').value = p.premium_amount ?? '';
+      $('f_policy_term_years').value = p.policy_term_years ?? '';
+      $('f_premium_paying_term_years').value = p.premium_paying_term_years ?? '';
+      $('f_elapsed_years').value = p.elapsed_years ?? 0;
+      $('f_surrender_value').value = p.surrender_value ?? '';
+      $('f_accrued_bonus').value = p.accrued_bonus ?? '';
+      $('f_guaranteed_additions').value = p.guaranteed_additions ?? 0;
+      $('f_participating').checked = !!p.participating;
+      $('f_ulip_fund_value').value = p.ulip_fund_value ?? '';
+      $('f_ulip_annual_charge_pct').value = p.ulip_annual_charge_pct ?? 1.5;
+
+      $('a_bonus').value = state.assumptions.base_bonus_per_1000 ?? 45;
+      $('bonusVal').textContent = '₹' + $('a_bonus').value;
+      $('a_fd').value = ((state.assumptions.fd_rate ?? 0.07) * 100).toFixed(1);
+      $('a_nifty').value = ((state.assumptions.nifty_sip_rate ?? 0.12) * 100).toFixed(1);
+      $('a_reinvest').value = ((state.assumptions.reinvest_rate ?? 0.07) * 100).toFixed(1);
+      $('a_pu_bonus').checked = !!state.assumptions.bonuses_continue_on_paid_up;
+      $('a_pu_fab').checked = !!state.assumptions.fab_eligible_on_paid_up;
+
+      if (state.citation) $('bonusCitation').textContent = state.citation;
+
+      toggleTypeFields(p.policy_type);
+
+      // Highlight needs_review & show verbatim snippets
+      const reviewSet = new Set(p.needs_review || []);
+      const snippets = p.source_snippets || {};
+      document.querySelectorAll('.field[data-field]').forEach((wrap) => {
+        const key = wrap.dataset.field;
+        const flagged = reviewSet.has(key);
+        wrap.classList.toggle('needs-review', flagged);
+        const pill = wrap.querySelector('.review-pill');
+        if (pill) pill.classList.toggle('hidden', !flagged);
+        const sn = wrap.querySelector('.snippet');
+        if (sn) {
+          if (snippets[key]) {
+            sn.textContent = `Source: "${snippets[key]}"`;
+            sn.classList.remove('hidden');
+          } else {
+            sn.classList.add('hidden');
+          }
+        }
+      });
+
+      $('svPromptBanner').classList.toggle('hidden', p.surrender_value != null);
+
+      const notesEl = $('extractionNotes');
+      if (p.notes && p.notes.length) {
+        notesEl.innerHTML = '<strong>Notes:</strong> ' + p.notes.map((n) => `<div>• ${n}</div>`).join('');
+        notesEl.classList.remove('hidden');
+      } else {
+        notesEl.classList.add('hidden');
+      }
+    }
+
+    function toggleTypeFields(type) {
+      const isUlip = type === 'ulip';
+      document.querySelectorAll('.trad-only').forEach((el) => el.classList.toggle('hidden', isUlip));
+      document.querySelectorAll('.ulip-only').forEach((el) => el.classList.toggle('hidden', !isUlip));
+    }
+
+    function readFormIntoState() {
+      const numOrNull = (id) => {
+        const raw = $(id).value.trim();
+        return raw === '' ? null : Number(raw);
+      };
+      state.policy = {
+        ...state.policy,
+        plan_name: $('f_plan_name').value.trim() || 'Policy',
+        policy_type: $('f_policy_type').value,
+        premium_frequency: $('f_premium_frequency').value,
+        basic_sum_assured: Number($('f_basic_sum_assured').value) || 1,
+        premium_amount: Number($('f_premium_amount').value) || 1,
+        policy_term_years: parseInt($('f_policy_term_years').value, 10) || 1,
+        premium_paying_term_years: parseInt($('f_premium_paying_term_years').value, 10) || 1,
+        elapsed_years: Math.max(0, Number($('f_elapsed_years').value) || 0),
+        surrender_value: numOrNull('f_surrender_value'),
+        accrued_bonus: numOrNull('f_accrued_bonus'),
+        guaranteed_additions: Number($('f_guaranteed_additions').value) || 0,
+        participating: $('f_participating').checked,
+        ulip_fund_value: numOrNull('f_ulip_fund_value'),
+        ulip_annual_charge_pct: numOrNull('f_ulip_annual_charge_pct'),
+      };
+      const baseBonus = Number($('a_bonus').value) || 45;
+      state.assumptions = {
+        ...state.assumptions,
+        base_bonus_per_1000: baseBonus,
+        upside_bonus_per_1000: Math.max(baseBonus + 10, 60),
+        fd_rate: (Number($('a_fd').value) || 7) / 100,
+        nifty_sip_rate: (Number($('a_nifty').value) || 12) / 100,
+        reinvest_rate: (Number($('a_reinvest').value) || 7) / 100,
+        bonuses_continue_on_paid_up: $('a_pu_bonus').checked,
+        fab_eligible_on_paid_up: $('a_pu_fab').checked,
+      };
+    }
+
+    async function computeAndShowVerdict() {
+      readFormIntoState();
+      const btn = $('calcVerdictBtn');
+      btn.disabled = true;
+      btn.textContent = 'Calculating...';
+      try {
+        const res = await fetch('/api/verdict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ policy: state.policy, assumptions: state.assumptions }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Check term/PPT inputs.');
+        state.verdict = data.verdict;
+        if (!state.verdict.supported) {
+          renderUnsupported(state.policy, state.verdict);
+        } else {
+          renderVerdict();
+          showScreen('verdict');
+          await applyLanguage(state.lang, true);
+        }
+      } catch (err) {
+        alert(err.message || 'Could not compute verdict.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'See Policy Verdict →';
+      }
+    }
+
+    function updatePrimaryMetricLabel() {
+      const v = state.verdict;
+      if (!v) return;
+      if (v.is_new_policy_illustration) {
+        $('metricPrimaryLabel').textContent = state.labels.overall_xirr_label || 'Full-term XIRR';
+        $('metricPrimaryVal').textContent = fmtPct(v.overall_xirr_base);
+      } else {
+        $('metricPrimaryLabel').textContent = state.labels.breakeven_label || 'Break-even rate';
+        $('metricPrimaryVal').textContent = fmtPct(v.breakeven_reinvest_rate);
+      }
+    }
+
+    function renderVerdict() {
+      const p = state.policy;
+      const v = state.verdict;
+      $('verdictPlanTitle').textContent = p.plan_name;
+      $('verdictPolicyBadge').textContent =
+        p.policy_type === 'ulip'
+          ? 'ULIP'
+          : p.policy_type === 'money_back'
+          ? 'Money-Back'
+          : `Endowment · Yr ${p.elapsed_years}`;
+      $('verdictSummaryText').textContent = v.plain_summary;
+      $('newPolicyBanner').classList.toggle('hidden', !v.is_new_policy_illustration);
+
+      $('scenFloorVal').textContent = fmtLakhs(v.scenarios.floor.maturity_value);
+      $('scenFloorRate').textContent = fmtPct(v.scenarios.floor.overall_xirr);
+      $('scenBaseVal').textContent = fmtLakhs(v.scenarios.base.maturity_value);
+      $('scenBaseRate').textContent = fmtPct(v.scenarios.base.overall_xirr);
+      $('scenUpsideVal').textContent = fmtLakhs(v.scenarios.upside.maturity_value);
+      $('scenUpsideRate').textContent = fmtPct(v.scenarios.upside.overall_xirr);
+
+      updatePrimaryMetricLabel();
+      const fdGap = v.benchmarks.fd.full_term_opportunity_cost_lakhs;
+      const niftyGap = v.benchmarks.nifty_sip.full_term_opportunity_cost_lakhs;
+      $('metricFdGap').textContent = (fdGap >= 0 ? '-' : '+') + '₹' + Math.abs(fdGap).toFixed(1) + 'L';
+      $('metricNiftyGap').textContent = (niftyGap >= 0 ? '-' : '+') + '₹' + Math.abs(niftyGap).toFixed(1) + 'L';
+
+      if (v.fab_note) {
+        $('fabNoteBox').textContent = v.fab_note;
+        $('fabNoteBox').classList.remove('hidden');
+      } else {
+        $('fabNoteBox').classList.add('hidden');
+      }
+
+      renderPaths();
+      renderFormulas();
+      renderAgentQuestions();
+    }
+
+    function renderPaths() {
+      const v = state.verdict;
+      const labels = state.labels || {};
+      const entries = [
+        ['continue', labels.path_continue || 'Continue'],
+        ['paid_up', labels.path_paid_up || 'Make Paid-up'],
+        ['surrender', labels.path_surrender || 'Surrender & Reinvest'],
+      ];
+      const maxTotal = Math.max(...entries.map(([k]) => v.paths[k].total_wealth_at_maturity), 1);
+      const bestKey = entries.reduce((a, b) =>
+        v.paths[b[0]].total_wealth_at_maturity > v.paths[a[0]].total_wealth_at_maturity ? b : a
+      )[0];
+
+      $('pathsContainer').innerHTML = entries
+        .map(([k, title]) => {
+          const po = v.paths[k];
+          const pct = Math.max(4, Math.round((po.total_wealth_at_maturity / maxTotal) * 100));
+          const deltaTxt =
+            k === 'continue'
+              ? 'Baseline'
+              : (po.delta_vs_continue >= 0 ? '+' : '') + fmtINR(po.delta_vs_continue) + ' vs Continue';
+          return `
+            <div class="path-card ${k === bestKey ? 'best' : ''}">
+              <div class="path-top">
+                <div class="path-name">${title} ${k === bestKey ? '· Highest' : ''}</div>
+                <div class="path-total num">${fmtLakhs(po.total_wealth_at_maturity)}</div>
+              </div>
+              <div class="bar-track"><div class="bar-fill ${k === bestKey ? '' : 'muted'}" style="width:${pct}%"></div></div>
+              <div class="path-meta num">
+                <span>Policy: ${fmtINR(po.policy_terminal_value)}${po.saved_premiums_fv > 0 ? ` + Saved: ${fmtINR(po.saved_premiums_fv)}` : ''}</span>
+                <strong>${deltaTxt}</strong>
+              </div>
+            </div>`;
+        })
+        .join('');
+    }
+
+    function renderFormulas() {
+      const v = state.verdict;
+      $('formulasList').innerHTML = Object.entries(v.formulas || {})
+        .map(([k, f]) => `<div class="formula-row"><strong>${k.replaceAll('_', ' ')}:</strong> <code>${f}</code></div>`)
+        .join('');
+    }
+
+    function renderAgentQuestions() {
+      const p = state.policy;
+      const v = state.verdict;
+      const qs = [
+        `What is my exact guaranteed surrender value (GSV) and special surrender value (SSV) today for ${p.plan_name}?`,
+        `What vested simple reversionary bonus has been declared on my policy so far (per ₹1,000 SA/yr)?`,
+        `If I make the policy paid-up today (reduced SA ≈ ${fmtINR(v.reduced_sum_assured)}), do future bonuses or FAB stop completely?`,
+        `How much Final Additional Bonus (FAB) has historically applied to a ${p.policy_term_years}-year term in this plan?`,
+        p.policy_type === 'ulip'
+          ? `What is the exact breakdown of mortality, fund management, and admin charges reducing my NAV return?`
+          : `What is the total annual premium I am paying including GST and any riders vs base plan (${fmtINR(p.premium_amount)})?`,
+      ];
+      $('agentQuestionsList').innerHTML = qs.map((q) => `<li>${q}</li>`).join('');
+    }
+
+    function renderUnsupported(policy, verdict) {
+      $('unsupTitle').textContent = policy.plan_name || 'Unsupported Policy';
+      $('unsupBody').textContent = verdict.plain_summary;
+      showScreen('unsupported');
+    }
+
+    async function playVoiceVerdict() {
+      const btn = $('playVoiceBtn');
+      const status = $('voiceStatus');
+      const audio = $('voiceAudio');
+      btn.disabled = true;
+      status.textContent = 'Generating voice verdict via Bulbul v4-flash...';
+
+      try {
+        const res = await fetch('/api/voice', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            policy: state.policy,
+            assumptions: state.assumptions,
+            lang: state.lang,
+          }),
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.detail || 'Voice synthesis failed.');
+        }
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        audio.src = url;
+        audio.classList.remove('hidden');
+        await audio.play().catch(() => {});
+
+        const b64 = res.headers.get('X-Spoken-Text-B64');
+        if (b64) {
+          const txt = new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
+          $('voiceTranscript').textContent = txt;
+          $('voiceTranscript').classList.remove('hidden');
+        }
+        const hit = res.headers.get('X-Cache-Hit') === 'true';
+        status.textContent = hit ? 'Played from audio cache (0 API calls).' : 'Generated with Bulbul v4-flash and cached.';
+      } catch (err) {
+        status.textContent = err.message || 'Voice unavailable right now.';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function submitAsk({ audioBlob = null, questionText = '' }) {
+      const status = $('askStatus');
+      const box = $('askAnswerBox');
+      const audio = $('askAudio');
+      status.textContent = audioBlob ? 'Transcribing with Saaras v4...' : 'Thinking with Sarvam 105B...';
+      box.classList.add('hidden');
+      audio.classList.add('hidden');
+
+      const fd = new FormData();
+      fd.append('policy_json', JSON.stringify(state.policy));
+      fd.append('assumptions_json', JSON.stringify(state.assumptions));
+      fd.append('lang', state.lang);
+      if (questionText) fd.append('question_text', questionText);
+      if (audioBlob) fd.append('audio', audioBlob, 'question.webm');
+
+      try {
+        const res = await fetch('/api/ask', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Could not answer question.');
+        box.innerHTML = `<div><strong>You asked:</strong> ${data.transcript}</div><div style="margin-top:6px;"><strong>Answer:</strong> ${data.answer}</div>`;
+        box.classList.remove('hidden');
+        status.textContent = 'Grounded in your verified policy numbers (Bulbul v4-flash reply).';
+        if (data.audio_wav_b64) {
+          const bin = Uint8Array.from(atob(data.audio_wav_b64), (c) => c.charCodeAt(0));
+          audio.src = URL.createObjectURL(new Blob([bin], { type: 'audio/wav' }));
+          audio.classList.remove('hidden');
+          audio.play().catch(() => {});
+        }
+      } catch (err) {
+        status.textContent = err.message || 'Ask aloud unavailable.';
+      }
+    }
+
+    async function toggleMic() {
+      const btn = $('micBtn');
+      if (state.recorder && state.recorder.state === 'recording') {
+        state.recorder.stop();
+        btn.classList.remove('recording');
+        btn.textContent = 'Mic';
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        $('askStatus').textContent = 'Mic not available in this browser — type your question instead.';
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        state.recordChunks = [];
+        const mr = new MediaRecorder(stream);
+        mr.ondataavailable = (e) => { if (e.data.size) state.recordChunks.push(e.data); };
+        mr.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          const blob = new Blob(state.recordChunks, { type: mr.mimeType || 'audio/webm' });
+          submitAsk({ audioBlob: blob });
+        };
+        mr.start();
+        state.recorder = mr;
+        btn.classList.add('recording');
+        btn.textContent = 'Stop';
+        $('askStatus').textContent = 'Listening... tap Stop when done.';
+      } catch (err) {
+        $('askStatus').textContent = 'Mic permission denied — type your question instead.';
+      }
+    }
+
+    function exportReportCardPng() {
+      const p = state.policy;
+      const v = state.verdict;
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = 1350;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#FBF9F4';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#0F2A22';
+      ctx.fillRect(0, 0, c.width, 190);
+
+      ctx.fillStyle = '#6EE7B7';
+      ctx.font = '700 26px system-ui, sans-serif';
+      ctx.fillText('POLICY X-RAY REPORT CARD', 72, 78);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 46px system-ui, sans-serif';
+      ctx.fillText(p.plan_name.slice(0, 32), 72, 138);
+
+      ctx.fillStyle = '#0F2A22';
+      ctx.font = '700 32px system-ui, sans-serif';
+      ctx.fillText('Three Bonus Scenarios (at Maturity)', 72, 268);
+
+      const cols = [
+        ['Guaranteed Floor', v.scenarios.floor, '#FFFFFF'],
+        ['Base Estimate', v.scenarios.base, '#E6F4EE'],
+        ['Upside Case', v.scenarios.upside, '#FFFFFF'],
+      ];
+      cols.forEach(([label, sc, bg], i) => {
+        const x = 72 + i * 320;
+        ctx.fillStyle = bg;
+        ctx.strokeStyle = i === 1 ? '#0E7C5B' : '#E2DDD0';
+        ctx.lineWidth = 4;
+        ctx.fillRect(x, 300, 296, 190);
+        ctx.strokeRect(x, 300, 296, 190);
+        ctx.fillStyle = '#4A6058';
+        ctx.font = '700 22px system-ui, sans-serif';
+        ctx.fillText(label, x + 22, 348);
+        ctx.fillStyle = '#0F2A22';
+        ctx.font = '800 42px system-ui, sans-serif';
+        ctx.fillText(fmtLakhs(sc.maturity_value), x + 22, 412);
+        ctx.fillStyle = '#095C43';
+        ctx.font = '700 30px system-ui, sans-serif';
+        ctx.fillText(fmtPct(sc.overall_xirr) + '/yr', x + 22, 460);
+      });
+
+      ctx.fillStyle = '#0F2A22';
+      ctx.font = '700 32px system-ui, sans-serif';
+      ctx.fillText('3-Way Wealth at Maturity', 72, 566);
+
+      const maxT = Math.max(
+        v.paths.continue.total_wealth_at_maturity,
+        v.paths.paid_up.total_wealth_at_maturity,
+        v.paths.surrender.total_wealth_at_maturity,
+        1
+      );
+      [
+        ['Continue', v.paths.continue],
+        ['Make Paid-up', v.paths.paid_up],
+        ['Surrender & Reinvest', v.paths.surrender],
+      ].forEach(([name, po], i) => {
+        const y = 610 + i * 116;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#E2DDD0';
+        ctx.lineWidth = 3;
+        ctx.fillRect(72, y, 936, 94);
+        ctx.strokeRect(72, y, 936, 94);
+        ctx.fillStyle = '#0E7C5B';
+        ctx.fillRect(72, y + 80, Math.round(936 * (po.total_wealth_at_maturity / maxT)), 14);
+        ctx.fillStyle = '#0F2A22';
+        ctx.font = '700 30px system-ui, sans-serif';
+        ctx.fillText(name, 96, y + 52);
+        ctx.font = '800 34px system-ui, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(fmtLakhs(po.total_wealth_at_maturity), 984, y + 52);
+        ctx.textAlign = 'left';
+      });
+
+      const fdGap = v.benchmarks.fd.full_term_opportunity_cost_lakhs;
+      const niftyGap = v.benchmarks.nifty_sip.full_term_opportunity_cost_lakhs;
+      ctx.fillStyle = '#0F2A22';
+      ctx.font = '700 28px system-ui, sans-serif';
+      const headlineMetric = v.is_new_policy_illustration
+        ? `Full-term XIRR: ${fmtPct(v.overall_xirr_base)}`
+        : `Break-even rate: ${fmtPct(v.breakeven_reinvest_rate)}/yr`;
+      ctx.fillText(headlineMetric, 72, 1020);
+      ctx.fillStyle = '#4A6058';
+      ctx.font = '600 25px system-ui, sans-serif';
+      ctx.fillText(`vs Bank FD (${(state.assumptions.fd_rate * 100).toFixed(0)}%): ${fdGap >= 0 ? '-' : '+'}₹${Math.abs(fdGap).toFixed(1)}L`, 72, 1072);
+      ctx.fillText(`vs Nifty 50 SIP (${(state.assumptions.nifty_sip_rate * 100).toFixed(0)}%): ${niftyGap >= 0 ? '-' : '+'}₹${Math.abs(niftyGap).toFixed(1)}L`, 72, 1114);
+
+      ctx.fillStyle = '#F3EFE6';
+      ctx.fillRect(0, 1190, 1080, 160);
+      ctx.fillStyle = '#4A6058';
+      ctx.font = '500 21px system-ui, sans-serif';
+      ctx.fillText('Educational analysis only — not personalized financial or insurance advice.', 72, 1252);
+      ctx.fillStyle = '#0E7C5B';
+      ctx.font = '700 23px system-ui, sans-serif';
+      ctx.fillText('Built with Sarvam Document AI · Prism · 105B · Mayura · Bulbul v4 · Saaras v4', 72, 1296);
+
+      const a = document.createElement('a');
+      a.download = `policy-xray-${(p.plan_number || 'report').toLowerCase()}.png`;
+      a.href = c.toDataURL('image/png');
+      a.click();
+    }
+
+    function bindEvents() {
+      $('homeBtn').addEventListener('click', () => showScreen('upload'));
+      $('backToUploadBtn').addEventListener('click', () => showScreen('upload'));
+      $('unsupHomeBtn').addEventListener('click', () => showScreen('upload'));
+      $('editFieldsBtn').addEventListener('click', () => showScreen('verify'));
+
+      $('langSelect').addEventListener('change', (e) => applyLanguage(e.target.value, true));
+      $('takePhotoBtn').addEventListener('click', () => $('cameraInput').click());
+      $('uploadFileBtn').addEventListener('click', () => $('fileInput').click());
+      $('cameraInput').addEventListener('change', (e) => handleFileUpload(e.target.files[0]));
+      $('fileInput').addEventListener('change', (e) => handleFileUpload(e.target.files[0]));
+
+      const dz = $('uploadDropzone');
+      dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+      dz.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dz.classList.remove('dragover');
+        if (e.dataTransfer.files[0]) handleFileUpload(e.dataTransfer.files[0]);
+      });
+
+      $('f_policy_type').addEventListener('change', (e) => toggleTypeFields(e.target.value));
+      $('a_bonus').addEventListener('input', (e) => { $('bonusVal').textContent = '₹' + e.target.value; });
+      $('calcVerdictBtn').addEventListener('click', computeAndShowVerdict);
+
+      $('playVoiceBtn').addEventListener('click', playVoiceVerdict);
+      $('micBtn').addEventListener('click', toggleMic);
+      $('askSendBtn').addEventListener('click', () => {
+        const q = $('askInput').value.trim();
+        if (q) submitAsk({ questionText: q });
+      });
+      $('askInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const q = $('askInput').value.trim();
+          if (q) submitAsk({ questionText: q });
+        }
+      });
+
+      $('exportPngBtn').addEventListener('click', exportReportCardPng);
+      $('printPdfBtn').addEventListener('click', () => window.print());
+      $('agentSheetBtn').addEventListener('click', () => $('agentSheet').classList.toggle('hidden'));
+    }
+
+    init();
+  </script>
+</body>
+</html>

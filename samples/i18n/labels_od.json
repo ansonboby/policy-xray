@@ -1,0 +1,18 @@
+{
+  "verdict_heading": "ଆପଣଙ୍କର Policy Verdict",
+  "floor_label": "Guaranteed floor",
+  "base_label": "Base estimate",
+  "upside_label": "Upside case",
+  "path_continue": "Continue କରନ୍ତୁ",
+  "path_paid_up": "Paid-up କରନ୍ତୁ",
+  "path_surrender": "Surrender & Reinvest କରନ୍ତୁ",
+  "breakeven_label": "Break-even rate",
+  "overall_xirr_label": "Full-term XIRR",
+  "fd_gap_label": "Gap vs Bank FD",
+  "nifty_gap_label": "GAP vs NIFTY 50 SIP",
+  "listen_button": "Verdict ଶୁଣନ୍ତୁ",
+  "report_button": "Report card",
+  "agent_button": "Agent ପାଇଁ ପ୍ରଶ୍ନ",
+  "ask_heading": "ଆପଣଙ୍କ policy ବିଷୟରେ ଖୋଲାଖୋଲି ଭାବରେ ପଚାରନ୍ତୁ",
+  "disclaimer_short": "କେବଳ Educational analysis - personalized financial advice ନୁହେଁ।"
+}

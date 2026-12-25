@@ -1,0 +1,136 @@
+[
+  {
+    "id": "lic_endowment_914",
+    "badge": "Endowment · Year 10",
+    "title": "LIC New Endowment Plan (914)",
+    "subtitle": "₹10L SA · 20/20 term · ₹50k/yr · With-profits",
+    "citation": "Bonus default ₹45/₹1,000 SA/yr is an editable illustrative midpoint (~₹40–48 historical LIC endowment range). Verify against LIC's published bonus history for Plan 914.",
+    "policy": {
+      "insurer": "LIC of India",
+      "plan_name": "LIC's New Endowment Plan (914)",
+      "plan_number": "914",
+      "policy_type": "endowment",
+      "participating": true,
+      "policy_number": "SAMPLE-914-001",
+      "commencement_date": "2016-12-15",
+      "maturity_date": "2036-12-15",
+      "basic_sum_assured": 1000000.0,
+      "policy_term_years": 20,
+      "premium_paying_term_years": 20,
+      "premium_amount": 50000.0,
+      "premium_frequency": "annual",
+      "elapsed_years": 10.0,
+      "guaranteed_additions": 0.0,
+      "accrued_bonus": 400000.0,
+      "final_additional_bonus": 0.0,
+      "surrender_value": 350000.0,
+      "survival_payouts": [],
+      "source_snippets": {
+        "plan_name": "Plan Name: LIC's New Endowment Plan (914)",
+        "basic_sum_assured": "Basic Sum Assured: Rs. 10,00,000.00",
+        "policy_term_years": "Policy Term: 20 Years",
+        "premium_paying_term_years": "Premium Paying Term: 20 Years",
+        "premium_amount": "Installment Premium: Rs. 50,000.00 (base premium, excl. GST)",
+        "premium_frequency": "Mode / Frequency: Yearly (Annual)",
+        "elapsed_years": "Completed Policy Years: 10 Years (10 annual premiums paid)",
+        "accrued_bonus": "Vested Simple Rev. Bonus: Rs. 4,00,000.00",
+        "surrender_value": "Surrender Value (statement): Rs. 3,50,000.00"
+      },
+      "needs_review": ["surrender_value"],
+      "notes": [
+        "Pre-cached anonymized sample (zero API calls).",
+        "Base plan installment premium excl. GST. Replace surrender value with the exact figure from the LIC app for your real policy."
+      ]
+    }
+  },
+  {
+    "id": "lic_money_back_920",
+    "badge": "Money-Back · Year 6",
+    "title": "LIC Money Back 20 Yrs (920)",
+    "subtitle": "₹10L SA · 20/15 PPT · ₹75k/yr · Survival payouts",
+    "citation": "Illustrative participating bonus default ₹45/₹1,000 SA/yr (editable 40–60). Verify exact declared reversionary bonuses for Plan 920 on licindia.in.",
+    "policy": {
+      "insurer": "LIC of India",
+      "plan_name": "LIC's New Money Back Plan – 20 Years (920)",
+      "plan_number": "920",
+      "policy_type": "money_back",
+      "participating": true,
+      "policy_number": "SAMPLE-920-002",
+      "commencement_date": "2020-12-15",
+      "maturity_date": "2040-12-15",
+      "basic_sum_assured": 1000000.0,
+      "policy_term_years": 20,
+      "premium_paying_term_years": 15,
+      "premium_amount": 75000.0,
+      "premium_frequency": "annual",
+      "elapsed_years": 6.0,
+      "guaranteed_additions": 0.0,
+      "accrued_bonus": 240000.0,
+      "final_additional_bonus": 0.0,
+      "surrender_value": 260000.0,
+      "survival_payouts": [
+        { "policy_year": 5, "amount": 200000.0 },
+        { "policy_year": 10, "amount": 200000.0 },
+        { "policy_year": 15, "amount": 200000.0 }
+      ],
+      "source_snippets": {
+        "plan_name": "LIC's New Money Back Plan - 20 Years (920)",
+        "basic_sum_assured": "Basic Sum Assured: Rs. 10,00,000",
+        "policy_term_years": "Policy Term: 20 Years",
+        "premium_paying_term_years": "Premium Paying Term: 15 Years",
+        "premium_amount": "Annual Premium: Rs. 75,000",
+        "accrued_bonus": "Accrued Vested Bonus: Rs. 2,40,000",
+        "surrender_value": "Current Surrender Value: Rs. 2,60,000"
+      },
+      "needs_review": ["surrender_value"],
+      "notes": [
+        "Pre-cached anonymized sample (zero API calls).",
+        "Includes 20% survival benefit payouts at policy years 5, 10, and 15 (₹2,00,000 each)."
+      ]
+    }
+  },
+  {
+    "id": "ulip_wealth_plan",
+    "badge": "ULIP · Lock-in Active",
+    "title": "Sample ULIP Wealth Plan",
+    "subtitle": "₹2.9L fund value · Year 3 of 15 · 1.8% charge drag",
+    "citation": "ULIPs are market-linked (no reversionary bonuses). Projections show 4% / 10% / 14% gross returns minus editable annual charge drag.",
+    "policy": {
+      "insurer": "Sample Insurer",
+      "plan_name": "Sample ULIP Wealth Plan",
+      "plan_number": "ULIP-01",
+      "policy_type": "ulip",
+      "participating": false,
+      "policy_number": "SAMPLE-ULIP-003",
+      "commencement_date": "2023-12-15",
+      "maturity_date": "2038-12-15",
+      "basic_sum_assured": 1000000.0,
+      "policy_term_years": 15,
+      "premium_paying_term_years": 10,
+      "premium_amount": 100000.0,
+      "premium_frequency": "annual",
+      "elapsed_years": 3.0,
+      "guaranteed_additions": 0.0,
+      "accrued_bonus": null,
+      "final_additional_bonus": 0.0,
+      "surrender_value": 290000.0,
+      "survival_payouts": [],
+      "ulip_fund_value": 290000.0,
+      "ulip_lock_in_years": 5,
+      "ulip_annual_charge_pct": 1.8,
+      "source_snippets": {
+        "plan_name": "Sample ULIP Wealth Plan (Unit Linked)",
+        "ulip_fund_value": "Current Fund Value: Rs. 2,90,000",
+        "policy_term_years": "Policy Term: 15 Years",
+        "premium_paying_term_years": "PPT: 10 Years",
+        "premium_amount": "Annual Premium: Rs. 1,00,000",
+        "ulip_annual_charge_pct": "Estimated Annual Charge Drag: 1.80%"
+      },
+      "needs_review": ["ulip_fund_value", "ulip_annual_charge_pct"],
+      "notes": [
+        "Pre-cached anonymized sample (zero API calls).",
+        "5-year statutory lock-in active: surrendering early moves money to a discontinuance fund until year 5 completes."
+      ]
+    }
+  }
+]

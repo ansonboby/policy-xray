@@ -1,0 +1,18 @@
+{
+  "verdict_heading": "உங்க Policy Verdict",
+  "floor_label": "Guaranteed floor-ன்னு சொல்லிட்டாங்க",
+  "base_label": "Base estimate-ங்கறது",
+  "upside_label": "Upside case-ன்னு சொல்லலாம்",
+  "path_continue": "Continue பண்ணுங்க",
+  "path_paid_up": "Paid-up ஆகுறது",
+  "path_surrender": "Surrender & Reinvest பண்ணுங்க",
+  "breakeven_label": "Break-even rate-ங்கறது",
+  "overall_xirr_label": "Full-term XIRR",
+  "fd_gap_label": "Gap vs Bank FD-ன்னா என்ன",
+  "nifty_gap_label": "GAP vs Nifty 50 SIP",
+  "listen_button": "Verdict-அ கேளுங்க",
+  "report_button": "Report card",
+  "agent_button": "Agent-க்கான questions",
+  "ask_heading": "உங்க policy பத்தி கொஞ்சம் கேளுங்க",
+  "disclaimer_short": "Educational analysis மட்டும் தான் - personalized financial advice கிடையாது."
+}

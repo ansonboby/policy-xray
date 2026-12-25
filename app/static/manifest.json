@@ -1,0 +1,24 @@
+{
+  "name": "Policy X-ray",
+  "short_name": "Policy X-ray",
+  "description": "See what your Indian life-insurance policy actually earns — in 20 seconds and your language.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF9F4",
+  "theme_color": "#0F2A22",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/static/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "verdict_heading": "താങ്കളുടെ Policy Verdict",
+  "floor_label": "Guaranteed floor",
+  "base_label": "Base estimate",
+  "upside_label": "Upside case",
+  "path_continue": "Continue ചെയ്യുക",
+  "path_paid_up": "Paid-up ആക്കിക്കോളൂ",
+  "path_surrender": "Surrender & Reinvest ചെയ്യുക",
+  "breakeven_label": "Break-even rate",
+  "overall_xirr_label": "Full-term XIRR",
+  "fd_gap_label": "Gap vs Bank FD",
+  "nifty_gap_label": "GAP vs NIFTY 50 SIP",
+  "listen_button": "Verdict കേൾക്കൂ",
+  "report_button": "Report card",
+  "agent_button": "Agent-നുള്ള questions",
+  "ask_heading": "താങ്കളുടെ policy-യെ കുറിച്ച് open ആയിട്ട് ചോദിക്കാമോ",
+  "disclaimer_short": "Educational analysis മാത്രമേ ഉള്ളൂ - personalized financial advice അല്ല."
+}

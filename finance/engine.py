@@ -583,7 +583,17 @@ def analyze_policy(policy: PolicySchema, assumptions: Optional[Assumptions] = No
     ovr = scenarios["base"].overall_xirr
     inc = scenarios["base"].incremental_xirr
     floor_x = scenarios["floor"].overall_xirr
-    if inc is not None:
+    is_new_illustration = policy.elapsed_years <= EPS and policy.surrender_value is None
+    sv_prompt_needed = policy.surrender_value is None and policy.elapsed_years > EPS
+
+    if is_new_illustration:
+        plain = (
+            f"Over the full {policy.policy_term_years}-year term, the guaranteed floor is "
+            f"{(floor_x or 0) * 100:.1f}%/yr and the base estimate is {(ovr or 0) * 100:.1f}%/yr "
+            f"(at ₹{a.base_bonus_per_1000:.0f}/₹1,000 SA/yr). This looks like a new policy or benefit illustration — "
+            f"enter your completed years and current surrender value from the LIC app to unlock the mid-term 3-way view."
+        )
+    elif inc is not None:
         plain = (
             f"Guaranteed floor is {(floor_x or 0) * 100:.1f}%/yr and base estimate is {(ovr or 0) * 100:.1f}%/yr "
             f"(at ₹{a.base_bonus_per_1000:.0f}/₹1,000 SA/yr). From today, continuing earns about "
@@ -627,6 +637,8 @@ def analyze_policy(policy: PolicySchema, assumptions: Optional[Assumptions] = No
         incremental_xirr_base=inc,
         breakeven_reinvest_rate=inc,
         benchmarks=benchmarks,
+        is_new_policy_illustration=is_new_illustration,
+        surrender_value_prompt_required=sv_prompt_needed or is_new_illustration,
         formulas=formulas,
         notes=notes,
         fab_note=fab_note,

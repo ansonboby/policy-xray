@@ -298,10 +298,28 @@ def _normalize_raw_payload(raw: Dict[str, Any], prism: PrismClassification, mark
                 len(snippet_plain_compact) >= 3 and snippet_plain_compact in md_plain_compact
             ):
                 verified_snippets[k] = snippet_clean
+    # Drop snippet links for fields that stayed null (e.g. don't link policy_number to a UIN).
+    for k in list(verified_snippets.keys()):
+        if k in out and out[k] is None:
+            del verified_snippets[k]
     out["source_snippets"] = verified_snippets
 
-    # Merge LLM notes + review flags honestly.
-    notes = [str(n).strip() for n in (raw.get("notes") or []) if str(n).strip()]
+    # Merge LLM notes safely — NEVER show LLM-written GST/rupee arithmetic.
+    notes: List[str] = []
+    saw_gst_note = False
+    for raw_note in raw.get("notes") or []:
+        n = str(raw_note).strip()
+        if not n:
+            continue
+        if re.search(r"(?i)\bgst\b", n) and re.search(r"=\s*[\d,]+(?:\.\d+)?", n):
+            saw_gst_note = True
+            continue
+        notes.append(n)
+    if saw_gst_note:
+        notes.insert(
+            0,
+            "Base plan installment premium extracted (excl. GST and riders). All calculations run in Python.",
+        )
     out["notes"] = notes
 
     raw_review = raw.get("needs_review") or []

@@ -27,13 +27,13 @@ Requirements for the Sarvam Year-End Hackathon 2026 release. Each maps to exactl
 
 ### Phase 3: Web UI, Voice & Public Deploy
 
-- [ ] **UI-01**: FastAPI + uvicorn serves a single-page English HTML/JS app (no Node build) with upload dropzone, live async job progress indicator (parsing → classifying → extracting → ready), and graceful error / unsupported-policy cards.
-- [ ] **UI-02**: Verify screen renders all extracted fields as editable inputs linked to source snippets and `needs_review` flags, alongside an editable assumptions panel (bonus rate default ₹45/₹1,000 SA/yr with 40–60 range and citation footnote, FD 7%, Nifty SIP 12%, editable surrender value labeled as input/estimate, paid-up bonus & FAB toggles).
-- [ ] **UI-03**: Verdict card presents the 3-way maturity comparison in ₹ (Continue / Paid-up / Surrender & reinvest), guaranteed floor vs base vs upside, incremental XIRR on remaining premiums, break-even reinvestment rate, opportunity cost vs FD & Nifty SIP in ₹ lakhs, auditable inputs/formulas, and an educational non-advice disclaimer.
-- [ ] **UI-04**: User can export/print a one-page shareable report card (PNG/PDF) and a "questions to ask your agent" sheet populated from the verified policy numbers.
-- [ ] **VOICE-01**: `sarvam/voice.py` generates a ~20-second spoken verdict via Bulbul v4 (`bulbul:v4-flash`) summarizing the policy's real return, 3-way comparison, and break-even rate, playable directly in the verdict view across all 10 Indian languages (`hi`, `bn`, `gu`, `kn`, `ml`, `mr`, `od`, `pa`, `ta`, `te`).
-- [ ] **I18N-01**: Language picker supports 10 Indian languages (`hi`, `bn`, `gu`, `kn`, `ml`, `mr`, `od`, `pa`, `ta`, `te`) plus English — localized verdict card labels and Mayura (`text.translate`) explanation translation when language is not Hindi/English.
-- [ ] **ASK-01**: "Ask aloud" feature records/uploads a spoken question from the mic → Saaras v4 (`saaras:v4`, `codemix`) transcribes → `sarvam-105b` answers grounded strictly in the extracted policy + deterministic numbers → Bulbul replies with audio.
+- [x] **UI-01**: FastAPI + uvicorn serves a single-page English HTML/JS app (no Node build) with upload dropzone, live async job progress indicator (parsing → classifying → extracting → ready), and graceful error / unsupported-policy cards.
+- [x] **UI-02**: Verify screen renders all extracted fields as editable inputs linked to source snippets and `needs_review` flags, alongside an editable assumptions panel (bonus rate default ₹45/₹1,000 SA/yr with 40–60 range and citation footnote, FD 7%, Nifty SIP 12%, editable surrender value labeled as input/estimate, paid-up bonus & FAB toggles).
+- [x] **UI-03**: Verdict card presents the 3-way maturity comparison in ₹ (Continue / Paid-up / Surrender & reinvest), guaranteed floor vs base vs upside, incremental XIRR on remaining premiums, break-even reinvestment rate, opportunity cost vs FD & Nifty SIP in ₹ lakhs, auditable inputs/formulas, and an educational non-advice disclaimer.
+- [x] **UI-04**: User can export/print a one-page shareable report card (PNG/PDF) and a "questions to ask your agent" sheet populated from the verified policy numbers.
+- [x] **VOICE-01**: `sarvam/voice.py` generates a ~20-second spoken verdict via Bulbul v4 (`bulbul:v4-flash`) summarizing the policy's real return, 3-way comparison, and break-even rate, playable directly in the verdict view across all 10 Indian languages (`hi`, `bn`, `gu`, `kn`, `ml`, `mr`, `od`, `pa`, `ta`, `te`).
+- [x] **I18N-01**: Language picker supports 10 Indian languages (`hi`, `bn`, `gu`, `kn`, `ml`, `mr`, `od`, `pa`, `ta`, `te`) plus English — localized verdict card labels and Mayura (`text.translate`) explanation translation when language is not Hindi/English.
+- [x] **ASK-01**: "Ask aloud" feature records/uploads a spoken question from the mic → Saaras v4 (`saaras:v4`, `codemix`) transcribes → `sarvam-105b` answers grounded strictly in the extracted policy + deterministic numbers → Bulbul replies with audio.
 - [ ] **DEP-01**: App is deployed to a public live URL (Render free tier or Hugging Face Spaces Docker) using environment-variable secrets and verified end-to-end (live upload + voice + verdict) on the public link.
 
 ### Phase 4: Samples, Metrics, Docs, Demo & Submission
@@ -80,14 +80,14 @@ Deferred beyond the hackathon v1 release. Tracked here so they do not creep into
 | PIPE-03 | Phase 2 | Complete |
 | PIPE-04 | Phase 2 | Complete |
 | PIPE-05 | Phase 2 | Complete |
-| UI-01 | Phase 3 | Pending |
-| UI-02 | Phase 3 | Pending |
-| UI-03 | Phase 3 | Pending |
-| UI-04 | Phase 3 | Pending |
-| VOICE-01 | Phase 3 | Pending |
-| I18N-01 | Phase 3 | Pending |
-| ASK-01 | Phase 3 | Pending |
-| DEP-01 | Phase 3 | Pending |
+| UI-01 | Phase 3 | Complete |
+| UI-02 | Phase 3 | Complete |
+| UI-03 | Phase 3 | Complete |
+| UI-04 | Phase 3 | Complete |
+| VOICE-01 | Phase 3 | Complete |
+| I18N-01 | Phase 3 | Complete |
+| ASK-01 | Phase 3 | Complete |
+| DEP-01 | Phase 3 | Ready (Dockerfile + render.yaml verified; awaiting cloud connect) |
 | SAMP-01 | Phase 4 | Pending |
 | EVAL-01 | Phase 4 | Pending |
 | SHIP-01 | Phase 4 | Pending |

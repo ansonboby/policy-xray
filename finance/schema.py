@@ -278,6 +278,8 @@ class VerdictResult(BaseModel):
     benchmarks: Dict[str, BenchmarkComparison]
 
     # Auditability & disclosures
+    is_new_policy_illustration: bool = False
+    surrender_value_prompt_required: bool = False
     formulas: Dict[str, str]
     notes: List[str]
     fab_note: Optional[str] = None
