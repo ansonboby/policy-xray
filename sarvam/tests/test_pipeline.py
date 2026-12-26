@@ -321,3 +321,27 @@ def test_rider_and_annuity_text_does_not_flip_endowment_from_prism(tmp_path: Pat
     )
     assert res.policy.policy_type == PolicyType.ENDOWMENT
     assert res.verdict.supported is True
+
+
+def test_echoed_prism_prompt_header_sanitized_in_plan_name(tmp_path: Path):
+    pdf = tmp_path / "echoed_hint.pdf"
+    pdf.write_bytes(b"%PDF-1.4 non-policy document")
+    md = "Electricity bill for October 2026. Total amount due Rs. 1,450."
+    echoed_name = "Prism classification hints: policy_type=unsupported (conf=0.92), is_participating_prob=0.05"
+    fake = _FakeClient(
+        md_text=md,
+        prism_type="unsupported",
+        prism_conf=0.92,
+        chat_outputs=[json.dumps({"plan_name": echoed_name, "policy_type": "unsupported"})],
+    )
+    res = run_pipeline(
+        pdf,
+        client=fake,
+        cache_dir=tmp_path / "cache",
+        poll_interval_seconds=0.0,
+        http_get=lambda *_a, **_kw: _FakeHttpResp(_make_zip_bytes(md)),
+    )
+    assert res.policy.policy_type == PolicyType.UNSUPPORTED
+    assert res.policy.plan_name == "Uploaded document"
+    assert "Prism" not in res.verdict.plain_summary
+    assert "prism" not in res.verdict.plain_summary.lower()

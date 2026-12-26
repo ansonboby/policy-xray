@@ -171,6 +171,16 @@ def _future_value(cashflows_from_now: Sequence[Tuple[float, float]], horizon_yea
 
 
 def _analyze_unsupported(policy: PolicySchema) -> VerdictResult:
+    if (policy.plan_name or "").strip().lower() == "uploaded document":
+        summary = (
+            "This doesn't look like a life insurance policy. Upload a policy schedule or benefit "
+            "illustration PDF/photo — term, annuity, and health plans are outside this tool's scope."
+        )
+    else:
+        summary = (
+            f"We detected '{policy.plan_name}' as an unsupported policy type ({policy.policy_type.value}). "
+            "Term, annuity, and health plans serve different purposes, so we won't show a misleading return verdict."
+        )
     return VerdictResult(
         supported=False,
         policy_type=policy.policy_type,
@@ -193,10 +203,7 @@ def _analyze_unsupported(policy: PolicySchema) -> VerdictResult:
             f"Policy type '{policy.policy_type.value}' (e.g., term, annuity, or health) is not supported yet. "
             "Policy X-ray evaluates participating endowment, money-back, and ULIP policies only."
         ],
-        plain_summary=(
-            f"We detected '{policy.plan_name}' as an unsupported policy type ({policy.policy_type.value}). "
-            "Term, annuity, and health plans serve different purposes, so we won't show a misleading return verdict."
-        ),
+        plain_summary=summary,
         disclaimer=DISCLAIMER,
     )
 

@@ -8,18 +8,24 @@ Copy-paste ready fields for the **Sarvam Year-End Hackathon 2026** final Discord
 - **Track:** `Save More Money`
 - **Registered Email:** `ansonboby@gmail.com`
 - **GitHub Repo URL:** `https://github.com/ansonboby/policy-xray`
-- **Live Demo URL:** `<PASTE_LIVE_RENDER_OR_HF_URL>`
-- **Demo Video URL:** `<PASTE_YOUTUBE_OR_LOOM_OR_X_URL>` _(local file: `docs/demo.mp4`)_
+- **Live Demo URL:** `https://policy-xray.vercel.app`
+- **Demo Video URL:** `https://github.com/ansonboby/policy-xray/blob/main/docs/demo.mp4` _(local file: `docs/demo.mp4`)_
 
 ## One-Liner
 
-> Upload any Indian life-insurance policy PDF or photo and see, in ~20 seconds and your own language, what it actually earns and how Continue, Paid-up, and Surrender compare at maturity — zero LLM math.
+> Should you keep paying this LIC policy? Upload the PDF or photo to compare Continue, Paid-up, and Surrender + FD at maturity with XIRR, break-even, and a voice verdict in 10 Indian languages. For a 2-year-old LIC 914 policy, making it paid-up leaves ₹1,08,948 more at maturity than continuing — unless you can beat 6.9%/yr elsewhere.
 
 ## 120-Word Description
 
-Every Indian household holding a traditional LIC endowment, money-back policy, or ULIP suspects it earns 4–5%, yet nobody has the real number. Policy X-ray turns any policy schedule PDF or phone photo into an auditable verdict using six Sarvam APIs. Document AI extracts dense multi-page HTML tables; Sarvam Prism classifies policy type, participating clauses, and readability; Sarvam 105B produces Pydantic-validated JSON linked to verbatim source lines. Every rupee, XIRR, bonus range (guaranteed floor, base, upside), and apples-to-apples 3-way comparison (Continue vs Paid-up vs Surrender & Reinvest, including break-even rate) runs strictly in deterministic Python — zero LLM arithmetic. Results appear in 10 Indian languages using curated native-script tables, static templates, Bulbul v4-flash voice verdicts, Saaras v4 "Ask aloud" Q&A, and downloadable PNG/PDF report cards.
+Policy X-ray is not a fine-print reader: it is a return calculator for the life-insurance policy your family already pays for. Upload an LIC endowment, money-back, or ULIP PDF or photo; Document AI reads the tables, Sarvam Prism classifies the policy, and Sarvam 105B returns Pydantic-validated fields with source citations. You verify the numbers, then deterministic Python — zero LLM arithmetic — computes real XIRR, three bonus scenarios, and the maturity wealth of Continue vs Make Paid-up vs Surrender and reinvest, plus break-even and incremental XIRR. Bulbul v4-flash speaks the verdict and Saaras v4 answers follow-up questions in 10 Indian languages. On a 2-year-old LIC 914 policy, making it paid-up leaves ₹1,08,948 more at maturity than continuing.
 
-*(Word count: 120 words)*
+*(Word count: 118 words)*
+
+## Judge Walkthrough (60 Seconds)
+
+- Open `https://policy-xray.vercel.app` and click **Try a sample** to load the pre-cached **Year-2 switch-wins policy** (`lic_endowment_914_year2`, zero API calls): **Make Paid-up ₹20.09L (+₹1,08,948 vs Continue ₹19.00L), break-even 6.90%**.
+- Read the winner callout directly above the summary and open the Year 10 Continue sample (`?sample=lic_endowment_914&view=verdict`) to contrast a later-stage policy (**Continue ₹18.50L · Paid-up ₹16.39L · Surrender + FD ₹14.28L · break-even 10.5%**).
+- Switch to Hindi or Tamil and click **Play verdict** (Bulbul v4-flash), or upload your own PDF/photo (runs synchronously in `bom1`, pre-cached samples instant, cold 4-page PDF ~50–75s depending on Document AI parse latency, 4 MB browser guard).
 
 ## Sarvam Products Actually Integrated (6 — only real repo calls)
 
@@ -46,13 +52,14 @@ Every Indian household holding a traditional LIC endowment, money-back policy, o
 10. Telugu (`te-IN`, తెలుగు)
 *(Plus English `en-IN`.)*
 
-## 3 Instant Pre-Cached Sample Deep Links
+## 4 Instant Pre-Cached Sample Deep Links
 
-Replace `<LIVE_URL>` once deployed:
+All 4 deep links are verified supported via `URLSearchParams` (`?sample=<id>&view=verdict`, plus optional `&lang=<code>`):
 
-1. **LIC New Endowment Plan (914) — mid-term participating:** `<LIVE_URL>/?sample=lic_endowment_914&view=verdict`
-2. **LIC Money Back 20 Years (920) — survival payouts:** `<LIVE_URL>/?sample=lic_money_back_920&view=verdict`
-3. **Sample ULIP Wealth Plan — 5-year lock-in active:** `<LIVE_URL>/?sample=ulip_wealth_plan&view=verdict`
+1. **LIC New Endowment Plan (914) — mid-term participating:** `https://policy-xray.vercel.app/?sample=lic_endowment_914&view=verdict`
+2. **LIC New Endowment (914) · Year 2 — switch-wins (Make Paid-up highest):** `https://policy-xray.vercel.app/?sample=lic_endowment_914_year2&view=verdict`
+3. **LIC Money Back 20 Years (920) — survival payouts:** `https://policy-xray.vercel.app/?sample=lic_money_back_920&view=verdict`
+4. **Sample ULIP Wealth Plan — 5-year lock-in active:** `https://policy-xray.vercel.app/?sample=ulip_wealth_plan&view=verdict`
 
 ## Disclaimer
 

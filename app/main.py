@@ -5,10 +5,10 @@ Endpoints:
   GET  /manifest.json          PWA manifest
   GET  /api/health             health check
   GET  /api/languages          English + 10 Indian languages
-  GET  /api/samples            3 pre-cached anonymized samples (0 API calls)
+  GET  /api/samples            4 pre-cached anonymized samples (0 API calls)
   GET  /api/samples/{id}       sample PolicySchema + deterministic VerdictResult
-  POST /api/upload             async upload (PDF/photo) -> {job_id}
-  GET  /api/jobs/{job_id}      poll async progress & extracted result
+  POST /api/upload             synchronous upload (PDF/photo) -> full job object
+  GET  /api/jobs/{job_id}      read stored job status & extracted result
   POST /api/verdict            deterministic pure-Python recalculation
   POST /api/labels             localized verdict labels + translated summary
   POST /api/voice              Bulbul v4-flash WAV verdict (cached)
@@ -307,13 +307,9 @@ async def api_upload(
             "file_name": filename,
         }
 
-    thread = threading.Thread(
-        target=_run_upload_job,
-        args=(job_id, Path(tmp_name), filename, mode),
-        daemon=True,
-    )
-    thread.start()
-    return {"job_id": job_id, "status": "running"}
+    _run_upload_job(job_id, Path(tmp_name), filename, mode)
+    with _JOBS_LOCK:
+        return dict(_JOBS[job_id])
 
 
 @app.get("/api/jobs/{job_id}")

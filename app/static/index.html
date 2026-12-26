@@ -12,7 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <title>Policy X-ray — Real returns on your Indian life insurance</title>
+  <title>Policy X-ray — Should you keep paying this LIC policy?</title>
+  <meta name="description" content="Upload a policy PDF or phone photo. See whether continuing, making it paid-up, or surrendering and investing in an FD leaves you with more at maturity — with XIRR, break-even and every assumption shown, plus a voice verdict in 10 Indian languages." />
   <style>
     :root {
       --paper: #F4F5F2;
@@ -632,6 +633,10 @@
     audio { width: 100%; margin-top: 12px; height: 40px; }
 
     .export-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 430px) {
+      .export-row { grid-template-columns: 1fr; }
+      .export-row > * { min-width: 0; white-space: normal; }
+    }
     .agent-sheet {
       margin-top: 12px;
       padding: 14px;
@@ -712,8 +717,9 @@
     <!-- SCREEN 1: LANDING -->
     <section id="screen-upload" class="screen active">
       <div class="landing-top">
-        <h1>What your LIC policy really earns.</h1>
-        <p class="subhead">Upload a policy PDF or phone photo. Verify the extracted schedule lines, compare all three maturity outcomes in pure Python, and listen in ten Indian languages.</p>
+        <h1>Should you keep paying this LIC policy?</h1>
+        <p class="subhead">Upload a policy PDF or phone photo. See whether continuing, making it paid-up, or surrendering and investing in an FD leaves you with more at maturity — with XIRR, break-even and every assumption shown, plus a voice verdict in 10 Indian languages.</p>
+        <p class="meta-note" style="margin:6px 0 12px;"><strong>Example:</strong> on a 2-year-old LIC 914 policy, making it paid-up leaves <strong>₹1,08,948 more</strong> at maturity than continuing.</p>
 
         <div id="uploadDropzone" class="action-cluster upload-strip">
           <input id="cameraInput" class="file-input-hidden" type="file" accept="image/*" capture="environment" />
@@ -1010,6 +1016,7 @@
         <span id="lbl_new_policy_banner">New policy or illustration: showing full-term XIRR. Enter completed years and surrender value from the LIC app for the mid-term 3-way view.</span>
       </div>
 
+      <div id="winnerCallout" class="notice hidden" role="status" style="font-weight:600;color:var(--ink);"></div>
       <p id="verdictSummaryText" class="verdict-prose"></p>
 
       <div class="metric-ledger">
@@ -1281,6 +1288,7 @@
         if (state.labels.ask_placeholder) $('askInput').placeholder = state.labels.ask_placeholder;
         if (state.verdict && data.summary) $('verdictSummaryText').textContent = data.summary;
         if (state.verdict) {
+          renderAssumptionsFooter();
           renderPaths();
           updatePrimaryMetricLabel();
           if (state.verdict.fab_note && state.labels.fab_note_text) {
@@ -1405,20 +1413,16 @@
 
       try {
         const res = await fetch('/api/upload', { method: 'POST', body: form });
+        const rawText = await res.text();
         if (!res.ok) {
           let errMsg = '';
-          try {
-            const rawText = await res.text();
-            if (rawText) {
-              try {
-                const errJson = JSON.parse(rawText);
-                if (errJson && typeof errJson.detail === 'string') errMsg = errJson.detail;
-              } catch (_) {
-                errMsg = res.status === 413 ? TOO_BIG_MSG : rawText.trim().slice(0, 240);
-              }
+          if (rawText) {
+            try {
+              const errJson = JSON.parse(rawText);
+              if (errJson && typeof errJson.detail === 'string') errMsg = errJson.detail;
+            } catch (_) {
+              errMsg = res.status === 413 ? TOO_BIG_MSG : rawText.trim().slice(0, 240);
             }
-          } catch (_) {
-            errMsg = '';
           }
           if (!errMsg) {
             errMsg = res.status === 413
@@ -1427,10 +1431,27 @@
           }
           throw new Error(errMsg);
         }
-        const data = await res.json();
-        pollJob(data.job_id);
+        let data = null;
+        try {
+          data = rawText ? JSON.parse(rawText) : null;
+        } catch (_) {
+          throw new Error('Unexpected response from server while uploading. Try a clearer PDF or photo.');
+        }
+        if (!data) throw new Error('Empty response from server while uploading.');
+        if (data.status === 'completed' || data.status === 'failed') {
+          handleTerminalJob(data);
+        } else if (data.job_id) {
+          pollJob(data.job_id);
+        } else {
+          throw new Error('Unexpected response from server while uploading.');
+        }
       } catch (err) {
-        showUploadError(err.message || 'Upload failed. Try a clearer PDF or photo.');
+        const msg = err && err.message ? err.message : '';
+        if (err instanceof TypeError || msg.includes('Failed to fetch')) {
+          showUploadError('Connection dropped while reading the policy — check your connection and try again.');
+        } else {
+          showUploadError(msg || 'Upload failed. Try a clearer PDF or photo.');
+        }
       }
     }
 
@@ -1446,34 +1467,43 @@
       $('progressDetail').textContent = msg || '';
     }
 
+    function handleTerminalJob(job) {
+      clearInterval(state.pollTimer);
+      clearInterval(state.elapsedTimer);
+      if (job.status === 'completed' && job.result) {
+        setProgressStage('ready', 'Done');
+        const r = job.result;
+        state.policy = r.policy;
+        state.assumptions = r.assumptions;
+        state.verdict = r.verdict;
+        state.criticalReviewFields = [];
+        state.citation = '';
+        state.sourceMeta = r.cache_hit ? `Cache ${r.total_seconds.toFixed(3)}s` : `${r.total_seconds.toFixed(1)}s`;
+        $('progressCard').classList.add('hidden');
+        if (!r.verdict.supported) renderUnsupported(r.policy, r.verdict);
+        else { populateVerifyForm(); showScreen('verify'); }
+      } else {
+        $('progressCard').classList.add('hidden');
+        $('uploadError').textContent = job.error || job.message || 'Could not read this file. Upload a clearer photo or PDF.';
+        $('uploadError').classList.remove('hidden');
+      }
+    }
+
     function pollJob(jobId) {
       clearInterval(state.pollTimer);
       state.pollTimer = setInterval(async () => {
         try {
           const res = await fetch('/api/jobs/' + jobId);
-          const job = await res.json();
+          const rawText = await res.text();
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const job = rawText ? JSON.parse(rawText) : null;
+          if (!job) throw new Error('Empty job status');
           if (job.status === 'running') {
             setProgressStage(job.stage || 'parsing', job.message || '');
-          } else if (job.status === 'completed') {
-            clearInterval(state.pollTimer);
-            clearInterval(state.elapsedTimer);
-            setProgressStage('ready', 'Done');
-            const r = job.result;
-            state.policy = r.policy;
-            state.assumptions = r.assumptions;
-            state.verdict = r.verdict;
-            state.criticalReviewFields = [];
-            state.citation = '';
-            state.sourceMeta = r.cache_hit ? `Cache ${r.total_seconds.toFixed(3)}s` : `${r.total_seconds.toFixed(1)}s`;
-            $('progressCard').classList.add('hidden');
-            if (!r.verdict.supported) renderUnsupported(r.policy, r.verdict);
-            else { populateVerifyForm(); showScreen('verify'); }
           } else {
-            clearInterval(state.pollTimer);
-            clearInterval(state.elapsedTimer);
-            $('progressCard').classList.add('hidden');
-            $('uploadError').textContent = job.error || 'Could not read this file. Upload a clearer photo or PDF.';
-            $('uploadError').classList.remove('hidden');
+            handleTerminalJob(job);
           }
         } catch (err) {
           clearInterval(state.pollTimer);
@@ -1662,9 +1692,34 @@
       return fmtINR(n);
     }
 
+    const ASSUMPTIONS_I18N = {
+      hi: { assumes: 'मान्यताएँ', sa: 'बीमा राशि', term: 'अवधि', paid: 'जमा', vested: 'संचित बोनस', sv: 'सरेंडर मूल्य', svMissing: 'सरेंडर मूल्य दर्ज नहीं', bonus: 'भावी बोनस', fab: 'परिपक्वता पर FAB', charge: 'वार्षिक शुल्क', tail: 'कर/राइडर शामिल नहीं (*संपादन योग्य अनुमान)' },
+      bn: { assumes: 'অনুমান', sa: 'বীমা অঙ্ক', term: 'মেয়াদ', paid: 'জমা', vested: 'সঞ্চিত বোনাস', sv: 'সারেন্ডার মূল্য', svMissing: 'সারেন্ডার মূল্য দেওয়া হয়নি', bonus: 'ভবিষ্যৎ বোনাস', fab: 'মেয়াদশেষে FAB', charge: 'বার্ষিক চার্জ', tail: 'কর/রাইডার বাদে (*সম্পাদনাযোগ্য অনুমান)' },
+      gu: { assumes: 'ધારણાઓ', sa: 'વીમા રકમ', term: 'મુદત', paid: 'ચૂકવેલ', vested: 'સંચિત બોનસ', sv: 'સરેન્ડર મૂલ્ય', svMissing: 'સરેન્ડર મૂલ્ય દાખલ નથી', bonus: 'ભાવિ બોનસ', fab: 'પાકતી મુદતે FAB', charge: 'વાર્ષિક ચાર્જ', tail: 'કર/રાઇડર વગર (*ફેરફાર યોગ્ય અંદાજ)' },
+      kn: { assumes: 'ಊಹೆಗಳು', sa: 'ವಿಮಾ ಮೊತ್ತ', term: 'ಅವಧಿ', paid: 'ಪಾವತಿ', vested: 'ಸಂಚಿತ ಬೋನಸ್', sv: 'ಸರೆಂಡರ್ ಮೌಲ್ಯ', svMissing: 'ಸರೆಂಡರ್ ಮೌಲ್ಯ ನಮೂದಿಸಿಲ್ಲ', bonus: 'ಭವಿಷ್ಯದ ಬೋನಸ್', fab: 'ಅವಧಿ ಮುಗಿಯುವಾಗ FAB', charge: 'ವಾರ್ಷಿಕ ಶುಲ್ಕ', tail: 'ತೆರಿಗೆ/ರೈಡರ್ ಹೊರತುಪಡಿಸಿ (*ಬದಲಾಯಿಸಬಹುದಾದ ಅಂದಾಜು)' },
+      ml: { assumes: 'അനുമാനങ്ങൾ', sa: 'ഇൻഷുറൻസ് തുക', term: 'കാലാവധി', paid: 'അടച്ചത്', vested: 'സഞ്ചിത ബോണസ്', sv: 'സറണ്ടർ മൂല്യം', svMissing: 'സറണ്ടർ മൂല്യം നൽകിയിട്ടില്ല', bonus: 'ഭാവി ബോണസ്', fab: 'കാലാവധിയിൽ FAB', charge: 'വാർഷിക നിരക്ക്', tail: 'നികുതി/റൈഡറുകൾ ഒഴികെ (*മാറ്റാവുന്ന കണക്ക്)' },
+      mr: { assumes: 'गृहीतके', sa: 'विमा रक्कम', term: 'कालावधी', paid: 'भरलेले', vested: 'संचित बोनस', sv: 'सरेंडर मूल्य', svMissing: 'सरेंडर मूल्य दिलेले नाही', bonus: 'भावी बोनस', fab: 'मुदतपूर्तीवर FAB', charge: 'वार्षिक शुल्क', tail: 'कर/रायडर वगळून (*बदलता येणारे अंदाज)' },
+      od: { assumes: 'ଅନୁମାନ', sa: 'ବୀମା ରାଶି', term: 'ଅବଧି', paid: 'ଜମା', vested: 'ସଞ୍ଚିତ ବୋନସ୍', sv: 'ସରେଣ୍ଡର ମୂଲ୍ୟ', svMissing: 'ସରେଣ୍ଡର ମୂଲ୍ୟ ଦିଆଯାଇନାହିଁ', bonus: 'ଭବିଷ୍ୟତ ବୋନସ୍', fab: 'ମେୟାଦ ଶେଷରେ FAB', charge: 'ବାର୍ଷିକ ଶୁଳ୍କ', tail: 'ଟିକସ/ରାଇଡର ଛଡ଼ା (*ବଦଳାଇହେବା ଅନୁମାନ)' },
+      pa: { assumes: 'ਧਾਰਨਾਵਾਂ', sa: 'ਬੀਮਾ ਰਕਮ', term: 'ਮਿਆਦ', paid: 'ਭਰੇ', vested: 'ਜਮ੍ਹਾਂ ਬੋਨਸ', sv: 'ਸਰੈਂਡਰ ਮੁੱਲ', svMissing: 'ਸਰੈਂਡਰ ਮੁੱਲ ਦਰਜ ਨਹੀਂ', bonus: 'ਭਵਿੱਖ ਬੋਨਸ', fab: 'ਮਿਆਦ ਪੂਰੀ ਹੋਣ ਤੇ FAB', charge: 'ਸਾਲਾਨਾ ਫੀਸ', tail: 'ਟੈਕਸ/ਰਾਈਡਰ ਬਿਨਾਂ (*ਬਦਲਣਯੋਗ ਅੰਦਾਜ਼ਾ)' },
+      ta: { assumes: 'கணிப்புகள்', sa: 'காப்பீட்டுத் தொகை', term: 'காலம்', paid: 'செலுத்தியது', vested: 'திரண்ட போனஸ்', sv: 'சரண்டர் மதிப்பு', svMissing: 'சரண்டர் மதிப்பு இல்லை', bonus: 'வருங்கால போனஸ்', fab: 'முதிர்வில் FAB', charge: 'ஆண்டுக் கட்டணம்', tail: 'வரி/ரைடர்கள் தவிர (*மாற்றக்கூடிய மதிப்பீடு)' },
+      te: { assumes: 'అంచనాలు', sa: 'బీమా మొత్తం', term: 'వ్యవధి', paid: 'చెల్లించినవి', vested: 'కూడిన బోనస్', sv: 'సరెండర్ విలువ', svMissing: 'సరెండర్ విలువ ఇవ్వలేదు', bonus: 'భవిష్యత్ బోనస్', fab: 'మెచ్యూరిటీ వద్ద FAB', charge: 'వార్షిక ఛార్జీ', tail: 'పన్ను/రైడర్లు మినహా (*మార్చదగిన అంచనా)' },
+    };
+
     function renderAssumptionsFooter() {
       const p = state.policy;
       const a = state.assumptions;
+      const t = ASSUMPTIONS_I18N[state.lang];
+      const modeSuffix = { annual: 'yr', half_yearly: '6m', quarterly: 'qtr', monthly: 'mo', single: '1x' }[p.premium_frequency] || 'yr';
+      if (t) {
+        const vested = p.accrued_bonus != null ? ` · ${t.vested} ${fmtCompactRupee(p.accrued_bonus)}*` : '';
+        const sv = p.surrender_value != null ? ` · ${t.sv} ${fmtCompactRupee(p.surrender_value)}*` : ` · ${t.svMissing}`;
+        const bonus = p.policy_type === 'ulip'
+          ? ` · ${t.charge} ${(p.ulip_annual_charge_pct ?? 1.5).toFixed(1)}%/yr`
+          : ` · ${t.bonus} ₹${a.base_bonus_per_1000}/₹1,000 SA/yr · ${t.fab}`;
+        $('verdictAssumptionsFooter').textContent =
+          `${t.assumes}: ${fmtCompactRupee(p.basic_sum_assured)} ${t.sa} · ${p.policy_term_years}yr ${t.term} · ${fmtCompactRupee(p.premium_amount)}/${modeSuffix} · ${p.elapsed_years} ${t.paid}${vested}${sv}${bonus} · ${t.tail}`;
+        return;
+      }
       const isWorkedLic914 =
         p.basic_sum_assured === 1000000 &&
         p.policy_term_years === 20 &&
@@ -1678,7 +1733,6 @@
         $('verdictAssumptionsFooter').textContent = DEFAULT_ASSUMPTIONS_FOOTER;
         return;
       }
-      const modeSuffix = { annual: 'yr', half_yearly: '6m', quarterly: 'qtr', monthly: 'mo', single: 'single' }[p.premium_frequency] || 'inst';
       const vested = p.accrued_bonus != null ? ` · vested ${fmtCompactRupee(p.accrued_bonus)}*` : '';
       const sv = p.surrender_value != null ? ` · SV ${fmtCompactRupee(p.surrender_value)}*` : ' · SV not entered';
       const bonus = p.policy_type === 'ulip'
@@ -1744,6 +1798,17 @@
     function renderPaths() {
       const v = state.verdict;
       const labels = state.labels || {};
+      const futuresBlock = document.querySelector('.futures-block');
+      const winnerEl = $('winnerCallout');
+      if (v.is_new_policy_illustration) {
+        if (futuresBlock) futuresBlock.classList.add('hidden');
+        if (winnerEl) {
+          winnerEl.textContent = '';
+          winnerEl.classList.add('hidden');
+        }
+        return;
+      }
+      if (futuresBlock) futuresBlock.classList.remove('hidden');
       const entries = [
         ['continue', labels.path_continue || 'Continue'],
         ['paid_up', labels.path_paid_up || 'Make Paid-up'],
@@ -1759,6 +1824,27 @@
       const polLbl = labels.policy_value_label || 'Policy';
       const savedLbl = labels.saved_premiums_label || 'Saved';
       const vsLbl = labels.vs_continue_label || 'vs Continue';
+
+      if (winnerEl) {
+        if (bestKey !== 'continue') {
+          const bestEntry = entries.find(([k]) => k === bestKey);
+          const bestTitle = bestEntry ? bestEntry[1] : bestKey;
+          const bestPath = v.paths[bestKey];
+          const deltaSign = bestPath.delta_vs_continue >= 0 ? '+' : '';
+          const remVal = v.remaining_premiums_total;
+          const remSuffix = remVal > 0
+            ? (state.lang === 'en'
+              ? ` — stop paying ${fmtLakhs(remVal)} in future premiums`
+              : ` — ${savedLbl}: ${fmtLakhs(remVal)}`)
+            : '';
+          winnerEl.textContent = `${bestTitle} (${highestLbl}): ${fmtLakhs(bestPath.total_wealth_at_maturity)} (${deltaSign}${fmtINR(bestPath.delta_vs_continue)} ${vsLbl})${remSuffix}`;
+          winnerEl.classList.remove('hidden');
+        } else {
+          const contPath = v.paths.continue;
+          winnerEl.textContent = `${labels.path_continue || 'Continue'} (${highestLbl}): ${fmtLakhs(contPath.total_wealth_at_maturity)}`;
+          winnerEl.classList.remove('hidden');
+        }
+      }
       $('pathsContainer').innerHTML = entries
         .map(([k, title]) => {
           const po = v.paths[k];
@@ -1799,7 +1885,13 @@
           ? `What is the exact breakdown of mortality, fund management, and admin charges reducing my NAV return?`
           : `What is the total annual premium including GST and any riders vs base plan (${fmtINR(p.premium_amount)})?`,
       ];
-      $('agentQuestionsList').innerHTML = qs.map((q) => `<li>${q}</li>`).join('');
+      const list = $('agentQuestionsList');
+      list.textContent = '';
+      qs.forEach((q) => {
+        const li = document.createElement('li');
+        li.textContent = q;
+        list.appendChild(li);
+      });
     }
 
     function renderUnsupported(policy, verdict) {
@@ -1855,13 +1947,27 @@
       fd.append('assumptions_json', JSON.stringify(state.assumptions));
       fd.append('lang', state.lang);
       if (questionText) fd.append('question_text', questionText);
-      if (audioBlob) fd.append('audio', audioBlob, 'question.webm');
+      if (audioBlob) {
+        const mime = (audioBlob.type || '').toLowerCase();
+        const ext = mime.includes('mp4') ? 'mp4' : (mime.includes('ogg') ? 'ogg' : 'webm');
+        fd.append('audio', audioBlob, `question.${ext}`);
+      }
 
       try {
         const res = await fetch('/api/ask', { method: 'POST', body: fd });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || 'Could not answer question.');
-        box.innerHTML = `<div><strong>You:</strong> ${data.transcript}</div><div style="margin-top:6px;"><strong>Answer:</strong> ${data.answer}</div>`;
+        box.textContent = '';
+        const youDiv = document.createElement('div');
+        const youStrong = document.createElement('strong');
+        youStrong.textContent = 'You: ';
+        youDiv.append(youStrong, document.createTextNode(data.transcript || ''));
+        const ansDiv = document.createElement('div');
+        ansDiv.style.marginTop = '6px';
+        const ansStrong = document.createElement('strong');
+        ansStrong.textContent = 'Answer: ';
+        ansDiv.append(ansStrong, document.createTextNode(data.answer || ''));
+        box.append(youDiv, ansDiv);
         box.classList.remove('hidden');
         status.textContent = 'Grounded in verified policy figures.';
         if (data.audio_wav_b64) {
@@ -1948,28 +2054,35 @@
         ctx.fillText(fmtPct(sc.overall_xirr), x + 22, 548);
       });
 
-      ctx.fillStyle = '#0E1110';
-      ctx.font = '700 28px Inter, sans-serif';
-      ctx.fillText('Three futures at maturity', 72, 646);
-
-      const maxT = Math.max(v.paths.continue.total_wealth_at_maturity, v.paths.paid_up.total_wealth_at_maturity, v.paths.surrender.total_wealth_at_maturity, 1);
-      [['Continue', v.paths.continue], ['Make Paid-up', v.paths.paid_up], ['Surrender & Reinvest', v.paths.surrender]].forEach(([name, po], i) => {
-        const y = 682 + i * 112;
-        ctx.fillStyle = '#FFFFFF';
-        ctx.strokeStyle = '#D6D9D1';
-        ctx.lineWidth = 2;
-        ctx.fillRect(72, y, 936, 90);
-        ctx.strokeRect(72, y, 936, 90);
-        ctx.fillStyle = i === 0 ? '#1D4ED8' : '#BFC4BA';
-        ctx.fillRect(72, y + 78, Math.round(936 * (po.total_wealth_at_maturity / maxT)), 12);
+      if (!v.is_new_policy_illustration) {
         ctx.fillStyle = '#0E1110';
-        ctx.font = '600 28px Inter, sans-serif';
-        ctx.fillText(name, 96, y + 50);
-        ctx.font = '600 32px "IBM Plex Mono", monospace';
-        ctx.textAlign = 'right';
-        ctx.fillText(fmtLakhs(po.total_wealth_at_maturity), 984, y + 50);
-        ctx.textAlign = 'left';
-      });
+        ctx.font = '700 28px Inter, sans-serif';
+        ctx.fillText('Three futures at maturity', 72, 646);
+
+        const maxT = Math.max(v.paths.continue.total_wealth_at_maturity, v.paths.paid_up.total_wealth_at_maturity, v.paths.surrender.total_wealth_at_maturity, 1);
+        [['Continue', v.paths.continue], ['Make Paid-up', v.paths.paid_up], ['Surrender & Reinvest', v.paths.surrender]].forEach(([name, po], i) => {
+          const y = 682 + i * 112;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = '#D6D9D1';
+          ctx.lineWidth = 2;
+          ctx.fillRect(72, y, 936, 90);
+          ctx.strokeRect(72, y, 936, 90);
+          ctx.fillStyle = i === 0 ? '#1D4ED8' : '#BFC4BA';
+          ctx.fillRect(72, y + 78, Math.round(936 * (po.total_wealth_at_maturity / maxT)), 12);
+          ctx.fillStyle = '#0E1110';
+          ctx.font = '600 28px Inter, sans-serif';
+          ctx.fillText(name, 96, y + 50);
+          ctx.font = '600 32px "IBM Plex Mono", monospace';
+          ctx.textAlign = 'right';
+          ctx.fillText(fmtLakhs(po.total_wealth_at_maturity), 984, y + 50);
+          ctx.textAlign = 'left';
+        });
+      } else {
+        ctx.fillStyle = '#59635F';
+        ctx.font = '500 24px Inter, sans-serif';
+        ctx.fillText('New policy illustration — enter completed years and surrender', 72, 668);
+        ctx.fillText('value from the LIC app for the mid-term 3-way comparison.', 72, 704);
+      }
 
       const fdGap = v.benchmarks.fd.full_term_opportunity_cost_lakhs;
       const niftyGap = v.benchmarks.nifty_sip.full_term_opportunity_cost_lakhs;
@@ -2001,7 +2114,7 @@
       $('unsupHomeBtn').addEventListener('click', () => showScreen('upload'));
       $('editFieldsBtn').addEventListener('click', () => showScreen('verify'));
       $('criticalEditLink').addEventListener('click', () => showScreen('verify'));
-      $('trySampleCta').addEventListener('click', () => loadSample('lic_endowment_914', true));
+      $('trySampleCta').addEventListener('click', () => loadSample('lic_endowment_914_year2', true));
 
       $('langSelect').addEventListener('change', (e) => applyLanguage(e.target.value, true));
       $('takePhotoBtn').addEventListener('click', () => $('cameraInput').click());

@@ -1,8 +1,8 @@
-"""Auto-render docs/demo.mp4 (~58s, 1280x720 H.264, <10 MB) from the real local app.
+"""Auto-render docs/demo.mp4 (~45s, 1280x720 H.264+AAC, <8 MB) from the real local app.
 
-Captures live 390x844 views via headless Chromium CDP + pre-warmed Bulbul v4-flash
-English & Hindi WAV audio, adds readable side captions from docs/DEMO-SCRIPT.md,
-and muxes everything cleanly with ffmpeg.
+Captures live 390x844 views via headless Chromium CDP + cached Bulbul v4-flash
+English & Hindi WAV audio (trimmed at clean sentence boundaries), adds readable
+money-first captions, and muxes everything cleanly with ffmpeg.
 """
 
 from __future__ import annotations
@@ -101,52 +101,65 @@ async def _capture_scenes() -> dict[str, Path]:
             paths[name] = p
             print(f"CAPTURED {name} ({p.stat().st_size // 1024} KB)")
 
-        # 1. Landing preview (390x844)
-        await snap("landing", url=f"{BASE_URL}/", wait_s=0.8)
+        # 1. Landing preview (390x844) with new H1 + tearsheet
+        await snap("landing", url=f"{BASE_URL}/", wait_s=0.9)
 
-        # 2. Click Try a sample -> Verdict EN band (huge ₹18.50L · 5.55% XIRR)
+        # 2. Year-2 switch-wins verdict scrolled so break-even + 3 Futures ledger are both visible
         await snap(
-            "verdict_en",
-            js="document.getElementById('trySampleCta').click(); new Promise(r => setTimeout(r, 900));",
+            "year2_futures",
+            url=f"{BASE_URL}/?sample=lic_endowment_914_year2&view=verdict",
+            js="""
+            (() => {
+              const be = document.getElementById('metricPrimaryVal');
+              const paths = document.getElementById('pathsContainer');
+              if (be) {
+                const row = be.closest('.metric-grid, .metrics-grid, .metrics, .verdict-metrics') || be.parentElement?.parentElement || be;
+                const mTop = row.getBoundingClientRect().top + window.scrollY;
+                const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+                window.scrollTo(0, Math.max(0, Math.min(maxScroll, Math.round(mTop - 18))));
+              } else if (paths) {
+                paths.scrollIntoView({block: 'center'});
+              }
+              return new Promise(r => setTimeout(r, 500));
+            })()
+            """,
             wait_s=0.6,
         )
 
-        # 3. Verify screen (click Edit fields -> show amber editable fields + source quotes)
+        # 3. Verdict EN (lic_endowment_914) hero band (₹18.50L · 5.55% XIRR)
+        await snap(
+            "verdict_en",
+            url=f"{BASE_URL}/?sample=lic_endowment_914&view=verdict",
+            wait_s=1.0,
+        )
+
+        # 4. Verify screen from lic_endowment_914 with edit fields open
         await snap(
             "verify",
             js="document.getElementById('editFieldsBtn').click(); window.scrollTo(0, 120); new Promise(r => setTimeout(r, 500));",
-            wait_s=0.4,
+            wait_s=0.5,
         )
 
-        # 4. Verdict HI band (pure Devanagari)
+        # 5. Verdict HI (lic_endowment_914, lang=hi)
         await snap(
             "verdict_hi",
             url=f"{BASE_URL}/?sample=lic_endowment_914&view=verdict&lang=hi",
             wait_s=1.0,
         )
 
-        # 5. Verdict HI scrolled to 3 Futures + voice area
-        await snap(
-            "futures_hi",
-            js="document.getElementById('pathsContainer').scrollIntoView({block:'center'}); new Promise(r => setTimeout(r, 500));",
-            wait_s=0.4,
-        )
-
-        # 6. Verdict TA band (pure Tamil)
-        await snap(
-            "verdict_ta",
-            url=f"{BASE_URL}/?sample=lic_endowment_914&view=verdict&lang=ta",
-            wait_s=1.0,
-        )
-
-        # 7. Desktop 1440x900 end card
+        # 6. Desktop 1440x900 end card (reset lang to English after HI slide)
         await _cdp_call(
             ws,
             mid,
             "Emulation.setDeviceMetricsOverride",
             {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False},
         ); mid += 1
-        await snap("desktop_end", url=f"{BASE_URL}/", wait_s=0.9)
+        await snap(
+            "desktop_end",
+            url=f"{BASE_URL}/",
+            js="const s = document.getElementById('langSelect'); if (s) { s.value = 'en'; s.dispatchEvent(new Event('change')); } new Promise(r => setTimeout(r, 400));",
+            wait_s=0.6,
+        )
 
     return paths
 
@@ -171,32 +184,32 @@ def _compose_phone_slide(
     d.text((64, H - 58), f"{idx:02d} / {total:02d}   Educational analysis only — zero LLM math", font=_font(FONT_REG, 15), fill=(140, 150, 146))
 
     # Left column editorial caption
-    d.text((64, 192), kicker, font=_font(FONT_BOLD, 16), fill=(147, 180, 255))
-    t_font = _font(FONT_DEVA if is_deva else FONT_DISPLAY, 46)
+    d.text((64, 174), kicker, font=_font(FONT_BOLD, 16), fill=(147, 180, 255))
+    t_font = _font(FONT_DEVA if is_deva else FONT_DISPLAY, 40)
     # Word wrap title
-    y_cur = 232
+    y_cur = 212
     words = title.split()
     line = ""
     for w in words:
         cand = (line + " " + w).strip()
-        if d.textlength(cand, font=t_font) > 610:
+        if d.textlength(cand, font=t_font) > 590:
             d.text((64, y_cur), line, font=t_font, fill=(250, 248, 243))
-            y_cur += 56
+            y_cur += 50
             line = w
         else:
             line = cand
     if line:
         d.text((64, y_cur), line, font=t_font, fill=(250, 248, 243))
-        y_cur += 68
+        y_cur += 62
 
     # Word wrap body
-    b_font = _font(FONT_REG, 22)
+    b_font = _font(FONT_REG, 21)
     line = ""
     for w in body.split():
         cand = (line + " " + w).strip()
-        if d.textlength(cand, font=b_font) > 590:
+        if d.textlength(cand, font=b_font) > 580:
             d.text((64, y_cur), line, font=b_font, fill=(212, 224, 219))
-            y_cur += 32
+            y_cur += 31
             line = w
         else:
             line = cand
@@ -232,18 +245,19 @@ def _compose_desktop_end(desktop_png: Path, out_png: Path) -> Path:
     d = ImageDraw.Draw(bg)
 
     shot = Image.open(desktop_png).convert("RGB")
-    sw = 860
+    sw = 780
     sh = int(shot.height * (sw / shot.width))
     shot = shot.resize((sw, sh), Image.Resampling.LANCZOS)
     sx = (W - sw) // 2
-    sy = 46
+    sy = 38
     d.rounded_rectangle([sx - 3, sy - 3, sx + sw + 3, sy + sh + 3], radius=14, outline=(64, 72, 70), width=2)
     mask = Image.new("L", (sw, sh), 0)
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, sw, sh], radius=12, fill=255)
     bg.paste(shot, (sx, sy), mask)
 
-    d.text((W // 2, 622), "Policy X-ray — 6 Sarvam APIs, 10 Indian languages", font=_font(FONT_DISPLAY, 30), fill=(244, 245, 242), anchor="mm")
-    d.text((W // 2, 668), "github.com/ansonboby/policy-xray   /   Save More Money", font=_font(FONT_REG, 18), fill=(147, 180, 255), anchor="mm")
+    d.text((W // 2, 578), "Policy X-ray · Save More Money", font=_font(FONT_DISPLAY, 34), fill=(244, 245, 242), anchor="mm")
+    d.text((W // 2, 626), "Deterministic pure-Python math · 6 Sarvam APIs · live upload 4.4s cold", font=_font(FONT_REG, 20), fill=(212, 224, 219), anchor="mm")
+    d.text((W // 2, 668), "policy-xray.vercel.app", font=_font(FONT_BOLD, 21), fill=(147, 180, 255), anchor="mm")
     bg.save(out_png, "PNG")
     return out_png
 
@@ -323,52 +337,58 @@ def main() -> int:
         ch.wait(timeout=5)
         uv.wait(timeout=5)
 
-    # Ensure real Bulbul v4-flash English + Hindi verdict WAVs
+    # Ensure real Bulbul v4-flash English + Hindi verdict WAVs (no repeat API calls)
     en_wav = _ensure_en_verdict_wav()
     hi_wav = _find_hi_wav()
-    en_dur = _wav_duration(en_wav)
-    hi_dur = _wav_duration(hi_wav)
-    print(f"AUDIO: EN={en_dur:.2f}s, HI={hi_dur:.2f}s")
+    en_full_dur = _wav_duration(en_wav)
+    hi_full_dur = _wav_duration(hi_wav)
+    # Trim at verified sentence-boundary silences so the full video lands cleanly at ~45s
+    # EN 0..8.58s: "Over 20 years, your guaranteed floor is 3.1%, base estimate is 5.55%, and upside is 6.22%."
+    # HI 0..14.70s: "LIC के न्यू एंडोमेंट प्लान 914 ... 3.1% ... 5.5% ... 3.4 लाख रुपये 7% फिक्स्ड डिपॉजिट से पीछे।"
+    en_dur = min(en_full_dur, 8.58)
+    hi_dur = min(hi_full_dur, 14.70)
+    print(f"AUDIO: EN={en_full_dur:.2f}s (trimmed {en_dur:.2f}s), HI={hi_full_dur:.2f}s (trimmed {hi_dur:.2f}s)")
 
-    # Build 7 studio 1280x720 slides synced tightly to the audio (total ~56-59s)
+    # Build 6 money-first 1280x720 slides synced tightly to the trimmed audio (~45.3s total)
     slides_spec = [
         ("slide_01.png", 4.0, "phone", (
-            "The Problem", "Every LIC policy hides its real return.",
-            "Upload a PDF or snap a photo. Above the fold, Policy X-ray shows a live sample verdict in zero API calls.",
+            "The Money Question",
+            "Should you keep paying this LIC policy?",
+            "Upload a policy PDF or phone photo. Above the fold, Policy X-ray shows real returns and 3-way maturity outcomes in zero API calls.",
             raw["landing"],
         )),
-        ("slide_02.png", 6.5, "phone", (
-            "Step 1 · Verify", "Editable fields linked to verbatim source lines.",
-            "Document AI parses dense tables, Prism classifies clauses, and 105B extracts structured fields — you verify before computing.",
-            raw["verify"],
+        ("slide_02.png", 7.0, "phone", (
+            "Switch-Wins · Year 2",
+            "A 2-year-old LIC policy: paid-up leaves ₹1.09L more at maturity.",
+            "Continue ₹19.00L · Make Paid-up (Highest) ₹20.09L (+₹1,08,948) · Surrender + FD ₹19.20L · Break-even 6.90%.",
+            raw["year2_futures"],
         )),
-        ("slide_03.png", max(6.0, en_dur - 6.5), "phone", (
-            "Step 2 · Deterministic Verdict", "₹18.50L base maturity · 5.55% XIRR.",
-            "Three scenarios — Guaranteed floor 3.1%, Base 5.55%, Upside 6.2%. Zero LLM math: pure Python runs every calculation.",
+        ("slide_03.png", max(6.0, en_dur + 1.0), "phone", (
+            "Deterministic Verdict · EN",
+            "₹18.50L base maturity · 5.55% XIRR. Pure-Python math, zero LLM arithmetic.",
+            "LIC 914 (Year 10): Guaranteed floor 3.10%, base 5.55%, upside 6.22%. Playing Bulbul v4 English voice verdict.",
             raw["verdict_en"],
         )),
-        ("slide_04.png", 9.0, "phone", (
-            "Step 3 · Pure Hindi Verdict", "10 Indian languages. Zero mistranslation.",
-            "Curated native-script finance term tables + static Python-formatted templates. Now playing Bulbul v4-flash Hindi voice.",
+        ("slide_04.png", 4.0, "phone", (
+            "Verify Before Computing",
+            "Every field traced to its source and editable.",
+            "Document AI · Prism · 105B. Review amber highlights, inspect verbatim source quotes, and adjust bonus or surrender assumptions before the verdict.",
+            raw["verify"],
+        )),
+        ("slide_05.png", max(6.0, hi_dur + 1.0), "phone", (
+            "10 Indian Languages · HI",
+            "10 Indian languages, spoken by Bulbul v4.",
+            "Curated native-script finance term tables + static Python templates — zero mistranslation. Playing Bulbul v4 Hindi verdict.",
             raw["verdict_hi"],
         )),
-        ("slide_05.png", max(7.0, hi_dur - 13.0), "phone", (
-            "Step 4 · 3 Futures at Maturity", "Continue vs Paid-up vs Surrender.",
-            "Apples-to-apples terminal wealth including saved future premiums. Break-even today is 10.49% — don't surrender blindly for a 7% FD.",
-            raw["futures_hi"],
-        )),
-        ("slide_06.png", 4.0, "phone", (
-            "10 Indian Languages", "Tamil, Bengali, Malayalam, Telugu & more.",
-            "Native-script labels and Bulbul v4-flash voice across hi, bn, gu, kn, ml, mr, od, pa, ta, te — plus Saaras v4 Ask Aloud.",
-            raw["verdict_ta"],
-        )),
-        ("slide_07.png", 5.5, "desktop", (
+        ("slide_06.png", 5.0, "desktop", (
             "", "", "", raw["desktop_end"],
         )),
     ]
 
     concat_txt = OUT / "concat.txt"
     lines = []
+    slide_starts: list[float] = []
     total_dur = 0.0
     for idx, (fname, dur, kind, args) in enumerate(slides_spec, start=1):
         out_png = OUT / fname
@@ -377,19 +397,31 @@ def main() -> int:
             _compose_phone_slide(idx, len(slides_spec), kicker, title, body, p_png, out_png)
         else:
             _compose_desktop_end(args[3], out_png)
+        slide_starts.append(total_dur)
         lines.append(f"file '{out_png.resolve()}'")
         lines.append(f"duration {dur:.3f}")
+        print(f"SLIDE {idx:02d} ({fname}): start={total_dur:.2f}s dur={dur:.2f}s end={total_dur + dur:.2f}s")
         total_dur += dur
     lines.append(f"file '{(OUT / slides_spec[-1][0]).resolve()}'")
     concat_txt.write_text("\n".join(lines) + "\n")
 
-    # Build exact synchronized audio track:
-    # 0.0 -> 4.0s silence | 4.0 -> 4.0+en_dur EN Bulbul | gap 0.4s | HI Bulbul | pad silence to total_dur
-    hi_start_ms = int((4.0 + en_dur + 0.4) * 1000)
-    en_start_ms = 4000
+    # Build exact synchronized audio track matching new slide order:
+    # Slide 1 (0..4.0s) & Slide 2 (4.0..11.0s): silent
+    # Slide 3 (11.0..20.58s): EN Bulbul v4 (trimmed cleanly at sentence end)
+    # Slide 4 (20.58..24.58s): silent
+    # Slide 5 (24.58..40.28s): HI Bulbul v4 (trimmed cleanly at sentence end)
+    # Slide 6 (40.28..45.28s): silent
+    en_start_ms = int(round(slide_starts[2] * 1000))
+    hi_start_ms = int(round(slide_starts[4] * 1000))
+    en_fade_st = max(0.0, en_dur - 0.12)
+    hi_fade_st = max(0.0, hi_dur - 0.12)
     filter_complex = (
-        f"[1:a]aresample=44100,adelay={en_start_ms}|{en_start_ms}[aen];"
-        f"[2:a]aresample=44100,adelay={hi_start_ms}|{hi_start_ms}[ahi];"
+        f"[1:a]atrim=0:{en_dur:.3f},asetpts=PTS-STARTPTS,"
+        f"afade=t=out:st={en_fade_st:.3f}:d=0.12,aresample=44100,"
+        f"adelay={en_start_ms}|{en_start_ms}[aen];"
+        f"[2:a]atrim=0:{hi_dur:.3f},asetpts=PTS-STARTPTS,"
+        f"afade=t=out:st={hi_fade_st:.3f}:d=0.12,aresample=44100,"
+        f"adelay={hi_start_ms}|{hi_start_ms}[ahi];"
         f"[aen][ahi]amix=inputs=2:normalize=0,apad=whole_dur={total_dur:.3f}[aout]"
     )
 

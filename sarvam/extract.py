@@ -192,7 +192,6 @@ def _normalize_raw_payload(raw: Dict[str, Any], prism: PrismClassification, mark
     out: Dict[str, Any] = {}
 
     out["insurer"] = str(raw.get("insurer") or "LIC of India").strip()
-    out["plan_name"] = str(raw.get("plan_name") or "Unknown Life Insurance Plan").strip()
     out["plan_number"] = str(raw["plan_number"]).strip() if raw.get("plan_number") not in (None, "", "null") else None
     out["policy_number"] = str(raw["policy_number"]).strip() if raw.get("policy_number") not in (None, "", "null") else None
 
@@ -205,6 +204,21 @@ def _normalize_raw_payload(raw: Dict[str, Any], prism: PrismClassification, mark
     else:
         out["policy_type"] = prism.policy_type
         review.append("policy_type")
+
+    raw_plan_name = str(raw.get("plan_name") or "").strip()
+    lower_pn = raw_plan_name.lower()
+    echoed_hint = any(
+        tok in lower_pn
+        for tok in ("prism", "classification hint", "policy_type", "unsupported")
+    )
+    if not raw_plan_name or echoed_hint:
+        out["plan_name"] = (
+            "Uploaded document"
+            if out["policy_type"] == PolicyType.UNSUPPORTED
+            else "Unknown Life Insurance Plan"
+        )
+    else:
+        out["plan_name"] = raw_plan_name
 
     if isinstance(raw.get("participating"), bool):
         out["participating"] = raw["participating"]

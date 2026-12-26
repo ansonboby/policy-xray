@@ -33,11 +33,16 @@ def test_languages_include_all_10_indian_languages():
     assert {"en", "hi", "bn", "gu", "kn", "ml", "mr", "od", "pa", "ta", "te"} == codes
 
 
-def test_three_pre_cached_samples_load_instantly():
+def test_four_pre_cached_samples_load_instantly():
     listing = client.get("/api/samples")
     assert listing.status_code == 200
     ids = [s["id"] for s in listing.json()["samples"]]
-    assert ids == ["lic_endowment_914", "lic_money_back_920", "ulip_wealth_plan"]
+    assert ids == [
+        "lic_endowment_914_year2",
+        "lic_endowment_914",
+        "lic_money_back_920",
+        "ulip_wealth_plan",
+    ]
 
     for sid in ids:
         detail = client.get(f"/api/samples/{sid}")

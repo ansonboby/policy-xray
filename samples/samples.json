@@ -1,5 +1,49 @@
 [
   {
+    "id": "lic_endowment_914_year2",
+    "badge": "Endowment · Year 2",
+    "title": "LIC New Endowment (914) · Year 2",
+    "subtitle": "₹10L SA · 20/20 · ₹50k/yr · 2 paid · Switch wins",
+    "citation": "Illustrative sample. Bonus ₹45/₹1,000 SA/yr and surrender value ₹30,000 (~30% of ₹1L premiums paid) are editable; verify with LIC.",
+    "policy": {
+      "insurer": "LIC of India",
+      "plan_name": "LIC's New Endowment Plan (914)",
+      "plan_number": "914",
+      "policy_type": "endowment",
+      "participating": true,
+      "policy_number": "SAMPLE-914-EARLY",
+      "commencement_date": "2024-12-15",
+      "maturity_date": "2044-12-15",
+      "basic_sum_assured": 1000000.0,
+      "policy_term_years": 20,
+      "premium_paying_term_years": 20,
+      "premium_amount": 50000.0,
+      "premium_frequency": "annual",
+      "elapsed_years": 2.0,
+      "guaranteed_additions": 0.0,
+      "accrued_bonus": 90000.0,
+      "final_additional_bonus": 0.0,
+      "surrender_value": 30000.0,
+      "survival_payouts": [],
+      "source_snippets": {
+        "plan_name": "Plan Name: LIC's New Endowment Plan (914)",
+        "basic_sum_assured": "Basic Sum Assured: Rs. 10,00,000.00",
+        "policy_term_years": "Policy Term: 20 Years",
+        "premium_paying_term_years": "Premium Paying Term: 20 Years",
+        "premium_amount": "Installment Premium: Rs. 50,000.00 (base premium, excl. GST)",
+        "premium_frequency": "Mode / Frequency: Yearly (Annual)",
+        "elapsed_years": "Completed Policy Years: 2 Years (2 annual premiums paid)",
+        "accrued_bonus": "Vested Simple Rev. Bonus: Rs. 90,000.00 (estimate)",
+        "surrender_value": "Surrender Value (estimate): Rs. 30,000.00"
+      },
+      "needs_review": ["surrender_value", "accrued_bonus"],
+      "notes": [
+        "Illustrative early-year sample (zero API calls).",
+        "Shows a case where making the policy paid-up beats continuing at default assumptions; replace surrender value with the exact LIC figure for a real policy."
+      ]
+    }
+  },
+  {
     "id": "lic_endowment_914",
     "badge": "Endowment · Year 10",
     "title": "LIC New Endowment Plan (914)",

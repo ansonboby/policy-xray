@@ -1,11 +1,20 @@
 # Policy X-ray
 
-**See what your Indian life-insurance policy actually earns — in ~20 seconds and your own language.**
+**Should you keep paying this LIC policy?** Compare **Continue**, **Make Paid-up**, and **Surrender & Reinvest in an FD** at maturity — with XIRR, break-even rate, and every assumption shown, plus a voice verdict in 10 Indian languages.
 
-Built for the **Sarvam Year-End Hackathon 2026** (Track: **Save More Money**).
+Built for the **Sarvam Year-End Hackathon 2026 · Track: Save More Money**.
 
 - **Live demo:** https://policy-xray.vercel.app
 - **Demo video:** https://github.com/ansonboby/policy-xray/blob/main/docs/demo.mp4 ([script & shot list](docs/DEMO-SCRIPT.md), local preview: [`docs/demo.mp4`](docs/demo.mp4))
+
+## Judge walkthrough (60 seconds)
+
+1. Open [policy-xray.vercel.app](https://policy-xray.vercel.app).
+2. Click **Try a sample** to load the **Year-2 switch-wins policy** (`lic_endowment_914_year2`, `0` API calls): **Make Paid-up ₹20.09L (+₹1,08,948 vs Continue ₹19.00L), break-even 6.90%**.
+3. Read the winner callout directly above the summary, XIRR, 3-way maturity ledger, and assumptions footer.
+4. Open the **Year 10 Continue sample** (or [`?sample=lic_endowment_914&view=verdict`](https://policy-xray.vercel.app/?sample=lic_endowment_914&view=verdict)) to compare against a later-stage policy where continuing leads (**Continue ₹18.50L · Paid-up ₹16.39L · Surrender + FD ₹14.28L · break-even 10.5%**).
+5. Switch the language selector (e.g. Hindi or Tamil) and click **Play verdict** to hear the Bulbul v4-flash summary.
+6. Upload your own policy PDF or phone photo (runs synchronously in `bom1`, pre-cached samples instant, cold 4-page PDF ~50–75s depending on Document AI parse latency, **4 MB** browser upload guard).
 
 ---
 
@@ -19,17 +28,52 @@ Built for the **Sarvam Year-End Hackathon 2026** (Track: **Save More Money**).
 | :---: | :---: | :---: |
 | ![English Verdict](docs/screenshots/verdict-en-mobile.png) | ![Hindi Verdict](docs/screenshots/verdict-hi-mobile.png) | ![Tamil Verdict](docs/screenshots/verdict-ta-mobile.png) |
 
+| Year 2 — Switch Wins (`390×844`) |
+| :---: |
+| ![Year 2 Switch-Wins Verdict](docs/screenshots/verdict-year2-mobile.png) |
+
 ---
+
+## The problem
+
+Most Indian households pay LIC or traditional endowment premiums for years without knowing their real annualized return (XIRR) or whether stopping future premiums leaves them with more at maturity. For a 2-year-old LIC 914 policy, making it paid-up leaves ₹1,08,948 more at maturity than continuing — unless you can beat 6.9%/yr elsewhere.
+
+## Privacy
+
+Uploaded policy PDFs and photos are sent to Sarvam AI APIs solely for parsing and extraction. Parsed results are cached by SHA-256 hash under ephemeral `/tmp` on Vercel for the life of the serverless instance. There is no login, no database, and no analytics.
+
+## What's not included
+
+Tax effects, GST, riders, and policy loans are excluded. Paid-up future-bonus and FAB continuation toggles default **OFF** (conservative in favor of continuing). Surrender value and bonus rate are editable estimates — always verify exact figures with your insurer before acting.
+
+## Honest limits
+
+- Exported report card PNG is English-only; the on-screen verdict, spoken verdict and assumptions footer are localized in all 10 Indian languages.
+- Landing and verify screens are English-only; only verdict content localizes.
+- A cold upload of a multi-page real policy PDF can take ~50–75s (Sarvam Document AI parse latency); the 4 pre-cached samples are instant.
+- Follow-up Q&A answers are LLM-phrased from the computed figures; the verdict, rupee math and spoken verdict never use an LLM.
 
 ## Why Policy X-ray
 
-Every Indian household with a traditional LIC endowment / money-back policy or a ULIP suspects it earns 4–5%, yet nobody has the actual number. **Policy X-ray** takes a policy schedule PDF or phone photo, extracts fields with verbatim source links, lets you review & edit before computing, runs **deterministic pure-Python math (zero LLM arithmetic)**, and presents:
+Policy X-ray is a return calculator, not a clause highlighter: it does not summarise fine print — it computes the rupee outcome of keeping, making paid-up, or surrendering your policy. Every Indian household with a traditional LIC endowment / money-back policy or a ULIP suspects it earns 4–5%, yet nobody has the actual number. **Policy X-ray** takes a policy schedule PDF or phone photo, extracts fields with verbatim source links, lets you review & edit before computing, runs **deterministic pure-Python math (zero LLM arithmetic)**, and presents:
 
 1. **One unmistakable headline figure** on a dark-ink X-ray film band (base maturity + full-term XIRR).
 2. **Three bonus scenarios, never one:** Guaranteed floor, Base estimate (default ₹45/₹1,000 SA/yr, editable, cited), and Upside case.
 3. **3-way decision at maturity (apples-to-apples):** Continue vs Make Paid-up vs Surrender & Reinvest (including future value of saved premiums) + exact **break-even reinvestment rate**.
 4. **Honest year-0 illustrations:** Never says *"on your surrender value"* when `elapsed_years == 0` and `surrender_value` is null; shows full-term XIRR and prompts for LIC app surrender value.
 5. **10 Indian languages + voice:** Curated native-script finance term tables + static sentence templates (zero LLM/Mayura mistranslation of finance terms) + Bulbul v4-flash audio + Saaras v4 "Ask aloud" Q&A + downloadable PNG report card.
+
+## Who this is for
+
+- You already pay into an LIC endowment, money-back, or ULIP policy in its second year or later and want to know what it actually earns.
+- You are choosing between continuing, stopping premiums (paid-up), or surrendering and reinvesting yourself.
+- You want a plain-language second opinion on the policy document, in your language.
+
+### When not to use it
+
+- New policies or illustrations in year 0: only full-term XIRR is shown; there is no mid-term 3-way decision yet.
+- Term, pension/annuity, and health policies: no maturity or cash value to compare, so they are rejected with a clear message.
+- No policy document or app figures (completed years, surrender value): there is nothing to extract from.
 
 ---
 
@@ -72,7 +116,7 @@ Only products actually called in this repo are listed below (zero unverified che
 
 ```text
 Mobile-first PWA (390x844 & 1440x900, single index.html, no Node build)
-        │  Camera photo / PDF / 3 instant pre-warmed samples
+        │  Camera photo / PDF / 4 instant pre-warmed samples
         ▼
   SHA-256 Cache (cache/) ──hit──► ~1 ms (0 API calls)
         │ miss
@@ -108,22 +152,25 @@ cp .env.example .env   # paste your SARVAM_API_KEY (never committed)
 .venv/bin/uvicorn app.main:app --reload --port 8000
 ```
 
-Open `http://127.0.0.1:8000`. The **3 pre-cached samples**, **10-language curated labels**, and **pure-Python calculator** all work immediately **with zero API key**. Live uploads, voice verdicts, and Ask Aloud read `SARVAM_API_KEY` from env/`.env`.
+Open `http://127.0.0.1:8000`. The **4 pre-cached samples**, **10-language curated labels**, and **pure-Python calculator** all work immediately **with zero API key**. Live uploads, voice verdicts, and Ask Aloud read `SARVAM_API_KEY` from env/`.env`.
 
 ```bash
-# Run all 21 unit + API + native-script i18n tests (0 API calls)
+# Run all 25 unit + API + native-script i18n tests (0 API calls)
 .venv/bin/python -m pytest -v
 
 # Run CLI extraction pipeline on any policy PDF/image
 .venv/bin/python -m sarvam.pipeline path/to/policy.pdf
 ```
 
-### Deploy (Env-Var Secrets Only)
+### Deploy (Vercel Production, Env-Var Secrets Only)
 
-- **Render free tier:** Connect `ansonboby/policy-xray` as a Blueprint ([`render.yaml`](render.yaml)) and set `SARVAM_API_KEY` in the dashboard.
-- **Hugging Face Spaces (Docker):** Create a Docker Space from this repo ([`Dockerfile`](Dockerfile) auto-reads `$PORT`) and set `SARVAM_API_KEY` as a Space Secret.
-- **Security:** `.env`, `cache/`, `smoke_out/`, and `local_docs/` are all gitignored and excluded via [`.dockerignore`](.dockerignore). Local container verification confirmed **`NO .env IN IMAGE`**.
-- **Cold-start note:** On Render free tier, idle containers spin down and take ~20–40s on the first wake-up request; pre-warmed samples and 10-language term tables load instantly once awake.
+- **Live production (Vercel `bom1`, `maxDuration: 300`):** Deployed from [`vercel.json`](vercel.json) with `SARVAM_API_KEY` and `POLICY_XRAY_CACHE_DIR=/tmp/policy-xray-cache` set in Vercel environment variables:
+  ```bash
+  mise exec node@26.13.1 -- vercel deploy --prod --yes --scope baseplayer23893s-projects
+  ```
+- **Live upload behavior:** `POST /api/upload` runs **synchronously** inside the `bom1` function (preventing Vercel from throttling a background thread between poll requests) — **`4.45s` cold** (`4.93s` wall clock) on the sample LIC 914 PDF (`parse 2.50s`, `classify 0.16s`, `extract 1.79s`, `finance 0.0005s`). The browser preprocesses images (resize to ≤1800px JPEG q0.82, including HEIC decode fallback) and enforces a **4 MB** upload guard so requests stay under Vercel's 4.5 MB body cap; server-side `MAX_UPLOAD_BYTES` stays `15 MB` for self-hosted deployments.
+- **Alternative self-hosting configs:** [`Dockerfile`](Dockerfile) and [`render.yaml`](render.yaml) are also included if you want to run your own container.
+- **Security:** `.env`, `.env.local`, `.vercel/`, `cache/`, `smoke_out/`, and `local_docs/` are all gitignored and excluded via [`.vercelignore`](.vercelignore) / [`.dockerignore`](.dockerignore). Local container verification confirmed **`NO .env IN IMAGE`**.
 
 ---
 

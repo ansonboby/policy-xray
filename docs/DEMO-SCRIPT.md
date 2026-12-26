@@ -1,21 +1,21 @@
-# Policy X-ray — 60-Second Demo Video Script & Shot List
+# Policy X-ray — 44-Second Launch Film Script & Beat Sheet
 
-**Target duration:** 58–60 seconds (9:16 portrait or 16:9 screen capture with mobile 390×844 viewport framed)
-**Recording note:** Capture pre-warmed sample paths cleanly (instant UI), live upload (sped 2× with elapsed timer visible if >10s), and **real Bulbul v4-flash audio** recorded directly from browser output (Hindi & Tamil).
+**Actual rendered duration (`docs/demo.mp4`):** `44.00s` (`1920×1080`, `30 fps`, H.264 High@L4.0 `yuv420p` + AAC `48 kHz` stereo `160 kb/s`, `+faststart`, `3.36 MB` / `3,520,862` bytes)
+**Source:** Web-friendly 1080p30 transcode of the HyperFrames Launch Film (`4K60` master kept outside git).
+**Legacy builder:** `scripts/build_demo_video.py` is the legacy 45s slide builder and is **not** used to build `docs/demo.mp4`.
 
 ---
 
-## Shot List & Timing
+## HyperFrames Launch Film Beats (`44.0s`)
 
-| Time | Visual / Shot | On-Screen Action | Narration / Voiceover |
-|---|---|---|---|
-| **0:00–0:07** | Physical policy / printed LIC schedule on desk → phone camera snaps a photo | Tap **Take Photo** (`capture="environment"`) on 390×844 PWA | *"Everyone with a parent's LIC policy suspects it earns 4 to 5%. Nobody knows the real number."* |
-| **0:07–0:18** | Upload progress card ticking live (`parsing → classifying → extracting → ready`) | Show Document AI → Prism → 105B stage dots advancing | *"Policy X-ray scans the PDF or photo with Sarvam Document AI, classifies clauses with Prism, and extracts fields with Sarvam 105B."* |
-| **0:18–0:27** | Verify screen with amber `Review` highlights & verbatim source quotes | Adjust bonus slider `45 → 40 → 60`; enter surrender value `₹3.5L` | *"Every number links to its exact source line. Zero LLM math — pure Python runs every calculation."* |
-| **0:27–0:39** | Dark ink **X-ray Film Verdict Band** snaps into view (`₹18.50L · 5.55% XIRR`) | Scroll slightly to show Floor / Base / Upside + `Break-even 10.49%` + 3 Futures bars | *"Guaranteed floor 3.1%, base 5.55%, upside 6.2%. And in this sample, at year 10 with a ₹3.5L surrender value and ₹4L vested bonus, continuing earns 10.49% — so blindly surrendering for a 7% FD actually loses money."* |
-| **0:39–0:49** | Tap sticky language picker → switch `EN → हिन्दी (HI)` → tap **`▶ निर्णय सुनें`** | Switch to **`தமிழ் (TA)`** briefly to show pure native script (`உத்தரவாத குறைந்தபட்சம்`) | *[Let real Bulbul v4-flash Hindi verdict audio play ~8s — clean pure Devanagari script!]* |
-| **0:49–0:55** | Tap **Mic** in Ask Aloud → ask *"Should I make it paid-up?"* (or tap Report Card PNG) | Show Saaras v4 transcript → grounded 105B answer → Bulbul reply + Report Card PNG preview | *"Ask follow-up questions aloud in your language — answers quote only verified numbers."* |
-| **0:55–1:00** | Clean end card: Landing hero on desktop (`1440×900`) + GitHub URL + live URL | Hold 4 seconds | *"Policy X-ray. Six Sarvam APIs. Ten Indian languages. Built for Save More Money."* |
+1. **0s Hook:** `₹1,08,948` more by making a 2-year-old LIC 914 policy paid-up.
+2. **One policy / three futures:** Framing the apples-to-apples maturity decision (Continue vs Make Paid-up vs Surrender & Reinvest).
+3. **Upload → Extract → Verify:** Document AI → Sarvam Prism → Sarvam 105B → editable Verify screen with source quotes.
+4. **Year 2 sample (switch wins):** Continue `₹19.00L` vs Make Paid-up `₹20.09L` (`+₹1,08,948`, break-even `6.90%`).
+5. **Year 10 sample (Continue leads):** Continue `₹18.50L` vs Make Paid-up `₹16.39L` vs Surrender + FD `₹14.28L` (break-even `10.5%`, rounded from `10.49%`).
+6. **Multilingual + Voice:** Hindi and Tamil verdict screens paired with a real English Bulbul v4 verdict excerpt.
+7. **Landing page:** Live money-first landing experience (`policy-xray.vercel.app`).
+8. **End card & disclaimer:** Educational analysis only — not personalized financial or insurance advice.
 
 ---
 

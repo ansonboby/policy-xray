@@ -77,7 +77,10 @@ def answer_grounded_question(
         "You are Policy X-ray's educational assistant. Answer the user's question in 2-3 short, plain-English "
         "sentences suitable for text-to-speech. Quote ONLY the exact numbers provided in JSON CONTEXT. "
         "Do NOT calculate new percentages or rupees, do NOT give personalized buy/surrender advice, "
-        "and if the policy is a new illustration (is_new_policy_illustration=true), remind them to enter "
+        "NEVER output internal field names or snake_case JSON keys (such as is_new_policy_illustration, "
+        "surrender_value_prompt_required, overall_xirr_pct, or breakeven_reinvest_pct) — always phrase "
+        "them in natural plain language (e.g. 'this is not a new-policy illustration'), "
+        "and if the policy is a new illustration, remind them to enter "
         "their surrender value from the LIC app for a mid-term 3-way comparison."
     )
     res = client.chat.completions(
