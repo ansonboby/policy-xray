@@ -4,9 +4,17 @@
 
 Built for the **Sarvam Year-End Hackathon 2026 · Track: Save More Money**.
 
+[![Live demo](https://img.shields.io/badge/live-policy--xray.vercel.app-1B1C4B?style=flat-square)](https://policy-xray.vercel.app)
+[![44s launch film](https://img.shields.io/badge/demo-44s_launch_film-C8102E?style=flat-square)](docs/demo.mp4)
+[![Tests](https://img.shields.io/badge/tests-25_passing-0B3A2F?style=flat-square)](#local-setup--tests)
+[![Sarvam products](https://img.shields.io/badge/Sarvam-6_real_integrations-0B3A2F?style=flat-square)](#sarvam-ai-stack-6-real-repo-integrations)
+[![Languages](https://img.shields.io/badge/languages-10_Indian_%2B_English-8196F8?style=flat-square)](#supported-languages-10-indian-languages--english)
+
 - **Live demo:** https://policy-xray.vercel.app
 - **Instant 30-second sample:** [Year 2 — make it paid-up, +₹1,08,948](https://policy-xray.vercel.app/?sample=lic_endowment_914_year2&view=verdict)
-- **Demo video:** https://github.com/ansonboby/policy-xray/blob/main/docs/demo.mp4 ([script & shot list](docs/DEMO-SCRIPT.md), local preview: [`docs/demo.mp4`](docs/demo.mp4))
+- **Demo video (44s launch film, 1080p):** https://github.com/ansonboby/policy-xray/blob/main/docs/demo.mp4 ([script & shot list](docs/DEMO-SCRIPT.md), local preview: [`docs/demo.mp4`](docs/demo.mp4))
+
+[![▶ 44s Launch Film — Year 2 LIC 914: making it paid-up leaves ₹1,08,948 more at maturity](docs/screenshots/film-poster-year2.png)](docs/demo.mp4)
 
 ## Judge walkthrough (60 seconds)
 
@@ -15,7 +23,8 @@ Built for the **Sarvam Year-End Hackathon 2026 · Track: Save More Money**.
 3. Read the winner callout directly above the summary, XIRR, 3-way maturity ledger, and assumptions footer.
 4. Open the **Year 10 Continue sample** (or [`?sample=lic_endowment_914&view=verdict`](https://policy-xray.vercel.app/?sample=lic_endowment_914&view=verdict)) to compare against a later-stage policy where continuing leads (**Continue ₹18.50L · Paid-up ₹16.39L · Surrender + FD ₹14.28L · break-even 10.5%**).
 5. Switch the language selector (e.g. Hindi or Tamil) and click **Play verdict** to hear the Bulbul v4-flash summary.
-6. Upload your own policy PDF or phone photo (runs synchronously in `bom1`, pre-cached samples instant, cold 4-page PDF ~50–75s depending on Document AI parse latency, **4 MB** browser upload guard).
+6. Click **Report card** for a 1080×1350 PNG or **Questions for agent** for a printable sheet of exact figures to confirm with your LIC agent (surrender value, accrued bonus, FAB).
+7. Upload your own policy PDF or phone photo (runs synchronously in `bom1`, pre-cached samples instant, cold 4-page PDF ~50–75s depending on Document AI parse latency, **4 MB** browser upload guard).
 
 ---
 
@@ -51,7 +60,8 @@ Policy X-ray is a return calculator, not a clause highlighter: it does not summa
 2. **Three bonus scenarios, never one:** Guaranteed floor, Base estimate (default ₹45/₹1,000 SA/yr, editable, cited), and Upside case.
 3. **3-way decision at maturity (apples-to-apples):** Continue vs Make Paid-up vs Surrender & Reinvest (including future value of saved premiums) + exact **break-even reinvestment rate**.
 4. **Honest year-0 illustrations:** Never says *"on your surrender value"* when `elapsed_years == 0` and `surrender_value` is null; shows full-term XIRR and prompts for LIC app surrender value.
-5. **10 Indian languages + voice:** Curated native-script finance term tables + static sentence templates (zero LLM/Mayura mistranslation of finance terms) + Bulbul v4-flash audio + Saaras v4 "Ask aloud" Q&A + downloadable PNG report card.
+5. **10 Indian languages + voice:** Curated native-script finance term tables + static sentence templates (zero LLM/Mayura mistranslation of finance terms) + Bulbul v4-flash audio + Saaras v4 "Ask aloud" Q&A.
+6. **Two take-away artifacts:** a 1080×1350 PNG report card and a printable **Questions for agent** sheet (exact figures to confirm with your LIC agent before acting).
 
 ## Who this is for
 
