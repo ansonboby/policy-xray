@@ -5,6 +5,7 @@
 Built for the **Sarvam Year-End Hackathon 2026 · Track: Save More Money**.
 
 - **Live demo:** https://policy-xray.vercel.app
+- **Instant 30-second sample:** [Year 2 — make it paid-up, +₹1,08,948](https://policy-xray.vercel.app/?sample=lic_endowment_914_year2&view=verdict)
 - **Demo video:** https://github.com/ansonboby/policy-xray/blob/main/docs/demo.mp4 ([script & shot list](docs/DEMO-SCRIPT.md), local preview: [`docs/demo.mp4`](docs/demo.mp4))
 
 ## Judge walkthrough (60 seconds)
@@ -42,17 +43,6 @@ Most Indian households pay LIC or traditional endowment premiums for years witho
 
 Uploaded policy PDFs and photos are sent to Sarvam AI APIs solely for parsing and extraction. Parsed results are cached by SHA-256 hash under ephemeral `/tmp` on Vercel for the life of the serverless instance. There is no login, no database, and no analytics.
 
-## What's not included
-
-Tax effects, GST, riders, and policy loans are excluded. Paid-up future-bonus and FAB continuation toggles default **OFF** (conservative in favor of continuing). Surrender value and bonus rate are editable estimates — always verify exact figures with your insurer before acting.
-
-## Honest limits
-
-- Exported report card PNG is English-only; the on-screen verdict, spoken verdict and assumptions footer are localized in all 10 Indian languages.
-- Landing and verify screens are English-only; only verdict content localizes.
-- A cold upload of a multi-page real policy PDF can take ~50–75s (Sarvam Document AI parse latency); the 4 pre-cached samples are instant.
-- Follow-up Q&A answers are LLM-phrased from the computed figures; the verdict, rupee math and spoken verdict never use an LLM.
-
 ## Why Policy X-ray
 
 Policy X-ray is a return calculator, not a clause highlighter: it does not summarise fine print — it computes the rupee outcome of keeping, making paid-up, or surrendering your policy. Every Indian household with a traditional LIC endowment / money-back policy or a ULIP suspects it earns 4–5%, yet nobody has the actual number. **Policy X-ray** takes a policy schedule PDF or phone photo, extracts fields with verbatim source links, lets you review & edit before computing, runs **deterministic pure-Python math (zero LLM arithmetic)**, and presents:
@@ -74,6 +64,17 @@ Policy X-ray is a return calculator, not a clause highlighter: it does not summa
 - New policies or illustrations in year 0: only full-term XIRR is shown; there is no mid-term 3-way decision yet.
 - Term, pension/annuity, and health policies: no maturity or cash value to compare, so they are rejected with a clear message.
 - No policy document or app figures (completed years, surrender value): there is nothing to extract from.
+
+## What's not included
+
+Tax effects, GST, riders, and policy loans are excluded. Paid-up future-bonus and FAB continuation toggles default **OFF** (conservative in favor of continuing). Surrender value and bonus rate are editable estimates — always verify exact figures with your insurer before acting.
+
+## Honest limits
+
+- Exported report card PNG is English-only; the on-screen verdict, spoken verdict and assumptions footer are localized in all 10 Indian languages.
+- Landing and verify screens are English-only; only verdict content localizes.
+- A cold upload of a multi-page real policy PDF can take ~50–75s (Sarvam Document AI parse latency); the 4 pre-cached samples are instant.
+- Follow-up Q&A answers are LLM-phrased from the computed figures; the verdict, rupee math and spoken verdict never use an LLM.
 
 ---
 

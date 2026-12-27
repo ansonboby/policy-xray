@@ -9,13 +9,13 @@ Copy-paste ready fields for the **Sarvam Year-End Hackathon 2026** final Discord
 - **Registered Email:** `ansonboby@gmail.com`
 - **GitHub Repo URL:** `https://github.com/ansonboby/policy-xray`
 - **Live Demo URL:** `https://policy-xray.vercel.app`
-- **Demo Video URL:** `https://github.com/ansonboby/policy-xray/blob/main/docs/demo.mp4` _(local file: `docs/demo.mp4`)_
+- **Demo Video URL:** `https://github.com/ansonboby/policy-xray/blob/main/docs/demo.mp4` _(44s launch film; local file: `docs/demo.mp4`)_
 
 ## One-Liner
 
 > Should you keep paying this LIC policy? Upload the PDF or photo to compare Continue, Paid-up, and Surrender + FD at maturity with XIRR, break-even, and a voice verdict in 10 Indian languages. For a 2-year-old LIC 914 policy, making it paid-up leaves ₹1,08,948 more at maturity than continuing — unless you can beat 6.9%/yr elsewhere.
 
-## 120-Word Description
+## 118-Word Description
 
 Policy X-ray is not a fine-print reader: it is a return calculator for the life-insurance policy your family already pays for. Upload an LIC endowment, money-back, or ULIP PDF or photo; Document AI reads the tables, Sarvam Prism classifies the policy, and Sarvam 105B returns Pydantic-validated fields with source citations. You verify the numbers, then deterministic Python — zero LLM arithmetic — computes real XIRR, three bonus scenarios, and the maturity wealth of Continue vs Make Paid-up vs Surrender and reinvest, plus break-even and incremental XIRR. Bulbul v4-flash speaks the verdict and Saaras v4 answers follow-up questions in 10 Indian languages. On a 2-year-old LIC 914 policy, making it paid-up leaves ₹1,08,948 more at maturity than continuing.
 
