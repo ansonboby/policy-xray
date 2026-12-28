@@ -6,8 +6,8 @@ Built for the **Sarvam Year-End Hackathon 2026 · Track: Save More Money**.
 
 [![Live demo](https://img.shields.io/badge/live-policy--xray.vercel.app-1B1C4B?style=flat-square)](https://policy-xray.vercel.app)
 [![44s launch film](https://img.shields.io/badge/demo-44s_launch_film-C8102E?style=flat-square)](docs/demo.mp4)
-[![Tests](https://img.shields.io/badge/tests-25_passing-0B3A2F?style=flat-square)](#local-setup--tests)
-[![Sarvam products](https://img.shields.io/badge/Sarvam-6_real_integrations-0B3A2F?style=flat-square)](#sarvam-ai-stack-6-real-repo-integrations)
+[![Tests](https://img.shields.io/badge/tests-29_passing-0B3A2F?style=flat-square)](#local-setup--tests)
+[![Sarvam products](https://img.shields.io/badge/Sarvam-8_real_integrations-0B3A2F?style=flat-square)](#sarvam-ai-stack-8-real-repo-integrations)
 [![Languages](https://img.shields.io/badge/languages-10_Indian_%2B_English-8196F8?style=flat-square)](#supported-languages-10-indian-languages--english)
 
 - **Live demo:** https://policy-xray.vercel.app
@@ -60,7 +60,7 @@ Policy X-ray is a return calculator, not a clause highlighter: it does not summa
 2. **Three bonus scenarios, never one:** Guaranteed floor, Base estimate (default ₹45/₹1,000 SA/yr, editable, cited), and Upside case.
 3. **3-way decision at maturity (apples-to-apples):** Continue vs Make Paid-up vs Surrender & Reinvest (including future value of saved premiums) + exact **break-even reinvestment rate**.
 4. **Honest year-0 illustrations:** Never says *"on your surrender value"* when `elapsed_years == 0` and `surrender_value` is null; shows full-term XIRR and prompts for LIC app surrender value.
-5. **10 Indian languages + voice:** Curated native-script finance term tables + static sentence templates (zero LLM/Mayura mistranslation of finance terms) + Bulbul v4-flash audio + Saaras v4 "Ask aloud" Q&A.
+5. **10 Indian languages + voice:** Curated native-script finance term tables + static sentence templates (zero LLM/Mayura mistranslation of finance terms) + Bulbul v4-flash audio + Dictate "Ask aloud" Q&A (Saaras v4 fallback, insurance-term vocabulary) with a Token Factory (`glm5.3-flash`) fallback if Sarvam 105B is unavailable.
 6. **Two take-away artifacts:** a 1080×1350 PNG report card and a printable **Questions for agent** sheet (exact figures to confirm with your LIC agent before acting).
 
 ## Who this is for
@@ -108,7 +108,7 @@ Every verdict label and verdict sentence uses **curated native-script terminolog
 
 ---
 
-## Sarvam AI Stack (6 Real Repo Integrations)
+## Sarvam AI Stack (8 Real Repo Integrations)
 
 Only products actually called in this repo are listed below (zero unverified checkboxes).
 
@@ -116,10 +116,12 @@ Only products actually called in this repo are listed below (zero unverified che
 |---|---|---|---|
 | **Document AI** | `doc_ai.parse` (async poll → ZIP markdown) | [`sarvam/parse.py:94`](sarvam/parse.py#L94) | Parses digital & photographed PDF/JPG/PNG policy schedules into text/HTML tables |
 | **Sarvam Prism** | `sarvam-prism` (`decisions.create`) | [`sarvam/extract.py:64`](sarvam/extract.py#L64) | Classifies policy type (`endowment` / `money_back` / `ulip` / `unsupported`), participating flag, GA, FAB, readability |
-| **Sarvam 105B** | `sarvam-105b` (JSON mode) & `sarvam-105b-conversations` | [`sarvam/extract.py:17`](sarvam/extract.py#L17), [`sarvam/qa.py:16`](sarvam/qa.py#L16) | Structures markdown into Pydantic `PolicySchema` + grounded "Ask aloud" answers |
+| **Sarvam 105B** | `sarvam-105b` (JSON mode) & `sarvam-105b-conversations` | [`sarvam/extract.py:17`](sarvam/extract.py#L17), [`sarvam/qa.py:160`](sarvam/qa.py#L160) | Structures markdown into Pydantic `PolicySchema` + grounded "Ask aloud" answers |
 | **Mayura** | `mayura:v1` (`text.translate`) | [`sarvam/i18n.py:300`](sarvam/i18n.py#L300) | Translates freeform "Ask aloud" Q&A responses across Indian languages (verdict terms/summaries use curated native templates) |
 | **Bulbul v4** | `bulbul:v4-flash` (`text_to_speech.convert`) | [`sarvam/voice.py:17`](sarvam/voice.py#L17) | Synthesizes ~20s spoken verdicts & Q&A replies across all 10 Indian languages (disk-cached) |
-| **Saaras v4** | `saaras:v4` (`mode="codemix"`) | [`sarvam/qa.py:15`](sarvam/qa.py#L15) | Transcribes spoken mic questions in code-mixed Indian languages |
+| **Saaras v4** | `saaras:v4` (`mode="codemix"`) | [`sarvam/qa.py:74`](sarvam/qa.py#L74) | Fallback transcription for spoken mic questions in code-mixed Indian languages |
+| **Dictate** | `client.dictate.transcribe` (`dictate-v1`, clean style, insurance-term vocabulary) | [`sarvam/qa.py:59`](sarvam/qa.py#L59) | Primary transcription for "Ask aloud": 30s voice questions → punctuated text, correctly spelling LIC terms (`surrender value`, `paid-up`, `FAB`, `XIRR`) |
+| **Token Factory** | `POST /v2/chat/completions`, model `glm5.3-flash` | [`sarvam/qa.py:83`](sarvam/qa.py#L83) | Open-weight fallback for grounded "Ask aloud" answers when Sarvam 105B is unavailable (same JSON context, same no-new-math prompt) |
 
 ---
 
@@ -148,7 +150,7 @@ Mobile-first PWA (390x844 & 1440x900, single index.html, no Node build)
         │
         ├──► Curated 10-Language Verdict Tables + Static Templates (0 API calls)
         ├──► Bulbul v4-flash Voice Verdict (10 Indian languages, disk-cached WAV)
-        ├──► Ask Aloud (Saaras v4 codemix → 105B grounded → Mayura → Bulbul reply)
+        ├──► Ask Aloud (Dictate → 105B grounded, Token Factory fallback → Mayura → Bulbul reply)
         └──► Offline 1080×1350 PNG Report Card · Print/PDF · Agent Questions Sheet
 ```
 
@@ -166,7 +168,7 @@ cp .env.example .env   # paste your SARVAM_API_KEY (never committed)
 Open `http://127.0.0.1:8000`. The **4 pre-cached samples**, **10-language curated labels**, and **pure-Python calculator** all work immediately **with zero API key**. Live uploads, voice verdicts, and Ask Aloud read `SARVAM_API_KEY` from env/`.env`.
 
 ```bash
-# Run all 25 unit + API + native-script i18n tests (0 API calls)
+# Run all 29 unit + API + native-script i18n tests (0 API calls)
 .venv/bin/python -m pytest -v
 
 # Run CLI extraction pipeline on any policy PDF/image

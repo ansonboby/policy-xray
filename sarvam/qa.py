@@ -1,11 +1,14 @@
-"""'Ask aloud' voice Q&A: Saaras v4 (codemix STT) -> 105B grounded answer -> Bulbul v4-flash reply."""
+"""'Ask aloud' voice Q&A: Dictate (Saaras fallback) -> 105B (Token Factory fallback) -> Bulbul v4-flash reply."""
 
 from __future__ import annotations
 
 import json
+import os
 from io import BytesIO
 from pathlib import Path
 from typing import Any, Tuple
+
+import httpx
 
 from finance.schema import PolicySchema, VerdictResult
 from sarvam.cache import DEFAULT_CACHE_DIR
@@ -14,6 +17,29 @@ from sarvam.voice import synthesize_audio
 
 STT_MODEL = "saaras:v4"
 QA_MODEL = "sarvam-105b-conversations"
+TOKEN_FACTORY_MODEL = "glm5.3-flash"
+TOKEN_FACTORY_URL = "https://api.sarvam.ai/v2/chat/completions"
+
+# Insurance terms the speaker may say in English even inside an Indian-language question.
+DICTATE_VOCABULARY = [
+    {"word": w}
+    for w in (
+        "LIC",
+        "policy",
+        "premium",
+        "sum assured",
+        "paid-up",
+        "surrender value",
+        "maturity",
+        "bonus",
+        "FAB",
+        "endowment",
+        "money-back",
+        "ULIP",
+        "XIRR",
+        "break-even",
+    )
+]
 
 
 def transcribe_question(
@@ -23,17 +49,56 @@ def transcribe_question(
     *,
     client: Any,
 ) -> str:
-    """Transcribe a spoken user question using Saaras v4 in codemix mode."""
+    """Transcribe a spoken question with Dictate (insurance vocabulary, clean text), falling back to Saaras v4."""
     cfg = get_language(lang_code)
+    language_code = cfg.bcp47 if cfg.code != "en" else "en-IN"
+
+    buf = BytesIO(audio_bytes)
+    buf.name = filename or "question.webm"
+    try:
+        res = client.dictate.transcribe(
+            file=buf,
+            language_code=language_code,
+            mode="codemix",
+            style={"preset": "clean"},
+            vocabulary=DICTATE_VOCABULARY,
+        )
+        text = (getattr(res, "text", "") or "").strip()
+        if text:
+            return text
+    except Exception:
+        pass  # Dictate is best-effort; Saaras v4 remains the fallback STT path.
+
     buf = BytesIO(audio_bytes)
     buf.name = filename or "question.webm"
     res = client.speech_to_text.transcribe(
         file=buf,
         model=STT_MODEL,
         mode="codemix",
-        language_code=cfg.bcp47 if cfg.code != "en" else "en-IN",
+        language_code=language_code,
     )
     return (getattr(res, "transcript", "") or "").strip()
+
+
+def _token_factory_answer(messages: list[dict[str, str]]) -> str:
+    """Fallback grounded answer via a Token Factory open-weight model (glm5.3-flash)."""
+    key = (os.environ.get("SARVAM_API_KEY") or "").strip()
+    if not key:
+        return ""
+    res = httpx.post(
+        TOKEN_FACTORY_URL,
+        headers={"api-subscription-key": key, "Content-Type": "application/json"},
+        json={
+            "model": TOKEN_FACTORY_MODEL,
+            "messages": messages,
+            "temperature": 0.2,
+            "max_tokens": 220,
+        },
+        timeout=30,
+    )
+    res.raise_for_status()
+    data = res.json()
+    return (((data.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
 
 
 def answer_grounded_question(
@@ -83,19 +148,27 @@ def answer_grounded_question(
         "and if the policy is a new illustration, remind them to enter "
         "their surrender value from the LIC app for a mid-term 3-way comparison."
     )
-    res = client.chat.completions(
-        model=QA_MODEL,
-        temperature=0.2,
-        max_tokens=220,
-        messages=[
-            {"role": "system", "content": system},
-            {
-                "role": "user",
-                "content": f"JSON CONTEXT:\n{json.dumps(context, ensure_ascii=False)}\n\nQUESTION: {question}",
-            },
-        ],
-    )
-    answer_en = (res.choices[0].message.content or "").strip() or verdict.plain_summary
+    messages = [
+        {"role": "system", "content": system},
+        {
+            "role": "user",
+            "content": f"JSON CONTEXT:\n{json.dumps(context, ensure_ascii=False)}\n\nQUESTION: {question}",
+        },
+    ]
+    try:
+        res = client.chat.completions(
+            model=QA_MODEL,
+            temperature=0.2,
+            max_tokens=220,
+            messages=messages,
+        )
+        answer_en = (res.choices[0].message.content or "").strip() or verdict.plain_summary
+    except Exception:
+        # Sarvam 105B unavailable: fall back to a Token Factory open-weight model (glm5.3-flash).
+        try:
+            answer_en = _token_factory_answer(messages) or verdict.plain_summary
+        except Exception:
+            answer_en = verdict.plain_summary
     answer_display = (
         translate_text(answer_en, cfg.code, client=client, cache_dir=cache_dir)
         if cfg.code != "en"
