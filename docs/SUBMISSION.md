@@ -22,11 +22,11 @@ Copy-paste ready fields for the **Sarvam Year-End Hackathon 2026** final Discord
 
 > Should you keep paying this LIC policy? Upload the PDF or photo to compare Continue, Paid-up, and Surrender + FD at maturity with XIRR, break-even, and a voice verdict in 10 Indian languages. For a 2-year-old LIC 914 policy, making it paid-up leaves ₹1,08,948 more at maturity than continuing — unless you can beat 6.9%/yr elsewhere.
 
-## 117-Word Description
+## Description
 
-Policy X-ray is not a fine-print reader: it is a return calculator for the life-insurance policy your family already pays for. Upload an LIC endowment, money-back, or ULIP PDF or photo; Document AI reads the tables, Sarvam Prism classifies the policy, and Sarvam 105B returns Pydantic-validated fields with source citations. You verify the numbers, then deterministic Python — zero LLM arithmetic — computes real XIRR, three bonus scenarios, and the maturity wealth of Continue vs Make Paid-up vs Surrender and reinvest, plus break-even and incremental XIRR. Bulbul v4-flash speaks the verdict and Saaras v4 answers follow-up questions in 10 Indian languages. On a 2-year-old LIC 914 policy, making it paid-up leaves ₹1,08,948 more at maturity than continuing.
+Policy X-ray is not a fine-print reader: it is a return calculator for the life-insurance policy your family already pays for. Upload an LIC endowment, money-back, or ULIP PDF or photo; Document AI reads the tables, Sarvam Prism classifies the policy, and Sarvam 105B returns Pydantic-validated fields with source citations. You verify the numbers, then deterministic Python — zero LLM arithmetic — computes real XIRR, three bonus scenarios, and maturity wealth of Continue vs Make Paid-up vs Surrender and reinvest, plus break-even and incremental XIRR. Bulbul v4-flash speaks the verdict in 10 Indian languages; Dictate hears spoken follow-ups (Saaras v4 fallback), and Token Factory's glm5.3-flash backs up 105B answers. On a 2-year-old LIC 914 policy, making it paid-up leaves ₹1,08,948 more at maturity than continuing.
 
-*(Word count: 117 words)*
+*(Word count: 125 words)*
 
 ## Judge Walkthrough (60 Seconds)
 
