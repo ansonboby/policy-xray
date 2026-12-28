@@ -35,16 +35,19 @@ Policy X-ray is not a fine-print reader: it is a return calculator for the life-
 - Read the winner callout directly above the summary and open the Year 10 Continue sample (`?sample=lic_endowment_914&view=verdict`) to contrast a later-stage policy (**Continue ₹18.50L · Paid-up ₹16.39L · Surrender + FD ₹14.28L · break-even 10.5%**).
 - Switch to Hindi or Tamil and click **Play verdict** (Bulbul v4-flash), or upload your own PDF/photo (runs synchronously in `bom1`, pre-cached samples instant, cold 4-page PDF ~50–75s depending on Document AI parse latency, 4 MB browser guard).
 
-## Sarvam Products Actually Integrated (6 — only real repo calls)
+## Sarvam Products Actually Integrated (9 — only real repo calls)
 
 1. **Document AI** (`doc_ai.parse`, async poll → ZIP markdown) — `sarvam/parse.py:94`
 2. **Sarvam Prism** (`sarvam-prism` / `decisions.create`) — `sarvam/extract.py:64`
-3. **Sarvam 105B** (`sarvam-105b` JSON mode & `sarvam-105b-conversations`) — `sarvam/extract.py:17`, `sarvam/qa.py:16`
+3. **Sarvam 105B** (`sarvam-105b` JSON mode & `sarvam-105b-conversations`) — `sarvam/extract.py:17`, `sarvam/qa.py:160`
 4. **Mayura** (`mayura:v1` / `text.translate`) — `sarvam/i18n.py:300`
 5. **Bulbul v4** (`bulbul:v4-flash` / `text_to_speech.convert`) — `sarvam/voice.py:17`
-6. **Saaras v4** (`saaras:v4` / `mode="codemix"`) — `sarvam/qa.py:15`
+6. **Saaras v4** (`saaras:v4` / `mode="codemix"`) — `sarvam/qa.py:74`
+7. **Dictate** (`client.dictate.transcribe`, clean style + insurance-term vocabulary) — `sarvam/qa.py:59`
+8. **Token Factory** (`POST /v2/chat/completions`, `glm5.3-flash` fallback) — `sarvam/qa.py:83`
+9. **Content Studio** (`client.dubbing.create` / `upload` / `start`, Hindi video dub) — `scripts/dub_demo.py:22`
 
-*(Token Factory is NOT ticked — intentionally skipped to keep only verified integrations.)*
+*(Voice Agents and Cowork are NOT ticked — intentionally skipped to keep only verified integrations.)*
 
 ## Supported Indian Languages (10 + English)
 
