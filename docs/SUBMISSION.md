@@ -11,6 +11,13 @@ Copy-paste ready fields for the **Sarvam Year-End Hackathon 2026** final Discord
 - **Live Demo URL:** `https://policy-xray.vercel.app`
 - **Demo Video URL:** `https://github.com/ansonboby/policy-xray/blob/main/docs/demo.mp4` _(44s launch film; local file: `docs/demo.mp4`)_
 
+## Team & Contact
+
+- **Team:** Policy X-ray (solo)
+- **Builder:** Anson Boby
+- **Registered email:** ansonboby@gmail.com
+- **Discord:** baseplayer23
+
 ## One-Liner
 
 > Should you keep paying this LIC policy? Upload the PDF or photo to compare Continue, Paid-up, and Surrender + FD at maturity with XIRR, break-even, and a voice verdict in 10 Indian languages. For a 2-year-old LIC 914 policy, making it paid-up leaves ₹1,08,948 more at maturity than continuing — unless you can beat 6.9%/yr elsewhere.
