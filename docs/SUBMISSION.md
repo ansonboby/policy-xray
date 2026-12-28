@@ -10,6 +10,7 @@ Copy-paste ready fields for the **Sarvam Year-End Hackathon 2026** final Discord
 - **GitHub Repo URL:** `https://github.com/ansonboby/policy-xray`
 - **Live Demo URL:** `https://policy-xray.vercel.app`
 - **Demo Video URL:** `https://github.com/ansonboby/policy-xray/blob/main/docs/demo.mp4` _(44s launch film; local file: `docs/demo.mp4`)_
+- **Hindi Dub (Content Studio):** `https://github.com/ansonboby/policy-xray/blob/main/docs/demo-hi.mp4`
 
 ## Team & Contact
 

@@ -7,12 +7,13 @@ Built for the **Sarvam Year-End Hackathon 2026 · Track: Save More Money**.
 [![Live demo](https://img.shields.io/badge/live-policy--xray.vercel.app-1B1C4B?style=flat-square)](https://policy-xray.vercel.app)
 [![44s launch film](https://img.shields.io/badge/demo-44s_launch_film-C8102E?style=flat-square)](docs/demo.mp4)
 [![Tests](https://img.shields.io/badge/tests-29_passing-0B3A2F?style=flat-square)](#local-setup--tests)
-[![Sarvam products](https://img.shields.io/badge/Sarvam-8_real_integrations-0B3A2F?style=flat-square)](#sarvam-ai-stack-8-real-repo-integrations)
+[![Sarvam products](https://img.shields.io/badge/Sarvam-9_real_integrations-0B3A2F?style=flat-square)](#sarvam-ai-stack-9-real-repo-integrations)
 [![Languages](https://img.shields.io/badge/languages-10_Indian_%2B_English-8196F8?style=flat-square)](#supported-languages-10-indian-languages--english)
 
 - **Live demo:** https://policy-xray.vercel.app
 - **Instant 30-second sample:** [Year 2 — make it paid-up, +₹1,08,948](https://policy-xray.vercel.app/?sample=lic_endowment_914_year2&view=verdict)
 - **Demo video (44s launch film, 1080p):** https://github.com/ansonboby/policy-xray/blob/main/docs/demo.mp4 ([script & shot list](docs/DEMO-SCRIPT.md), local preview: [`docs/demo.mp4`](docs/demo.mp4))
+- **Hindi dub (Content Studio):** [`docs/demo-hi.mp4`](docs/demo-hi.mp4)
 
 [![▶ 44s Launch Film — Year 2 LIC 914: making it paid-up leaves ₹1,08,948 more at maturity](docs/screenshots/film-poster-year2.png)](docs/demo.mp4)
 
@@ -108,7 +109,7 @@ Every verdict label and verdict sentence uses **curated native-script terminolog
 
 ---
 
-## Sarvam AI Stack (8 Real Repo Integrations)
+## Sarvam AI Stack (9 Real Repo Integrations)
 
 Only products actually called in this repo are listed below (zero unverified checkboxes).
 
@@ -122,6 +123,7 @@ Only products actually called in this repo are listed below (zero unverified che
 | **Saaras v4** | `saaras:v4` (`mode="codemix"`) | [`sarvam/qa.py:74`](sarvam/qa.py#L74) | Fallback transcription for spoken mic questions in code-mixed Indian languages |
 | **Dictate** | `client.dictate.transcribe` (`dictate-v1`, clean style, insurance-term vocabulary) | [`sarvam/qa.py:59`](sarvam/qa.py#L59) | Primary transcription for "Ask aloud": 30s voice questions → punctuated text, correctly spelling LIC terms (`surrender value`, `paid-up`, `FAB`, `XIRR`) |
 | **Token Factory** | `POST /v2/chat/completions`, model `glm5.3-flash` | [`sarvam/qa.py:83`](sarvam/qa.py#L83) | Open-weight fallback for grounded "Ask aloud" answers when Sarvam 105B is unavailable (same JSON context, same no-new-math prompt) |
+| **Content Studio** | `client.dubbing.create` / `upload` / `start` (`video` export, `hi-IN`) | [`scripts/dub_demo.py:22`](scripts/dub_demo.py#L22) | Dubs the 44s launch film into Hindi (`docs/demo-hi.mp4`) using the Content Studio dubbing pipeline |
 
 ---
 
