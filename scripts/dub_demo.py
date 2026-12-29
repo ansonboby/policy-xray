@@ -1,4 +1,4 @@
-"""Dub docs/demo.mp4 into Hindi with Sarvam Content Studio (dubbing) API -> docs/demo-hi.mp4."""
+"""Dub docs/trailer-44s.mp4 into Hindi with Sarvam Content Studio (dubbing) API -> docs/demo-hi.mp4."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ def main() -> None:
     )
     job_id = created.data.job_id
     JOB_ID_FILE.write_text(job_id, encoding="utf-8")
-    client.dubbing.upload(created.data.upload_url, "docs/demo.mp4", content_type="video/mp4")
+    client.dubbing.upload(created.data.upload_url, "docs/trailer-44s.mp4", content_type="video/mp4")
     client.dubbing.start(job_id)
     print("dub job", job_id, "started")
 

@@ -1,8 +1,10 @@
-# Policy X-ray — 44-Second Launch Film Script & Beat Sheet
+# Policy X-ray — 44-Second Launch Film Beat Sheet (now `docs/trailer-44s.mp4`)
 
-**Actual rendered duration (`docs/demo.mp4`):** `44.00s` (`1920×1080`, `30 fps`, H.264 High@L4.0 `yuv420p` + AAC `48 kHz` stereo `160 kb/s`, `+faststart`, `3.36 MB` / `3,520,862` bytes)
+**Submitted 2-min judge demo (`docs/demo.mp4`):** `120.00s` (`1920×1080`, `30 fps`, H.264 `yuv420p` + AAC `48 kHz` stereo, `+faststart`, `19 MB`, rendered with HyperFrames CLI 0.9.46; project lives outside git at `~/Videos/policy-xray-hyperframes-2min`). It reuses the Year 2, Year 10, Hindi and 9-product beats below with the live screenshots and Bulbul English/Hindi/Tamil verdict audio, plus a landing-page scroll.
+
+**44s launch trailer (`docs/trailer-44s.mp4`):** `44.00s` (`1920×1080`, `30 fps`, H.264 High@L4.0 `yuv420p` + AAC `48 kHz` stereo `160 kb/s`, `+faststart`, `3.36 MB`). **Hindi dub (`docs/demo-hi.mp4`)** is the Content Studio dub of this trailer.
 **Source:** Web-friendly 1080p30 transcode of the HyperFrames Launch Film (`4K60` master kept outside git).
-**Legacy builder:** `scripts/build_demo_video.py` is the legacy 45s slide builder and is **not** used to build `docs/demo.mp4`.
+**Legacy builder:** `scripts/build_demo_video.py` is the legacy 45s slide builder and is **not** used to build `docs/trailer-44s.mp4` or `docs/demo.mp4`.
 
 ---
 

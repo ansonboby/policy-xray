@@ -1,4 +1,4 @@
-"""Auto-render docs/demo.mp4 (~45s, 1280x720 H.264+AAC, <8 MB) from the real local app.
+"""Auto-render docs/trailer-44s.mp4 (~45s, 1280x720 H.264+AAC, <8 MB) from the real local app.
 
 Captures live 390x844 views via headless Chromium CDP + cached Bulbul v4-flash
 English & Hindi WAV audio (trimmed at clean sentence boundaries), adds readable
@@ -24,7 +24,7 @@ import websockets
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = Path("smoke_out/demo_build")
-FINAL_MP4 = Path("docs/demo.mp4")
+FINAL_MP4 = Path("docs/trailer-44s.mp4")
 PORT = 8779
 CDP_PORT = 9229
 BASE_URL = f"http://127.0.0.1:{PORT}"
