@@ -1073,7 +1073,7 @@
             <span id="lbl_agent_button">Questions for agent</span>
           </button>
         </div>
-        <button id="printPdfBtn" class="btn btn-ghost" style="margin-top:6px;" type="button">Print or save PDF</button>
+        <button id="printPdfBtn" class="btn btn-ghost" style="margin-top:6px;" type="button"><span id="lbl_print_button">Print or save PDF</span></button>
         <div id="agentSheet" class="agent-sheet hidden">
           <h3>LIC</h3>
           <ol id="agentQuestionsList"></ol>
@@ -1900,9 +1900,13 @@
       showScreen('unsupported');
     }
 
+    function L(key, fallback) {
+      return state.labels[key] || fallback;
+    }
+
     async function fetchVoice(policy, assumptions, audioEl, statusEl, transcriptEl, btnEl) {
       btnEl.disabled = true;
-      statusEl.textContent = 'Generating voice verdict...';
+      statusEl.textContent = L('voice_generating', 'Generating voice verdict...');
       try {
         const res = await fetch('/api/voice', {
           method: 'POST',
@@ -1911,7 +1915,7 @@
         });
         if (!res.ok) {
           const err = await res.json().catch(() => ({}));
-          throw new Error(err.detail || 'Voice synthesis failed.');
+          throw new Error(err.detail || L('voice_synthesis_failed', 'Voice synthesis failed.'));
         }
         const blob = await res.blob();
         audioEl.src = URL.createObjectURL(blob);
@@ -1926,9 +1930,11 @@
           }
         }
         const hit = res.headers.get('X-Cache-Hit') === 'true';
-        statusEl.textContent = hit ? 'Played from audio cache.' : 'Synthesized with Bulbul v4-flash.';
+        statusEl.textContent = hit
+          ? L('voice_cache', 'Played from audio cache.')
+          : L('voice_synth', 'Synthesized with Bulbul v4-flash.');
       } catch (err) {
-        statusEl.textContent = err.message || 'Voice unavailable right now.';
+        statusEl.textContent = err.message || L('voice_unavailable', 'Voice unavailable right now.');
       } finally {
         btnEl.disabled = false;
       }
@@ -1938,7 +1944,9 @@
       const status = $('askStatus');
       const box = $('askAnswerBox');
       const audio = $('askAudio');
-      status.textContent = audioBlob ? 'Transcribing speech...' : 'Checking verified policy numbers...';
+      status.textContent = audioBlob
+        ? L('ask_transcribing', 'Transcribing speech...')
+        : L('ask_checking', 'Checking verified policy numbers...');
       box.classList.add('hidden');
       audio.classList.add('hidden');
 
@@ -1956,20 +1964,20 @@
       try {
         const res = await fetch('/api/ask', { method: 'POST', body: fd });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || 'Could not answer question.');
+        if (!res.ok) throw new Error(data.detail || L('ask_could_not_answer', 'Could not answer question.'));
         box.textContent = '';
         const youDiv = document.createElement('div');
         const youStrong = document.createElement('strong');
-        youStrong.textContent = 'You: ';
+        youStrong.textContent = L('ask_you', 'You:') + ' ';
         youDiv.append(youStrong, document.createTextNode(data.transcript || ''));
         const ansDiv = document.createElement('div');
         ansDiv.style.marginTop = '6px';
         const ansStrong = document.createElement('strong');
-        ansStrong.textContent = 'Answer: ';
+        ansStrong.textContent = L('ask_answer', 'Answer:') + ' ';
         ansDiv.append(ansStrong, document.createTextNode(data.answer || ''));
         box.append(youDiv, ansDiv);
         box.classList.remove('hidden');
-        status.textContent = 'Grounded in verified policy figures.';
+        status.textContent = L('ask_grounded', 'Grounded in verified policy figures.');
         if (data.audio_wav_b64) {
           const bin = Uint8Array.from(atob(data.audio_wav_b64), (c) => c.charCodeAt(0));
           audio.src = URL.createObjectURL(new Blob([bin], { type: 'audio/wav' }));
@@ -1977,7 +1985,7 @@
           audio.play().catch(() => {});
         }
       } catch (err) {
-        status.textContent = err.message || 'Ask aloud unavailable.';
+        status.textContent = err.message || L('ask_unavailable', 'Ask aloud unavailable.');
       }
     }
 
@@ -1989,7 +1997,7 @@
         return;
       }
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        $('askStatus').textContent = 'Mic unavailable in this browser — type your question instead.';
+        $('askStatus').textContent = L('ask_mic_unavailable', 'Mic unavailable in this browser — type your question instead.');
         return;
       }
       try {
@@ -2004,9 +2012,9 @@
         mr.start();
         state.recorder = mr;
         btn.classList.add('recording');
-        $('askStatus').textContent = 'Listening. Tap mic again to send.';
+        $('askStatus').textContent = L('ask_listening', 'Listening. Tap mic again to send.');
       } catch (err) {
-        $('askStatus').textContent = 'Mic permission denied — type your question instead.';
+        $('askStatus').textContent = L('ask_mic_denied', 'Mic permission denied — type your question instead.');
       }
     }
 
