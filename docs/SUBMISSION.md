@@ -19,6 +19,23 @@ Copy-paste ready fields for the **Sarvam Year-End Hackathon 2026** final Discord
 - **Registered email:** ansonboby@gmail.com
 - **Discord:** baseplayer23
 
+## Problem Statement (copy-paste)
+
+> Crores of Indian families keep paying LIC endowment and money-back policies for 15–20 years without knowing the real return, or whether making the policy paid-up or surrendering it and investing in an FD would leave more money at maturity. Agents rarely show the XIRR comparison, and general-purpose chatbots cannot be trusted with the arithmetic.
+
+## Why Policy X-ray wins (judge rubric)
+
+- **Does it work?** Live at `https://policy-xray.vercel.app`; one-click pre-cached samples plus real PDF/photo upload running in Mumbai (`bom1`).
+- **Sarvam depth:** 9 real integrations, each doing a distinct job — Document AI parses, Prism classifies, 105B extracts with citations and answers questions, Dictate/Saaras hear follow-ups, Token Factory is the LLM fallback, Mayura translates freeform Q&A, Bulbul speaks the verdict, Content Studio dubs the Hindi demo.
+- **Usefulness:** Answers a real money decision for an existing policy: Continue vs Make Paid-up vs Surrender + FD at maturity, with XIRR, break-even rate, and the rupee difference.
+- **Originality:** Not another budgeting/UPI/card-spend tracker — the only entry focused on the surrender-vs-paid-up math of an existing LIC policy, with zero LLM arithmetic.
+- **Polish:** Clear README and 60-second judge walkthrough, 44s demo film + Hindi dub, source citations, editable assumptions, honest limits and disclaimer, 10 Indian languages + English with native-script finance terms.
+
+## Deadline reminder
+
+- Leaderboard update and social-post forms close at **Dec 30, 2026, 12:00 AM IST** (the midnight between Dec 29 and Dec 30).
+- The final submission form is shared on **Discord** before Dec 30. Submit it as soon as it appears; do not wait for the last hour.
+
 ## One-Liner
 
 > Should you keep paying this LIC policy? Upload the PDF or photo to compare Continue, Paid-up, and Surrender + FD at maturity with XIRR, break-even, and a voice verdict in 10 Indian languages. For a 2-year-old LIC 914 policy, making it paid-up leaves ₹1,08,948 more at maturity than continuing — unless you can beat 6.9%/yr elsewhere.
