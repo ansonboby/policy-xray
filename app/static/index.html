@@ -468,6 +468,15 @@
       white-space: nowrap;
     }
 
+    .stack-section { margin-top: 32px; }
+    .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 24px; }
+    .stack-item { display: flex; flex-direction: column; gap: 2px; padding: 11px 0; border-bottom: 1px solid var(--rule); }
+    .stack-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .stack-role { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+    @media (max-width: 720px) {
+      .stack-grid { grid-template-columns: 1fr 1fr; gap: 0 16px; }
+    }
+
     /* Notices — full hairline border, zero one-sided stripe bars */
     .notice {
       border: 1px solid var(--ochre-rule);
@@ -829,6 +838,22 @@
         <div class="ledger-title">Pre-cached sample policies (zero API calls)</div>
         <div id="sampleList"></div>
       </div>
+
+      <section class="stack-section" aria-labelledby="stackTitle">
+        <div class="ledger-title" id="stackTitle">9 Sarvam AI products, one job each</div>
+        <div class="stack-grid">
+          <div class="stack-item"><span class="stack-name">Document AI</span><span class="stack-role">Parses the policy PDF or phone photo</span></div>
+          <div class="stack-item"><span class="stack-name">Sarvam Prism</span><span class="stack-role">Classifies policy type and clauses</span></div>
+          <div class="stack-item"><span class="stack-name">Sarvam 105B</span><span class="stack-role">Extracts fields with citations, answers questions</span></div>
+          <div class="stack-item"><span class="stack-name">Token Factory</span><span class="stack-role">Backup LLM for grounded answers</span></div>
+          <div class="stack-item"><span class="stack-name">Dictate</span><span class="stack-role">Transcribes voice questions with LIC vocabulary</span></div>
+          <div class="stack-item"><span class="stack-name">Saaras</span><span class="stack-role">Fallback speech recognition</span></div>
+          <div class="stack-item"><span class="stack-name">Mayura</span><span class="stack-role">Translates freeform answers into Indian languages</span></div>
+          <div class="stack-item"><span class="stack-name">Bulbul</span><span class="stack-role">Speaks the verdict aloud in 10 Indian languages</span></div>
+          <div class="stack-item"><span class="stack-name">Content Studio</span><span class="stack-role">Dubs the 44s demo into Hindi</span></div>
+        </div>
+        <p class="meta-note" style="margin:10px 0 0;">Every rupee figure is computed in pure Python. No LLM does arithmetic.</p>
+      </section>
 
       <p class="disclaimer">Educational analysis only — not personalized financial or insurance advice.</p>
     </section>
