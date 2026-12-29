@@ -1,8 +1,8 @@
 # Policy X-ray
 
-**Should you keep paying this LIC policy?** Compare **Continue**, **Make Paid-up**, and **Surrender & Reinvest in an FD** at maturity — with XIRR, break-even rate, and every assumption shown, plus a voice verdict in 10 Indian languages.
+**Should you keep paying this LIC policy?** Compare **Continue**, **Make Paid-up**, and **Surrender & Reinvest in an FD** at maturity — with real XIRR, break-even rate, and every assumption shown, plus a voice verdict in 10 Indian languages.
 
-Built for the **Sarvam Year-End Hackathon 2026 · Track: Save More Money**.
+**Built for the Sarvam Year-End Hackathon 2026 · Track: Save More Money (Resolution 03).** For a 2-year-old LIC 914 policy, making it paid-up stops **₹9,00,000** in future premiums and still leaves **₹1,08,948 more at maturity** than continuing — unless you can beat 6.90%/yr elsewhere.
 
 [![Live demo](https://img.shields.io/badge/live-policy--xray.vercel.app-1B1C4B?style=flat-square)](https://policy-xray.vercel.app)
 [![44s launch film](https://img.shields.io/badge/demo-44s_launch_film-C8102E?style=flat-square)](docs/demo.mp4)
@@ -17,10 +17,19 @@ Built for the **Sarvam Year-End Hackathon 2026 · Track: Save More Money**.
 
 [![▶ 44s Launch Film — Year 2 LIC 914: making it paid-up leaves ₹1,08,948 more at maturity](docs/screenshots/film-poster-year2.png)](docs/demo.mp4)
 
+## Proof at a glance
+
+- **9 Sarvam products**, each wired to a real job (no checkbox integrations)
+- **Zero LLM arithmetic** — pure Python computes XIRR, break-even, and the 3-way maturity ledger
+- **10 Indian languages + English** — native-script finance labels, Bulbul verdict audio, Dictate/Saaras voice questions, Mayura translations
+- **4 instant pre-cached samples** (no login, no API key); own policy upload runs Document AI → Prism → 105B with source citations
+- **29 pytest tests** passing, including XIRR and API contract checks
+- **Honest limits** — bonus/surrender/FAB are editable estimates; no tax/GST/riders; term and health plans unsupported
+
 ## Judge walkthrough (60 seconds)
 
 1. Open [policy-xray.vercel.app](https://policy-xray.vercel.app).
-2. Click **Try a sample** to load the **Year-2 switch-wins policy** (`lic_endowment_914_year2`, `0` API calls): **Make Paid-up ₹20.09L (+₹1,08,948 vs Continue ₹19.00L), break-even 6.90%**.
+2. Click **Try a sample** to load the **Year-2 switch-wins policy** (`lic_endowment_914_year2`, `0` API calls): making it paid-up stops **₹9,00,000** of future premiums and leaves **₹1,08,948 more at maturity** (Paid-up ₹20.09L vs Continue ₹19.00L, break-even 6.90%).
 3. Read the winner callout directly above the summary, XIRR, 3-way maturity ledger, and assumptions footer.
 4. Open the **Year 10 Continue sample** (or [`?sample=lic_endowment_914&view=verdict`](https://policy-xray.vercel.app/?sample=lic_endowment_914&view=verdict)) to compare against a later-stage policy where continuing leads (**Continue ₹18.50L · Paid-up ₹16.39L · Surrender + FD ₹14.28L · break-even 10.5%**).
 5. Switch the language selector (e.g. Hindi or Tamil) and click **Play verdict** to hear the Bulbul v4-flash summary.
