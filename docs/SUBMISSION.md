@@ -3,6 +3,7 @@
 Copy-paste ready fields for the **Sarvam Year-End Hackathon 2026 final submission form** (Tally).
 
 - **Final form (live):** https://tally.so/r/GeLR4p
+- **Status:** Submitted Dec 29, 2026 (confirmation: "Your project is in.")
 - **Deadline:** Dec 29, 2026, 11:59 PM IST (Dec 30, 12:00 AM IST)
 - **Form rules:** One submission per team (only team leader submits); add every member's name and email; repo must be public with README and no keys; demo video ~2 minutes showing problem, solution, and it working; add live link if deployed. Open every link in a private window before submitting.
 
