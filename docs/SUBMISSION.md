@@ -33,7 +33,7 @@ Policy X-ray is not a fine-print reader: it is a return calculator for the life-
 
 - Open `https://policy-xray.vercel.app` and click **Try a sample** to load the pre-cached **Year-2 switch-wins policy** (`lic_endowment_914_year2`, zero API calls): **Make Paid-up ₹20.09L (+₹1,08,948 vs Continue ₹19.00L), break-even 6.90%**.
 - Read the winner callout directly above the summary and open the Year 10 Continue sample (`?sample=lic_endowment_914&view=verdict`) to contrast a later-stage policy (**Continue ₹18.50L · Paid-up ₹16.39L · Surrender + FD ₹14.28L · break-even 10.5%**).
-- Switch to Hindi or Tamil and click **Play verdict** (Bulbul v4-flash), or upload your own PDF/photo (runs synchronously in `bom1`, pre-cached samples instant, cold 4-page PDF ~50–75s depending on Document AI parse latency, 4 MB browser guard).
+- Switch to Hindi or Tamil and click **Play verdict** (Bulbul v4-flash), or upload your own PDF/photo (runs synchronously in `bom1`; pre-cached samples instant, cold 1-page sample ~5s, real 4-page LIC PDF ~22s; 4 MB browser guard).
 
 ## Sarvam Products Actually Integrated (9 — only real repo calls)
 

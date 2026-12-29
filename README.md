@@ -25,7 +25,7 @@ Built for the **Sarvam Year-End Hackathon 2026 · Track: Save More Money**.
 4. Open the **Year 10 Continue sample** (or [`?sample=lic_endowment_914&view=verdict`](https://policy-xray.vercel.app/?sample=lic_endowment_914&view=verdict)) to compare against a later-stage policy where continuing leads (**Continue ₹18.50L · Paid-up ₹16.39L · Surrender + FD ₹14.28L · break-even 10.5%**).
 5. Switch the language selector (e.g. Hindi or Tamil) and click **Play verdict** to hear the Bulbul v4-flash summary.
 6. Click **Report card** for a 1080×1350 PNG or **Questions for agent** for a printable sheet of exact figures to confirm with your LIC agent (surrender value, accrued bonus, FAB).
-7. Upload your own policy PDF or phone photo (runs synchronously in `bom1`, pre-cached samples instant, cold 4-page PDF ~50–75s depending on Document AI parse latency, **4 MB** browser upload guard).
+7. Upload your own policy PDF or phone photo (runs synchronously in `bom1`: cold 1-page sample ~5s, real 4-page LIC PDF ~22s, pre-cached samples instant; **4 MB** browser upload guard).
 
 ---
 
@@ -84,7 +84,7 @@ Tax effects, GST, riders, and policy loans are excluded. Paid-up future-bonus an
 
 - Exported report card PNG is English-only; the on-screen verdict, spoken verdict and assumptions footer are localized in all 10 Indian languages.
 - Landing and verify screens are English-only; only verdict content localizes.
-- A cold upload of a multi-page real policy PDF can take ~50–75s (Sarvam Document AI parse latency); the 4 pre-cached samples are instant.
+- A cold upload of a real multi-page policy PDF took ~22s in our benchmark (synthetic 1-page sample ~5s); Document AI latency can vary, and the 4 pre-cached samples are instant.
 - Follow-up Q&A answers are LLM-phrased from the computed figures; the verdict, rupee math and spoken verdict never use an LLM.
 
 ---
