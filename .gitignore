@@ -13,6 +13,7 @@ local_docs/
 !docs/demo-hi.mp4
 !app/static/demo.mp4
 !app/static/demo-hi.mp4
+!app/static/voice-sample-hi.wav
 .DS_Store
 .vercel/
 .vercel
