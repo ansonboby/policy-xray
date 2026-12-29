@@ -225,6 +225,7 @@
     }
     @media (min-width: 620px) {
       .shell { padding: 26px 24px 104px; }
+      .site-footer { padding-left: 24px; padding-right: 24px; }
       .action-cluster {
         flex-direction: row;
         align-items: center;
@@ -683,6 +684,17 @@
 
     .meta-note { font-size: 12px; color: var(--muted); }
     .disclaimer { font-size: 12px; color: var(--muted); padding: 14px 0 6px; margin: 0; }
+    .site-footer { width: 100%; max-width: 1080px; margin: 18px auto 0; border-top: 1px solid var(--rule); padding: 18px 16px 26px; font-size: 12px; color: var(--muted); }
+    .sf-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 10px; }
+    .sf-brand { font-weight: 600; color: var(--ink); font-size: 13px; letter-spacing: -0.01em; }
+    .sf-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+    .sf-links a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--rule-strong); padding-bottom: 1px; }
+    .sf-links a:hover { color: var(--cobalt); border-color: var(--cobalt); }
+    .sf-legal { line-height: 1.55; margin: 0; max-width: 78ch; }
+    details.sf-legal-details { border: none; padding: 0; margin: 7px 0 0; }
+    details.sf-legal-details summary { display: inline-flex; justify-content: flex-start; gap: 4px; min-height: 0; font-size: 12px; font-weight: 500; color: var(--ink-2); }
+    details.sf-legal-details summary:hover { color: var(--cobalt); }
+    details.sf-legal-details p { margin: 5px 0 0; line-height: 1.55; max-width: 78ch; }
     .hidden { display: none !important; }
 
     .upload-strip.dragover .upload-pair { outline: 2px dashed var(--cobalt); outline-offset: 6px; border-radius: var(--r-sm); }
@@ -1100,6 +1112,27 @@
       </div>
     </section>
   </main>
+
+  <footer class="site-footer no-print">
+    <div class="sf-top">
+      <span class="sf-brand">Policy X-ray</span>
+      <nav class="sf-links" aria-label="Footer">
+        <a href="https://github.com/ansonboby/policy-xray" target="_blank" rel="noopener">GitHub</a>
+        <a href="/static/demo.mp4" target="_blank" rel="noopener">44s demo</a>
+        <a href="mailto:ansonboby@gmail.com">Contact</a>
+        <a href="https://x.com/AnsonBoby" target="_blank" rel="noopener">@AnsonBoby</a>
+      </nav>
+    </div>
+    <p class="sf-legal">© 2026 Policy X-ray · Built and owned by Anson Boby. Educational analysis only — not personalized financial or insurance advice. No cookies, no tracking, no analytics.</p>
+    <details class="sf-legal-details">
+      <summary>Privacy</summary>
+      <p>No account, no cookies, no analytics. Uploaded policy PDFs and photos are sent to Sarvam AI APIs solely for parsing and extraction; extracted results are cached in ephemeral /tmp on Vercel for the life of the serverless instance, not in a database. Questions you type or speak are sent to Sarvam AI models to generate an answer. Email ansonboby@gmail.com for any privacy request.</p>
+    </details>
+    <details class="sf-legal-details">
+      <summary>Terms</summary>
+      <p>Policy X-ray is an educational calculator, not personalized financial, tax, or insurance advice. XIRR, break-even, and maturity projections depend on editable assumptions (surrender value, bonus rate, FAB) and are not a guarantee. Verify all figures with LIC or your insurer before acting. Provided as-is, without warranty; the author is not liable for decisions made from its output.</p>
+    </details>
+  </footer>
 
   <div id="verifyStickyBar" class="sticky-cta hidden no-print">
     <div class="sticky-cta-inner">
