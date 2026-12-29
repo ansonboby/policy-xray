@@ -14,7 +14,7 @@ Copy-paste ready fields for the **Sarvam Year-End Hackathon 2026 final submissio
 - **Registered Email:** `ansonboby@gmail.com`
 - **GitHub Repo URL:** `https://github.com/ansonboby/policy-xray`
 - **Live Demo URL:** `https://policy-xray.vercel.app`
-- **Demo Video URL:** `https://github.com/ansonboby/policy-xray/blob/main/docs/demo.mp4` _(2-min judge demo, 1080p; local file: `docs/demo.mp4`; 44s trailer kept at `docs/trailer-44s.mp4`)_
+- **Demo Video URL:** `https://github.com/ansonboby/policy-xray/blob/main/docs/demo.mp4` _(44s launch film; local file: `docs/demo.mp4`)_
 - **Hindi Dub (Content Studio):** `https://github.com/ansonboby/policy-xray/blob/main/docs/demo-hi.mp4`
 
 ## Team & Contact
@@ -38,7 +38,7 @@ Copy-paste ready fields for the **Sarvam Year-End Hackathon 2026 final submissio
 - **Sarvam depth:** 9 real integrations, each doing a distinct job — Document AI parses, Prism classifies, 105B extracts with citations and answers questions, Dictate/Saaras hear follow-ups, Token Factory is the LLM fallback, Mayura translates freeform Q&A, Bulbul speaks the verdict, Content Studio dubs the Hindi demo.
 - **Usefulness:** Answers a real money decision for an existing policy: Continue vs Make Paid-up vs Surrender + FD at maturity, with XIRR, break-even rate, and the rupee difference.
 - **Originality:** Not another budgeting/UPI/card-spend tracker — the only entry focused on the surrender-vs-paid-up math of an existing LIC policy, with zero LLM arithmetic.
-- **Polish:** Clear README and 60-second judge walkthrough, 2-min judge demo + 44s trailer + Hindi dub, source citations, editable assumptions, honest limits and disclaimer, 10 Indian languages + English with native-script finance terms.
+- **Polish:** Clear README and 60-second judge walkthrough, 44s demo film + Hindi dub, source citations, editable assumptions, honest limits and disclaimer, 10 Indian languages + English with native-script finance terms.
 
 ## Deadline reminder
 

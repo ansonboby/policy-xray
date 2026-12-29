@@ -40,7 +40,7 @@ Pre-cached sample links:
 | **Token Factory** | `glm5.3-flash` open-weight fallback for grounded answers if 105B is unavailable | `sarvam/qa.py` |
 | **Mayura** | Translates freeform Q&A answers into 10 Indian languages | `sarvam/i18n.py` |
 | **Bulbul v4-flash** | Speaks ~20s verdicts and Q&A replies across 10 Indian languages, cached | `sarvam/voice.py` |
-| **Content Studio** | Dubs the 44s launch trailer into Hindi (`docs/demo-hi.mp4`) | `scripts/dub_demo.py` |
+| **Content Studio** | Dubs the 44s launch film into Hindi (`docs/demo-hi.mp4`) | `scripts/dub_demo.py` |
 
 ## Does it work? Evidence
 
@@ -60,6 +60,5 @@ Pre-cached sample links:
 
 - Live: https://policy-xray.vercel.app
 - Repo: https://github.com/ansonboby/policy-xray
-- 2-min judge demo: https://github.com/ansonboby/policy-xray/blob/main/docs/demo.mp4
-- 44s launch trailer: https://github.com/ansonboby/policy-xray/blob/main/docs/trailer-44s.mp4
-- Hindi dub of the trailer (Content Studio): https://github.com/ansonboby/policy-xray/blob/main/docs/demo-hi.mp4
+- 44s demo film: https://github.com/ansonboby/policy-xray/blob/main/docs/demo.mp4
+- Hindi dub (Content Studio): https://github.com/ansonboby/policy-xray/blob/main/docs/demo-hi.mp4

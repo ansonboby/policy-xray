@@ -11,7 +11,6 @@ local_docs/
 *.mp4
 !docs/demo.mp4
 !docs/demo-hi.mp4
-!docs/trailer-44s.mp4
 !app/static/demo.mp4
 !app/static/demo-hi.mp4
 !app/static/voice-sample-hi.wav
