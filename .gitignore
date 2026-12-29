@@ -10,6 +10,7 @@ local_docs/
 *.mp3
 *.mp4
 !docs/demo.mp4
+!docs/demo-hi.mp4
 .DS_Store
 .vercel/
 .vercel
