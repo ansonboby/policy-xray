@@ -27,6 +27,10 @@ Copy-paste ready fields for the **Sarvam Year-End Hackathon 2026 final submissio
 
 > Crores of Indian families keep paying LIC endowment and money-back policies for 15–20 years without knowing the real return, or whether making the policy paid-up or surrendering it and investing in an FD would leave more money at maturity. Agents rarely show the XIRR comparison, and general-purpose chatbots cannot be trusted with the arithmetic.
 
+## Track fit (Save More Money — "spend smarter and save more")
+
+> On a 2-year-old LIC 914 policy, Policy X-ray shows that making the policy paid-up stops ₹9,00,000 of future premiums and still leaves ₹1,08,948 more at maturity than continuing. Same policy, same cover, more money saved — with the XIRR and break-even shown.
+
 ## Why Policy X-ray wins (judge rubric)
 
 - **Does it work?** Live at `https://policy-xray.vercel.app`; one-click pre-cached samples plus real PDF/photo upload running in Mumbai (`bom1`).
